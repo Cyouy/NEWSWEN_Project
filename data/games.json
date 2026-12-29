@@ -1,0 +1,9 @@
+{
+  "lastUpdated": "2026-12-28T09:00:00+09:00",
+  "games": [
+    { "id": "astral-frontier", "name": "아스트랄 프론티어", "genre": "우주 탐사 RPG" },
+    { "id": "harvest-valley", "name": "하베스트 밸리", "genre": "농장 시뮬레이션" },
+    { "id": "neon-circuit", "name": "네온 서킷", "genre": "레이싱" },
+    { "id": "crown-tactics", "name": "크라운 택틱스", "genre": "전략 시뮬레이션 RPG" }
+  ]
+}

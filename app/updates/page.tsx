@@ -1,0 +1,39 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { Inbox } from 'lucide-react'
+import { getGames, getIssues, parseListParams, type RawSearchParams } from '@/lib/issues'
+import { ListFilters } from '@/components/filters/list-filters'
+import { IssueCardGrid } from '@/components/issue/issue-card'
+import { ListToolbar } from '@/components/section-header'
+import { EmptyState } from '@/components/states/empty-state'
+import { buttonVariants } from '@/components/ui/button'
+
+export const metadata: Metadata = { title: '게임 업데이트' }
+
+export default async function UpdatesPage({ searchParams }: { searchParams: Promise<RawSearchParams> }) {
+  const { gameId, sort, simulateError } = await parseListParams(await searchParams)
+  if (simulateError) throw new Error('예시 오류: 정보를 불러오지 못했습니다.')
+
+  const [games, updates] = await Promise.all([getGames(), getIssues({ gameId, type: 'update', sort })])
+
+  return (
+    <>
+      <ListToolbar title="게임 업데이트" count={`등록된 업데이트: ${updates.length}건`}>
+        <ListFilters games={games} gameId={gameId} sort={sort} />
+      </ListToolbar>
+      {updates.length > 0 ? (
+        <IssueCardGrid issues={updates} />
+      ) : (
+        <EmptyState
+          icon={<Inbox />}
+          title="선택한 게임에 등록된 업데이트가 없습니다"
+          description="다른 게임을 선택하거나 필터를 초기화해 주세요."
+        >
+          <Link href="/updates" className={buttonVariants({ className: 'h-10 px-4' })}>
+            필터 초기화
+          </Link>
+        </EmptyState>
+      )}
+    </>
+  )
+}
