@@ -1,0 +1,2495 @@
+<!doctype html>
+<html lang="ko" data-theme="final">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NEWSWEN 디자인 전체 시안 (S01~S08)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================
+       THEME TOKENS (3 비교 시안 실시간 전환)
+       ============================================ */
+    :root,
+    [data-theme="newswen"] {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-subtle: #edf0f5;
+      --fg: #17213a;
+      --fg-secondary: #3f4c66;
+      --fg-muted: #526079;
+      --accent: #3048a3;
+      --accent-hover: #243884;
+      --accent-soft: #edf1fd;
+      --accent-text: #223777;
+      --border: #dce1ea;
+      --rule-strong: #17213a;
+      --rule-section: #6b7892;
+      --input-border: #7a879e;
+      --positive: #256e22;
+      --positive-soft: #eef8ed;
+      --warning: #8a5300;
+      --warning-soft: #fdf4e3;
+      --danger: #a6253b;
+      --danger-soft: #fdf0f2;
+      --font-body: "Roboto", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      --font-headline: "Roboto", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      --radius-card: 8px;
+      --radius-img: 6px;
+      --radius-control: 6px;
+      --radius-chip: 9999px;
+      --radius-badge: 4px;
+      --shadow-card: 0 1px 2px rgba(23, 33, 58, 0.04);
+      --shadow-hover: 0 8px 20px rgba(23, 33, 58, 0.08);
+      --section-rule-w: 2px;
+      --card-border-w: 1px;
+      --lead-layout: "grid";
+      --theme-label: "A. 기본 통합안 (NEWSWEN × KDS)";
+    }
+
+    [data-theme="kds"] {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-subtle: #eaebee;
+      --fg: #1b1d22;
+      --fg-secondary: #4d5159;
+      --fg-muted: #5f6570;
+      --accent: #5055b1;
+      --accent-hover: #3f4391;
+      --accent-soft: #efeffb;
+      --accent-text: #3f4391;
+      --border: #e0e2e6;
+      --rule-strong: #1b1d22;
+      --rule-section: #c9ccd2;
+      --input-border: #80858e;
+      --positive: #3a8a1c;
+      --positive-soft: #eef7ea;
+      --warning: #8f5600;
+      --warning-soft: #fdf5e7;
+      --danger: #d41b28;
+      --danger-soft: #fef0f1;
+      --font-body: "Roboto", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --font-headline: "Roboto", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --radius-card: 12px;
+      --radius-img: 8px;
+      --radius-control: 8px;
+      --radius-chip: 9999px;
+      --radius-badge: 6px;
+      --shadow-card: 0 2px 8px rgba(27, 29, 34, 0.04);
+      --shadow-hover: 0 12px 28px rgba(27, 29, 34, 0.09);
+      --section-rule-w: 1px;
+      --card-border-w: 1px;
+      --lead-layout: "grid";
+      --theme-label: "B. KDS 인디고 강조 (#5055B1)";
+    }
+
+    [data-theme="final"] {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-subtle: #eaebee;
+      --fg: #1b1d22;
+      --fg-secondary: #4d5159;
+      --fg-muted: #5f6570;
+      --accent: #5055b1;
+      --accent-hover: #3f4391;
+      --accent-soft: #efeffb;
+      --accent-text: #3f4391;
+      --border: #e0e2e6;
+      --rule-strong: #1b1d22;
+      --rule-section: #c9ccd2;
+      --input-border: #80858e;
+      --positive: #2d7015;
+      --positive-soft: #eef7ea;
+      --warning: #804d00;
+      --warning-soft: #fdf5e7;
+      --danger: #c81926;
+      --danger-soft: #fef0f1;
+      --font-body: "Roboto", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --font-headline: "Roboto", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --radius-card: 12px;
+      --radius-img: 8px;
+      --radius-control: 8px;
+      --radius-chip: 9999px;
+      --radius-badge: 6px;
+      --shadow-card: 0 2px 8px rgba(27, 29, 34, 0.04);
+      --shadow-hover: 0 12px 28px rgba(27, 29, 34, 0.09);
+      --section-rule-w: 2px;
+      --card-border-w: 1px;
+      --lead-layout: "magazine";
+      --theme-label: "확정안 (C 화면 구성 + B 톤·형태)";
+    }
+
+    [data-theme="magazine"] {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-subtle: #f4f5f6;
+      --fg: #111111;
+      --fg-secondary: #383838;
+      --fg-muted: #595959;
+      --accent: #3f5a67;
+      --accent-hover: #2d434d;
+      --accent-soft: #e6f2f6;
+      --accent-text: #2d434d;
+      --border: #e2e2e2;
+      --rule-strong: #111111;
+      --rule-section: #111111;
+      --input-border: #6e6e6e;
+      --positive: #285d38;
+      --positive-soft: #edf5ef;
+      --warning: #7e4b00;
+      --warning-soft: #faf2e3;
+      --danger: #9f1f2f;
+      --danger-soft: #faecef;
+      --font-body: "Roboto", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      --font-headline: "Noto Serif KR", "Noto Sans KR", Georgia, serif;
+      --radius-card: 0px;
+      --radius-img: 0px;
+      --radius-control: 2px;
+      --radius-chip: 2px;
+      --radius-badge: 2px;
+      --shadow-card: none;
+      --shadow-hover: none;
+      --section-rule-w: 2px;
+      --card-border-w: 0px;
+      --lead-layout: "magazine";
+      --theme-label: "C. 매거진 에디토리얼 (Los Angeles)";
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #101522;
+      color: var(--fg);
+      font-family: var(--font-body);
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, p {
+      margin: 0;
+    }
+
+    h1, h2, h3, h4 {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      font-family: var(--font-headline);
+    }
+
+    time, .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      letter-spacing: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ============================================
+       PROTOTYPE CONTROL TOOLBAR (시안 비교 바)
+       ============================================ */
+    .proto-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: #101522;
+      color: #f4f6fb;
+      border-bottom: 1px solid #26304a;
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+
+    .proto-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .proto-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+    }
+
+    .proto-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 4px;
+    }
+
+    .proto-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #6c8bff;
+    }
+
+    .proto-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .proto-group-label {
+      font-size: 11px;
+      color: #96a4c2;
+      margin-right: 2px;
+      font-weight: 600;
+    }
+
+    .proto-btn {
+      appearance: none;
+      border: 1px solid #2b3857;
+      background: #182036;
+      color: #d7dfef;
+      padding: 4px 9px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+      white-space: nowrap;
+    }
+
+    .proto-btn:hover {
+      background: #222e4d;
+      color: #ffffff;
+    }
+
+    .proto-btn[aria-pressed="true"] {
+      background: #4e6be6;
+      border-color: #6b85f0;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .proto-btn.theme-btn[aria-pressed="true"] {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #101522;
+    }
+
+    .proto-viewport-wrap {
+      padding: 20px 12px 48px;
+      background: #161d2e;
+      min-height: calc(100vh - 96px);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .proto-frame {
+      width: 100%;
+      max-width: 1280px;
+      background: var(--bg);
+      color: var(--fg);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: max-width 220ms cubic-bezier(0.4, 0, 0.2, 1);
+      container-type: inline-size;
+      container-name: preview;
+    }
+
+    .proto-frame[data-vp="desktop"] { max-width: 1280px; }
+    .proto-frame[data-vp="tablet"] { max-width: 800px; }
+    .proto-frame[data-vp="mobile"] { max-width: 390px; }
+
+    /* ============================================
+       NEWSWEN SITE CHROME (헤더 / 메뉴 / 회사탭 / 검색)
+       ============================================ */
+    .nw-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nw-container {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .nw-topbar {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nw-wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Roboto", "Noto Sans KR", sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    .nw-wordmark-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-badge);
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    [data-theme="magazine"] .nw-wordmark {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 24px;
+      letter-spacing: 0.04em;
+    }
+
+    [data-theme="magazine"] .nw-wordmark-mark {
+      background: #111111;
+    }
+
+    .nw-topbar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nw-updated-pill {
+      font-size: 12px;
+      color: var(--fg-muted);
+      padding: 4px 8px;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-badge);
+      white-space: nowrap;
+    }
+
+    @container preview (max-width: 640px) {
+      .nw-updated-pill { display: none; }
+    }
+
+    .nw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-control);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+    }
+
+    .nw-btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    .nw-btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .nw-btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .nw-btn-soft {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent-text);
+    }
+
+    .nw-btn-soft:hover {
+      filter: brightness(0.96);
+    }
+
+    .nw-btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--fg-secondary);
+      padding: 0 8px;
+    }
+
+    .nw-btn-ghost:hover {
+      background: var(--surface-subtle);
+      color: var(--fg);
+    }
+
+    .nw-btn-sm {
+      height: 32px;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+
+    @container preview (max-width: 640px) {
+      .nw-btn-touch {
+        min-height: 44px;
+      }
+    }
+
+    /* Primary nav row */
+    .nw-nav-band {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .nw-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+    }
+
+    .nw-primary-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nw-nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 44px;
+      padding: 0 12px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--fg-secondary);
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 140ms ease;
+    }
+
+    .nw-nav-link:hover {
+      color: var(--fg);
+    }
+
+    .nw-nav-link[aria-current="page"] {
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    .nw-nav-link[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 0;
+      height: 2.5px;
+      background: var(--accent);
+    }
+
+    /* Company / Platform Tabs */
+    .nw-company-band {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .nw-company-scroll {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 0;
+      scrollbar-width: none;
+    }
+
+    .nw-company-scroll::-webkit-scrollbar { display: none; }
+
+    .nw-company-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-chip);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--fg-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 140ms ease;
+      flex-shrink: 0;
+    }
+
+    @container preview (max-width: 640px) {
+      .nw-company-tab {
+        height: 38px;
+        padding: 0 12px;
+      }
+    }
+
+    .nw-company-tab:hover {
+      background: var(--surface-subtle);
+      color: var(--fg);
+    }
+
+    .nw-company-tab[aria-current="true"] {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    [data-theme="magazine"] .nw-company-tab[aria-current="true"] {
+      background: #111111;
+      color: #ffffff;
+      border-color: #111111;
+    }
+
+    .nw-tab-sep {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+
+    /* Search row */
+    .nw-search-band {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 10px 0;
+    }
+
+    .nw-search-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 620px;
+    }
+
+    .nw-search-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .nw-search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--fg-muted);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .nw-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px 0 38px;
+      border: 1px solid var(--input-border);
+      border-radius: var(--radius-control);
+      background: var(--surface);
+      color: var(--fg);
+      font-size: 14px;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .nw-input::placeholder {
+      color: var(--fg-muted);
+    }
+
+    .nw-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+      outline: none;
+    }
+
+    .nw-select {
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--input-border);
+      border-radius: var(--radius-control);
+      background: var(--surface);
+      color: var(--fg);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    @container preview (max-width: 640px) {
+      .nw-input, .nw-select {
+        height: 44px;
+        font-size: 14px;
+      }
+    }
+
+    /* ============================================
+       MAIN CONTENT AREA
+       ============================================ */
+    .nw-main {
+      padding: 24px 0 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* Filter toolbar */
+    .nw-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nw-toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nw-meta-note {
+      font-size: 13px;
+      color: var(--fg-muted);
+    }
+
+    /* Page header */
+    .nw-page-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-bottom: 16px;
+      border-bottom: var(--section-rule-w) solid var(--rule-section);
+    }
+
+    .nw-page-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-text);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .nw-page-title {
+      font-size: 26px;
+      line-height: 1.3;
+      font-weight: 800;
+      color: var(--fg);
+    }
+
+    .nw-page-desc {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--fg-muted);
+    }
+
+    /* Section header */
+    .nw-section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      margin-bottom: 16px;
+      border-top: var(--section-rule-w) solid var(--rule-section);
+    }
+
+    .nw-section-head.featured {
+      border-top-width: 2.5px;
+      border-top-color: var(--rule-strong);
+    }
+
+    .nw-section-title {
+      font-size: 20px;
+      line-height: 1.35;
+      font-weight: 800;
+      color: var(--fg);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nw-section-count {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--fg-muted);
+      font-family: var(--font-body);
+    }
+
+    .nw-section-more {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-text);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      padding: 4px 0;
+    }
+
+    .nw-section-more:hover {
+      text-decoration: underline;
+    }
+
+    /* Badges & chips */
+    .nw-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: var(--radius-badge);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      font-family: var(--font-body);
+    }
+
+    .nw-badge-neutral {
+      background: var(--surface-subtle);
+      color: var(--fg-secondary);
+    }
+
+    .nw-badge-accent {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .nw-badge-positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    .nw-badge-warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .nw-badge-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .nw-badge-solid {
+      background: var(--fg);
+      color: #ffffff;
+    }
+
+    .nw-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nw-chip {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-chip);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 140ms ease;
+    }
+
+    .nw-chip:hover {
+      border-color: var(--input-border);
+      color: var(--fg);
+    }
+
+    .nw-chip[aria-pressed="true"] {
+      background: var(--fg);
+      border-color: var(--fg);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .nw-mobile-cat-select { display: none; width: 100%; }
+    .nw-desktop-cat-chips { display: flex; }
+
+    @container preview (max-width: 640px) {
+      .nw-mobile-cat-select { display: block; }
+      .nw-desktop-cat-chips { display: none; }
+    }
+
+    /* ============================================
+       CARDS GRID (3 / 2 / 1열)
+       ============================================ */
+    .nw-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @container preview (max-width: 960px) {
+      .nw-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @container preview (max-width: 600px) {
+      .nw-card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* C 구성(대표 1 + 보조 2) — C 매거진 및 확정안(final) 공통 */
+    [data-theme="magazine"] .nw-featured-grid,
+    [data-theme="final"] .nw-featured-grid {
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    [data-theme="final"] .nw-featured-grid .nw-card:first-child {
+      grid-row: span 2;
+    }
+
+    [data-theme="final"] .nw-featured-grid .nw-card:first-child .nw-card-title {
+      font-size: 24px;
+      line-height: 1.3;
+    }
+
+    [data-theme="final"] .nw-featured-grid .nw-card:not(:first-child) .nw-card-media {
+      display: none;
+    }
+
+    [data-theme="magazine"] .nw-featured-grid .nw-card:first-child {
+      grid-row: span 2;
+      border-right: 1px solid var(--border);
+      padding-right: 24px;
+    }
+
+    [data-theme="magazine"] .nw-featured-grid .nw-card:first-child .nw-card-title {
+      font-size: 24px;
+      line-height: 1.3;
+    }
+
+    [data-theme="magazine"] .nw-featured-grid .nw-card:not(:first-child) .nw-card-media {
+      display: none;
+    }
+
+    [data-theme="magazine"] .nw-featured-grid .nw-card:not(:first-child) {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    @container preview (max-width: 720px) {
+      [data-theme="magazine"] .nw-featured-grid,
+      [data-theme="final"] .nw-featured-grid {
+        grid-template-columns: 1fr;
+      }
+      [data-theme="magazine"] .nw-featured-grid .nw-card:first-child,
+      [data-theme="final"] .nw-featured-grid .nw-card:first-child {
+        grid-row: auto;
+        border-right: 0;
+        padding-right: 0;
+      }
+      [data-theme="magazine"] .nw-featured-grid .nw-card:first-child {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 16px;
+      }
+      [data-theme="magazine"] .nw-featured-grid .nw-card:not(:first-child) .nw-card-media,
+      [data-theme="final"] .nw-featured-grid .nw-card:not(:first-child) .nw-card-media {
+        display: block;
+      }
+    }
+
+    .nw-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: var(--card-border-w) solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .nw-card:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: var(--input-border);
+      transform: translateY(-1px);
+    }
+
+    [data-theme="magazine"] .nw-card {
+      background: transparent;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    [data-theme="magazine"] .nw-card:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .nw-card-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      overflow: hidden;
+      background: var(--surface-subtle);
+      border-radius: 0;
+    }
+
+    [data-theme="magazine"] .nw-card-media {
+      border-radius: 0;
+    }
+
+    .nw-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nw-img-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #e8edf5, #dfe5f0);
+      color: var(--fg-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .nw-card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    [data-theme="magazine"] .nw-card-body {
+      padding: 12px 0 0;
+    }
+
+    .nw-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nw-card-title {
+      font-size: 16px;
+      line-height: 1.4;
+      font-weight: 700;
+      color: var(--fg);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .nw-card:hover .nw-card-title {
+      color: var(--accent-text);
+    }
+
+    .nw-card-summary {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--fg-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .nw-meta {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--fg-muted);
+      font-family: var(--font-body);
+    }
+
+    .nw-meta-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 9999px;
+      background: var(--input-border);
+    }
+
+    /* ============================================
+       HEADLINE ROWS (뉴스 · 검색 · 회사 · 스팀)
+       ============================================ */
+    .nw-list {
+      background: var(--surface);
+      border: var(--card-border-w) solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    [data-theme="magazine"] .nw-list {
+      border-left: 0;
+      border-right: 0;
+      border-radius: 0;
+    }
+
+    .nw-row {
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+      cursor: pointer;
+      transition: background 140ms ease;
+    }
+
+    .nw-row:last-child {
+      border-bottom: 0;
+    }
+
+    .nw-row:hover {
+      background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface));
+    }
+
+    @container preview (max-width: 600px) {
+      .nw-row {
+        grid-template-columns: 112px minmax(0, 1fr);
+        gap: 12px;
+        padding: 12px;
+      }
+      .nw-row-summary {
+        display: none;
+      }
+    }
+
+    .nw-row-thumb {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      border-radius: var(--radius-img);
+      overflow: hidden;
+      background: var(--surface-subtle);
+      flex-shrink: 0;
+    }
+
+    .nw-row-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nw-row-content {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .nw-row-title {
+      font-size: 16.5px;
+      line-height: 1.4;
+      font-weight: 700;
+      color: var(--fg);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .nw-row:hover .nw-row-title {
+      color: var(--accent-text);
+    }
+
+    @container preview (max-width: 600px) {
+      .nw-row-title {
+        font-size: 15px;
+      }
+    }
+
+    .nw-row-summary {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--fg-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ============================================
+       ARTICLE DETAIL (S05)
+       ============================================ */
+    .nw-detail-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .nw-detail-header {
+      background: var(--surface);
+      border: var(--card-border-w) solid var(--border);
+      border-top: 3px solid var(--rule-strong);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @container preview (max-width: 600px) {
+      .nw-detail-header {
+        padding: 18px 16px;
+      }
+    }
+
+    .nw-detail-title {
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.28;
+      font-weight: 800;
+      color: var(--fg);
+    }
+
+    .nw-detail-lead {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--fg-secondary);
+    }
+
+    .nw-detail-figure {
+      margin: 0;
+      background: var(--surface);
+      border: var(--card-border-w) solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .nw-detail-figure-media {
+      aspect-ratio: 16 / 9;
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+
+    .nw-detail-figure-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nw-detail-caption {
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--fg-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .nw-article-card {
+      background: var(--surface);
+      border: var(--card-border-w) solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .nw-article-card p {
+      font-size: 16px;
+      line-height: 1.72;
+      color: var(--fg);
+    }
+
+    /* Patch Analysis Block (NEWSWEN signature) */
+    .nw-patch-panel {
+      background: var(--surface);
+      border: 1.5px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .nw-patch-head {
+      background: var(--accent-soft);
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nw-patch-head-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--accent-text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nw-patch-kv {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    @container preview (max-width: 600px) {
+      .nw-patch-kv { grid-template-columns: 1fr; gap: 8px; }
+    }
+
+    .nw-patch-kv dt {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--fg-muted);
+      margin-bottom: 2px;
+    }
+
+    .nw-patch-kv dd {
+      margin: 0;
+      font-weight: 700;
+      color: var(--fg);
+    }
+
+    .nw-patch-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .nw-patch-sub {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--fg);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nw-patch-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--fg-secondary);
+    }
+
+    .nw-rec-card {
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+      border-radius: var(--radius-control);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nw-rec-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent-text);
+    }
+
+    .nw-rec-core {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nw-rec-unit {
+      padding: 3px 9px;
+      border-radius: var(--radius-chip);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fg);
+    }
+
+    .nw-rec-note {
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: var(--fg);
+    }
+
+    .nw-alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-control);
+      font-size: 13.5px;
+      line-height: 1.5;
+      border: 1px solid transparent;
+    }
+
+    .nw-alert-warning {
+      background: var(--warning-soft);
+      border-color: color-mix(in srgb, var(--warning) 30%, transparent);
+      color: var(--warning);
+    }
+
+    .nw-alert-danger {
+      background: var(--danger-soft);
+      border-color: color-mix(in srgb, var(--danger) 28%, transparent);
+      color: var(--danger);
+    }
+
+    /* Empty / Error states (S06) */
+    .nw-state-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @container preview (max-width: 720px) {
+      .nw-state-grid { grid-template-columns: 1fr; }
+    }
+
+    .nw-state-box {
+      background: var(--surface);
+      border: 1px dashed var(--input-border);
+      border-radius: var(--radius-card);
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .nw-state-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--fg);
+    }
+
+    .nw-state-desc {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--fg-muted);
+      max-width: 380px;
+    }
+
+    /* Design System Spec View */
+    .nw-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .nw-swatch {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .nw-swatch-color {
+      height: 54px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nw-swatch-info {
+      padding: 8px 10px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* Footer */
+    .nw-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 0;
+      font-size: 13px;
+      color: var(--fg-muted);
+    }
+
+    .nw-footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Toast */
+    .nw-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #17213a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: var(--radius-chip);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+      z-index: 300;
+    }
+
+    .nw-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- 상단 시안 컨트롤 바 (실제 서비스 UI 아님) -->
+  <div class="proto-bar" role="region" aria-label="시안 미리보기 컨트롤">
+    <div class="proto-inner">
+      <div class="proto-row">
+        <span class="proto-title"><span class="proto-dot"></span>NEWSWEN 전체 디자인 HTML 시안</span>
+        <div class="proto-group" id="theme-buttons">
+          <span class="proto-group-label">톤 비교:</span>
+          <button class="proto-btn theme-btn" data-theme-set="final" aria-pressed="true">확정안 (C구성×B톤)</button>
+          <button class="proto-btn theme-btn" data-theme-set="newswen" aria-pressed="false">A. 기본 통합안</button>
+          <button class="proto-btn theme-btn" data-theme-set="kds" aria-pressed="false">B. KDS 인디고</button>
+          <button class="proto-btn theme-btn" data-theme-set="magazine" aria-pressed="false">C. 매거진 에디토리얼</button>
+        </div>
+        <div class="proto-group" id="vp-buttons">
+          <span class="proto-group-label">화면 폭:</span>
+          <button class="proto-btn" data-vp-set="desktop" aria-pressed="true">PC 1280</button>
+          <button class="proto-btn" data-vp-set="tablet" aria-pressed="false">태블릿 800</button>
+          <button class="proto-btn" data-vp-set="mobile" aria-pressed="false">모바일 390</button>
+        </div>
+      </div>
+      <div class="proto-row">
+        <div class="proto-group" id="screen-buttons">
+          <span class="proto-group-label">화면 이동:</span>
+          <button class="proto-btn" data-go="home" aria-pressed="true">S01 홈</button>
+          <button class="proto-btn" data-go="updates" aria-pressed="false">S02 업데이트</button>
+          <button class="proto-btn" data-go="news" aria-pressed="false">S03 전체 뉴스</button>
+          <button class="proto-btn" data-go="search" aria-pressed="false">S04 검색 (롤체)</button>
+          <button class="proto-btn" data-go="detail:tft-19-2b" aria-pressed="false">S05 최신 패치</button>
+          <button class="proto-btn" data-go="detail:tft-19-2" aria-pressed="false">S05 이전 패치</button>
+          <button class="proto-btn" data-go="detail:lostark-winter-showcase-2026" aria-pressed="false">S05 일반 뉴스</button>
+          <button class="proto-btn" data-go="states" aria-pressed="false">S06 빈 결과·오류</button>
+          <button class="proto-btn" data-go="company:riot" aria-pressed="false">S07 회사 탭</button>
+          <button class="proto-btn" data-go="company:steam" aria-pressed="false">S08 스팀 탭</button>
+          <button class="proto-btn" data-go="tokens" aria-pressed="false">토큰·컴포넌트</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 뷰포트 프레임 -->
+  <div class="proto-viewport-wrap">
+    <div class="proto-frame" id="preview-frame" data-vp="desktop">
+      <!-- 공통 헤더 -->
+      <header class="nw-header">
+        <div class="nw-container">
+          <div class="nw-topbar">
+            <a class="nw-wordmark" href="#home" data-nav="home">
+              <span class="nw-wordmark-mark" aria-hidden="true">N</span>
+              <span>NEWSWEN</span>
+            </a>
+            <div class="nw-topbar-actions">
+              <span class="nw-updated-pill tabular" id="header-updated"></span>
+              <button type="button" class="nw-btn nw-btn-sm" id="site-share-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                <span>공유</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="nw-nav-band">
+          <div class="nw-container nw-nav-inner">
+            <nav class="nw-primary-nav" aria-label="주요 메뉴" id="primary-nav"></nav>
+          </div>
+        </div>
+        <div class="nw-company-band">
+          <div class="nw-container">
+            <nav class="nw-company-scroll" aria-label="게임사 및 플랫폼" id="company-nav"></nav>
+          </div>
+        </div>
+        <div class="nw-search-band">
+          <div class="nw-container">
+            <form class="nw-search-form" id="search-form">
+              <div class="nw-search-wrap">
+                <span class="nw-search-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </span>
+                <input class="nw-input" id="search-input" type="search" placeholder="게임, 회사, 패치 버전, 추천 구성 검색" aria-label="전체 검색" />
+              </div>
+              <button type="submit" class="nw-btn nw-btn-primary nw-btn-touch">검색</button>
+            </form>
+          </div>
+        </div>
+      </header>
+
+      <!-- 메인 -->
+      <main class="nw-container nw-main" id="app-main"></main>
+
+      <!-- 푸터 -->
+      <footer class="nw-footer">
+        <div class="nw-container nw-footer-inner">
+          <div><strong style="color:var(--fg)">NEWSWEN</strong> · 게임 업데이트와 뉴스를 한곳에서</div>
+          <div class="tabular" id="footer-updated"></div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="nw-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DATA = {"games": [{"id": "tft", "name": "전략적 팀 전투", "genre": "오토 배틀러", "aliases": ["롤체", "롤토체스", "TFT"], "currentPatchVersion": "19.2b", "companyIds": ["riot"], "isDemo": false, "selection": {"group": "established", "reason": "세트 단위로 업데이트되는 라이엇의 대표 오토 배틀러이며 프리즘 투어 후속 패치를 추적한다."}}, {"id": "maplestory", "name": "메이플스토리", "genre": "MMORPG", "aliases": ["메이플", "MapleStory"], "companyIds": ["nexon"], "isDemo": false, "selection": {"group": "established", "reason": "넥슨의 장기 운영 MMORPG이며 국내 겨울 대규모 업데이트가 공개됐다."}}, {"id": "league-of-legends", "name": "리그 오브 레전드", "genre": "MOBA", "aliases": ["롤", "LoL", "League of Legends"], "companyIds": ["riot"], "currentPatchVersion": "26.24", "selection": {"group": "established", "reason": "장기 운영 중인 라이엇의 대표 MOBA이며 2027 랭크 전환을 앞두고 있다."}, "isDemo": false}, {"id": "valorant", "name": "발로란트", "genre": "FPS", "aliases": ["VALORANT"], "companyIds": ["riot"], "currentPatchVersion": "13.11", "selection": {"group": "established", "reason": "라이엇의 글로벌 경쟁 FPS이며 새 VCT 시즌을 연결해서 볼 수 있다."}, "isDemo": false}, {"id": "pubg", "name": "PUBG: 배틀그라운드", "genre": "배틀로얄", "aliases": ["배그", "배틀그라운드", "PUBG"], "companyIds": ["krafton"], "currentPatchVersion": "44.2", "selection": {"group": "established", "reason": "크래프톤의 대표 배틀로얄이며 44.2 신규 모드와 PGC 소식이 있다."}, "isDemo": false}, {"id": "overwatch", "name": "오버워치", "genre": "팀 기반 FPS", "companyIds": ["blizzard"], "aliases": ["Overwatch", "옵치"], "selection": {"group": "established", "reason": "블리자드의 팀 기반 FPS이며 신규 시즌에 새 영웅이 공개됐다."}, "isDemo": false}, {"id": "wow", "name": "월드 오브 워크래프트", "genre": "MMORPG", "companyIds": ["blizzard"], "aliases": ["WoW", "와우", "World of Warcraft"], "selection": {"group": "established", "reason": "블리자드의 장기 운영 MMORPG이며 Forever 서비스 수정 내역을 추적할 수 있다."}, "isDemo": false}, {"id": "sims4", "name": "심즈 4", "genre": "생활 시뮬레이션", "companyIds": ["ea"], "aliases": ["The Sims 4", "심즈4"], "selection": {"group": "established", "reason": "EA의 장기 운영 생활 시뮬레이션이며 PC·Mac의 최근 후속 패치가 있다."}, "isDemo": false}, {"id": "lostark", "name": "로스트아크", "genre": "MMORPG", "companyIds": ["smilegate"], "aliases": ["Lost Ark", "로아"], "selection": {"group": "trending", "reason": "국내 2026 윈터 쇼케이스와 북미·유럽 서비스 이관 일정이 12월에 공개됐다."}, "isDemo": false}, {"id": "tfd", "name": "퍼스트 디센던트", "genre": "루트 슈터", "companyIds": ["nexon"], "aliases": ["The First Descendant", "퍼디"], "selection": {"group": "trending", "reason": "12월 16일 1.4.12 패치와 연말 스킨 콘테스트 상품이 공개됐다."}, "isDemo": false}, {"id": "fc27", "name": "EA 스포츠 FC 27", "genre": "축구", "companyIds": ["ea"], "aliases": ["EA SPORTS FC", "FC27", "피파"], "selection": {"group": "trending", "reason": "12월 FUT 연말 시리즈와 윈터 와일드카드 연속 공개로 탐색 수요가 있다."}, "isDemo": false}, {"id": "apex", "name": "에이펙스 레전드", "genre": "배틀로얄", "companyIds": ["ea"], "aliases": ["Apex Legends", "에펙"], "selection": {"group": "trending", "reason": "12월 Winter Express의 복귀를 신규 행사 공지에서 확인했다."}, "isDemo": false}], "companies": [{"id": "riot", "name": "라이엇 게임즈", "aliases": ["라이엇", "Riot Games", "Riot"], "kind": "publisher"}, {"id": "krafton", "name": "크래프톤", "aliases": ["KRAFTON"], "kind": "publisher"}, {"id": "nexon", "name": "넥슨", "aliases": ["NEXON"], "kind": "publisher"}, {"id": "blizzard", "name": "블리자드", "aliases": ["Blizzard", "Blizzard Entertainment"], "kind": "publisher"}, {"id": "smilegate", "name": "스마일게이트", "aliases": ["Smilegate"], "kind": "publisher"}, {"id": "ea", "name": "EA", "aliases": ["일렉트로닉 아츠", "Electronic Arts"], "kind": "publisher"}, {"id": "steam", "name": "스팀", "aliases": ["Steam", "Valve", "밸브"], "kind": "platform"}], "contents": [{"id": "tft-19-2b", "gameId": "tft", "companyIds": ["riot"], "scope": "game", "type": "update", "category": "밸런스 패치", "newsCategory": null, "updateCategory": "patch", "title": "롤체 19.2b 추가 패치 · 애니와 잭스 하향", "summary": "연말 추가 패치에서 애니의 보호막과 잭스의 강화 공격 피해가 줄었습니다.", "details": ["라이엇은 애니·애쉬·룰루 리롤과 잭스 중심 리롤의 위력을 낮추기 위해 후속 밸런스 조정을 적용했습니다.", "스미치 해금 조건에 R&B 특성이 다시 반영되며, 일부 전투에서 서버가 중단되던 오류도 수정됐습니다."], "publishedAt": "2026-12-18", "source": "라이엇 게임즈", "sourceUrl": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/", "keywords": ["하트스틸", "HEARTSTEEL", "아펠리오스", "애니", "잭스", "프리즘 투어"], "priority": 5, "isFeatured": true, "additionalSources": [{"label": "라이엇 19.2 기본 패치 노트 (한국어)", "url": "https://teamfighttactics.leagueoflegends.com/ko-kr/news/game-updates/teamfight-tactics-patch-19-2/"}, {"label": "PivotTFT · 19.2b 하트스틸 아펠리오스 구성과 해금 조건", "url": "https://www.pivottft.com/comps/heartsteel-aphelios/"}], "patchAnalysis": {"version": "19.2b", "mode": "세트 19 프리즘 투어 · 랭크", "reviewedAt": "2026-12-30", "changes": ["애니 보호막의 주문력 계수가 325/375/525%에서 300/350/475%로 감소했습니다.", "잭스 강화 공격 피해의 주문력 계수가 200/300/480%에서 190/285/450%로 감소했습니다."], "recommendations": [{"name": "7 하트스틸 아펠리오스", "core": ["아펠리오스", "크산테", "요네", "알룬", "이즈리얼", "세트", "케인"], "reason": "19.2의 하트스틸 7 상향이 유지됩니다. 19.2b에서는 경쟁 리롤 덱의 보호막과 피해가 줄어, 초반 체력을 보존하며 후반 덱을 완성할 여지가 생겼습니다.", "condition": "초반에 하트스틸을 빠르게 모았을 때 고려하세요. 알룬이나 요네를 2성으로 만들어 아펠리오스를 해금하고, 후반 아펠리오스 2성에 쓸 골드를 남기세요."}], "cautions": ["애니·애쉬·룰루 리롤은 애니 보호막이 줄었고, EDM 잭스 리롤은 잭스의 강화 공격 피해가 감소했습니다."], "rollout": [{"platform": "추가 패치", "date": "2026-12-18"}]}}, {"id": "tft-19-2", "gameId": "tft", "companyIds": ["riot"], "scope": "game", "type": "update", "category": "밸런스 패치", "newsCategory": null, "updateCategory": "patch", "title": "롤체 19.2 패치 · 하트스틸 7 상향", "summary": "프리즘 투어 첫 주요 밸런스 패치에서 하트스틸 7이 상향됐고, 룰루의 적중 시 효과가 수정됐습니다.", "details": ["하트스틸, 비전 마법사, 클래식 등 특성별 보상이 조정됐습니다.", "더블 업에서는 일반 모드와의 격차를 줄이기 위해 자원 획득량을 낮췄습니다."], "publishedAt": "2026-12-15T19:00:00Z", "source": "라이엇 게임즈", "sourceUrl": "https://teamfighttactics.leagueoflegends.com/ko-kr/news/game-updates/teamfight-tactics-patch-19-2/", "keywords": ["하트스틸", "HEARTSTEEL", "아펠리오스", "프리즘 투어"], "priority": 4, "isFeatured": false, "additionalSources": [{"label": "Mobalytics · 세트 19 하트스틸 구성과 운용", "url": "https://mobalytics.gg/tft/guides/set-19-heartsteel"}], "patchAnalysis": {"version": "19.2", "mode": "세트 19 프리즘 투어 · 랭크", "reviewedAt": "2026-12-30", "changes": ["하트스틸 7 활성화 시 하트스틸 유닛이 받는 강화 효과가 +120%에서 +140%로 증가했습니다.", "룰루의 효과가 애쉬의 세 발에 각각 적용되도록 수정됐고, 애쉬의 개별 타격 계수는 60%에서 45%로 조정됐습니다.", "EDM 잭스의 레이저 피해 계수가 주문력 50/75/115%에서 42/63/100%로 감소했습니다."], "recommendations": [{"name": "7 하트스틸 아펠리오스", "core": ["아펠리오스", "크산테", "요네", "알룬", "이즈리얼", "세트", "케인"], "reason": "7 하트스틸을 완성하면 아펠리오스와 크산테가 받는 특성 보너스가 커져 후반 딜과 탱킹에 이득을 봅니다.", "condition": "하트스틸을 초반에 모았을 때 선택하세요. 알룬이나 요네 2성으로 아펠리오스를 해금한 뒤 7 구간을 완성할 골드와 체력을 확보하세요."}, {"name": "애쉬·룰루 리롤", "core": ["애쉬", "룰루", "애니"], "reason": "룰루의 적중 시 효과가 애쉬의 세 발에 따로 적용돼, 개별 타격 계수 감소를 감안해도 둘을 함께 쓸 때의 효과가 커졌습니다.", "condition": "애쉬와 룰루를 초반에 확보하고 앞라인을 마련했을 때 노려볼 만합니다."}], "cautions": ["EDM 잭스에 의존하는 구성은 레이저 피해가 줄어 이전 버전과 같은 화력을 기대하기 어렵습니다."], "rollout": [{"platform": "본 패치", "date": "2026-12-15"}]}}, {"id": "maplestory-1-2-422", "gameId": "maplestory", "companyIds": ["nexon"], "scope": "game", "type": "update", "category": "콘텐츠 업데이트", "newsCategory": null, "updateCategory": "patch", "title": "메이플스토리 1.2.422 · 최고 레벨 확장과 울티마 폴리스", "summary": "신규 지역 울티마 폴리스가 추가되고 캐릭터 최고 레벨이 확장됐습니다.", "details": ["신규 지역 울티마 폴리스의 입장 조건과 퀘스트가 공개됐습니다.", "단축키 변경 화면을 개편하고, 스킬 재사용 대기시간을 확인할 수 있는 즐겨찾기를 추가했습니다."], "publishedAt": "2026-12-17", "source": "넥슨 메이플스토리", "sourceUrl": "https://maplestory.nexon.com/News/Update/818", "keywords": ["1.2.422", "울티마 폴리스", "최고 레벨", "재사용 대기시간"], "priority": 4, "isFeatured": true, "additionalSources": [], "patchAnalysis": null}, {"id": "tft-19-1b", "gameId": "tft", "companyIds": ["riot"], "scope": "game", "type": "update", "category": "밸런스 패치", "newsCategory": null, "updateCategory": "patch", "title": "롤체 19.1b · 요네와 케일 상향", "summary": "프리즘 투어 개막 직후 추가 패치에서 요네와 케일의 피해가 상향됐습니다.", "details": ["콜라보 특성의 중반 보상과 세라핀 3성 피해도 하향됐습니다."], "publishedAt": "2026-12-04", "source": "라이엇 게임즈", "sourceUrl": "https://teamfighttactics.leagueoflegends.com/ko-kr/news/game-updates/teamfight-tactics-patch-19-1/", "keywords": ["19.1b"], "priority": 4, "isFeatured": false, "additionalSources": [], "patchAnalysis": {"version": "19.1b", "mode": "세트 19 프리즘 투어 · 랭크", "reviewedAt": "2026-12-30", "changes": ["요네의 주 대상 타격 비율은 50%에서 60%로, 2성 기준 주 대상 피해 계수는 280%에서 300%로 올랐습니다.", "케일의 2성 검당 추가 피해 계수가 주문력 63%에서 68%로 올랐습니다.", "콜라보의 스테이지 3~5 보상 가치가 감소했습니다."], "recommendations": [{"name": "하트스틸 요네 중심 중반 구성", "core": ["요네", "세트", "크산테"], "reason": "주 대상 타격과 피해가 모두 올라, 요네에게 아이템을 배분했을 때 중반 전투에서 얻는 이득이 커졌습니다.", "condition": "요네를 일찍 확보하고 앞라인과 공격 아이템을 갖췄을 때 활용할 수 있습니다."}], "cautions": ["콜라보 고단계 보상을 전제로 중반 전력을 과도하게 희생하는 운영은 이전보다 부담이 큽니다."], "rollout": [{"platform": "추가 패치", "date": "2026-12-04"}]}}, {"id": "lol-26-24", "gameId": "league-of-legends", "companyIds": ["riot"], "scope": "game", "type": "update", "category": "밸런스 패치", "newsCategory": null, "updateCategory": "patch", "title": "롤 26.24 · 베인 Q와 라이즈 주문력 계수 상향", "summary": "2026년 마지막 패치에서 베인과 라이즈가 상향되고 오공의 한타 주기가 길어졌습니다.", "details": ["협곡 밸런스와 함께 칼바람 아수라장 증강, 클래식 모드 오류, 로딩 화면 랭크 표시도 조정됐습니다."], "publishedAt": "2026-12-08T19:00:00Z", "source": "라이엇 게임즈", "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-24-notes/", "keywords": ["26.24"], "priority": 4, "isFeatured": false, "additionalSources": [{"label": "라이엇 26.24 일정 확인 · Strafe", "url": "https://www.strafe.com/news/read/lol-patch-26-24-closes-2026-with-17-champion-changes-and-four-new-skins/"}], "patchAnalysis": {"version": "26.24", "mode": "소환사의 협곡 · 랭크", "reviewedAt": "2026-12-30", "changes": ["베인 Q 추가 피해의 공격력 계수가 전 구간에서 10%p 올랐습니다.", "라이즈 Q 주문력 계수는 55%에서 60%로, E는 50%에서 60%로 상승했습니다.", "오공 궁극기의 2·3레벨 재사용 대기시간이 늘어났습니다."], "recommendations": [{"name": "베인과 보호형 서포터", "core": ["베인", "룰루"], "reason": "베인의 Q 강화 공격 피해가 늘어, 보호형 서포터가 공격 시간을 확보해 주는 조합에서 변경점의 이점을 활용하기 쉽습니다.", "condition": "아군 앞라인이 있고 베인이 교전 내내 사거리를 유지할 수 있을 때 고려하세요."}, {"name": "후반 딜러 라이즈 중심 조합", "core": ["라이즈", "앞라인"], "reason": "Q·E의 주문력 계수가 올라 후반 주문력 투자와 반복 시전의 효율이 커졌습니다.", "condition": "상대의 즉시 진입을 받아줄 앞라인이 있을 때 선택하세요."}], "cautions": ["오공 중심의 연속 교전 조합은 후반에 궁극기가 돌아오는 간격을 다시 잡아야 합니다."], "rollout": [{"platform": "협곡", "date": "2026-12-09"}]}}, {"id": "valorant-13-11", "gameId": "valorant", "companyIds": ["riot"], "scope": "game", "type": "update", "category": "밸런스 패치", "newsCategory": null, "updateCategory": "patch", "title": "발로란트 13.11 · 워든 연사와 벽 관통 상향", "summary": "워든의 연사 속도가 오르고 벽 관통 등급이 상향됐습니다.", "details": ["허시의 스킬 상호작용과 Xbox Series X|S에서의 일부 시각 효과 성능 문제도 수정됐습니다."], "publishedAt": "2026-12-01T14:00:00Z", "source": "라이엇 게임즈", "sourceUrl": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-11/", "keywords": ["13.11"], "priority": 4, "isFeatured": false, "additionalSources": [], "patchAnalysis": {"version": "13.11", "mode": "경쟁전", "reviewedAt": "2026-12-30", "changes": ["워든 연사 속도는 초당 6.5발에서 7발로 증가했습니다.", "워든의 벽 관통 등급은 중간에서 높음으로 상향됐습니다."], "recommendations": [{"name": "워든과 위치 확인 요원", "core": ["워든", "소바"], "reason": "워든이 높은 관통 등급을 얻어 게임 내 위치 확인 스킬과 결합하는 선택 가치가 올라갔습니다.", "condition": "관통 가능한 게임 내 지형과 정보 스킬을 함께 활용할 수 있는 라운드에 적합합니다."}], "cautions": ["밴달·팬텀과 같은 가격대이므로, 정보 활용이 어려운 라운드에는 기존 구매 기준을 적용하세요."], "rollout": [{"platform": "PC·콘솔", "date": "2026-12-01"}]}}, {"id": "pubg-44-2", "gameId": "pubg", "companyIds": ["krafton"], "scope": "game", "type": "update", "category": "밸런스 패치", "newsCategory": null, "updateCategory": "patch", "title": "배틀그라운드 44.2 · 데몰리션 전용 밸런스 도입", "summary": "아케이드에 별도 전투 밸런스와 RP가 적용되는 5대5 데몰리션이 추가됐습니다.", "details": ["데몰리션은 PC 12월 2일, 콘솔 12월 10일 점검 후부터 열렸습니다. 아케이드와 커스텀 매치에서 이용할 수 있습니다."], "publishedAt": "2026-12-01", "source": "PUBG: 배틀그라운드", "sourceUrl": "https://www.pubg.com/en/news/11419", "keywords": ["44.2"], "priority": 4, "isFeatured": false, "additionalSources": [], "patchAnalysis": {"version": "44.2", "mode": "아케이드 · 데몰리션", "reviewedAt": "2026-12-30", "changes": ["신규 데몰리션에는 배틀로얄과 구분되는 장비 피해·이동 보정이 적용됩니다.", "데몰리션에서는 데저트 이글과 베릴 M762가 게임 내 특정 거리에서 한 번의 헤드샷으로 상대를 쓰러뜨릴 수 있습니다.", "라운드 장비는 같은 모드의 라운드 재화와 전술 포인트로 구매합니다."], "recommendations": [{"name": "데몰리션 베릴 M762 구매 구성", "core": ["베릴 M762", "데저트 이글"], "reason": "이 모드에서 두 장비가 특정 거리의 게임 내 헤드샷 보정을 받으므로, 전용 장비 성능을 활용할 여지가 있습니다.", "condition": "데몰리션에서 해당 장비를 살 재화가 있고 전용 보정이 적용되는 상황에만 고려하세요."}], "cautions": ["일반 배틀로얄에서는 데몰리션 전용 피해·이동 보정이 적용되지 않습니다."], "rollout": [{"platform": "PC", "date": "2026-12-02"}, {"platform": "콘솔", "date": "2026-12-10"}]}}, {"id": "lostark-crit-the-halls", "gameId": "lostark", "companyIds": ["smilegate"], "scope": "game", "type": "update", "category": "콘텐츠 업데이트", "newsCategory": null, "updateCategory": "patch", "title": "로스트아크 서구판 · 치명타 초과 효과와 카제로스 익스트림", "summary": "치명타 확률 100% 초과분에도 효과를 주는 체계와 카제로스 레이드 익스트림이 공개됐습니다.", "details": ["서구 서비스 기준 변경입니다. 카제로스 레이드의 새 난이도와 적용 조건을 공식 릴리스 노트에서 확인할 수 있습니다."], "publishedAt": "2026-12-15", "source": "Amazon Games", "sourceUrl": "https://www.playlostark.com/en-us/news/articles/crit-the-halls-release-notes", "keywords": [], "priority": 4, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "sims4-2026-12-16", "gameId": "sims4", "companyIds": ["ea"], "scope": "game", "type": "update", "category": "콘텐츠 업데이트", "newsCategory": null, "updateCategory": "patch", "title": "심즈 4 PC·Mac · 메이커 팩 자동 복구 추가", "summary": "게임 데이터가 누락되거나 손상됐다는 오류를 수정하는 PC·Mac 후속 업데이트가 배포됐습니다.", "details": ["마켓플레이스가 메이커 팩 파일을 검사하고 자동 복구합니다. 진행 상태는 다운로드 대기열에서 확인할 수 있습니다."], "publishedAt": "2026-12-16", "source": "EA", "sourceUrl": "https://www.ea.com/games/the-sims/the-sims-4/news/update-12-16-2026", "keywords": [], "priority": 3, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "tfd-1-4-12", "gameId": "tfd", "companyIds": ["nexon"], "scope": "game", "type": "update", "category": "콘텐츠 업데이트", "newsCategory": null, "updateCategory": "patch", "title": "퍼스트 디센던트 1.4.12 패치", "summary": "넥슨이 1.4.12 패치 변경점과 연말 상품 일정을 공개했습니다.", "details": ["공지는 12월 17일 적용되는 상품과 스킨 콘테스트 번들의 판매 기간을 별도로 안내합니다."], "publishedAt": "2026-12-16", "source": "넥슨", "sourceUrl": "https://tfd.nexon.com/en/news/3606947", "keywords": [], "priority": 3, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "wow-forever-2026-12-18", "gameId": "wow", "companyIds": ["blizzard"], "scope": "game", "type": "update", "category": "콘텐츠 업데이트", "newsCategory": null, "updateCategory": "patch", "title": "와우 포에버 · 캠핑 효과와 전사 버그 수정", "summary": "유사 효과를 받았을 때 캠핑 효과가 사라지던 현상과 전사 특성 동작이 수정됐습니다.", "details": ["중복 효과가 끝나면 캠핑 효과가 다시 적용됩니다. 전사의 강철 의지가 공포와 기절을 줄이지 못하던 문제도 수정했습니다."], "publishedAt": "2026-12-18", "source": "블리자드", "sourceUrl": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-18-2026", "keywords": [], "priority": 3, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "overwatch-season-6", "gameId": "overwatch", "companyIds": ["blizzard"], "scope": "game", "type": "update", "category": "콘텐츠 업데이트", "newsCategory": null, "updateCategory": "patch", "title": "오버워치 시즌 6 · 신규 영웅 허드슨 공개", "summary": "오버워치가 신규 영웅 허드슨과 12월 8일 시작하는 시즌 6을 안내했습니다.", "details": ["공식 시즌 안내에는 허드슨 기술 구성과 윈터 원더랜드 기간이 포함돼 있습니다."], "publishedAt": "2026-12-07", "source": "블리자드", "sourceUrl": "https://news.blizzard.com/en-us/article/24316571/crack-the-case-in-overwatch-season-6-chasing-shadows", "keywords": [], "priority": 4, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "maplestory-422-events", "gameId": "maplestory", "companyIds": ["nexon"], "scope": "game", "type": "update", "category": "이벤트", "newsCategory": null, "updateCategory": "event", "title": "메이플스토리 겨울 이벤트 · 챌린저스 월드와 하이퍼 블링크", "summary": "1.2.422의 겨울 이벤트로 챌린저스 월드와 하이퍼 블링크가 열렸습니다.", "details": ["하이퍼 블링크는 신규 하이퍼 버닝 MAX 캐릭터 등 공지의 조건을 충족하면 참여할 수 있습니다. 해당 이벤트는 3월 17일까지입니다."], "publishedAt": "2026-12-17", "source": "넥슨", "sourceUrl": "https://maplestory.nexon.com/News/Update/819", "keywords": [], "priority": 4, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "pubg-golden-egg-2026", "gameId": "pubg", "companyIds": ["krafton"], "scope": "game", "type": "update", "category": "이벤트", "newsCategory": null, "updateCategory": "event", "title": "배틀그라운드 골든 에그 · 12월 접속 이벤트", "summary": "배틀그라운드가 12월 접속으로 골든 에그를 모을 수 있는 연말 행사를 안내했습니다.", "details": ["이벤트는 UTC 기준 12월 3일 시작해 12월 31일까지 진행되며, 연말 특정 날짜에는 접속 혜택이 달라집니다."], "publishedAt": "2026-12-02", "source": "PUBG: 배틀그라운드", "sourceUrl": "https://pubg.com/en/events/notice/11422", "keywords": [], "priority": 2, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "fc27-festive-showdowns", "gameId": "fc27", "companyIds": ["ea"], "scope": "game", "type": "update", "category": "이벤트", "newsCategory": null, "updateCategory": "event", "title": "FC 27 · 페스티브 쇼다운 시리즈", "summary": "12월 실제 경기 결과에 따라 일부 FUT 선수 아이템의 능력치가 달라지는 시리즈가 공개됐습니다.", "details": ["대상 경기는 12월 17~22일입니다. 스쿼드 구성 챌린지와 목표를 통해 관련 아이템을 획득할 수 있습니다."], "publishedAt": "2026-12-11", "source": "EA", "sourceUrl": "https://www.ea.com/games/ea-sports-fc/news/fc-27-festive-showdowns-series", "keywords": [], "priority": 3, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "fc27-winter-wildcards", "gameId": "fc27", "companyIds": ["ea"], "scope": "game", "type": "update", "category": "이벤트", "newsCategory": null, "updateCategory": "event", "title": "FC 27 · 윈터 와일드카드 공개", "summary": "EA가 FUT 27의 윈터 와일드카드 연말 이벤트를 공개했습니다.", "details": ["이벤트 대상과 선수 아이템은 EA의 윈터 와일드카드 안내에서 확인할 수 있습니다."], "publishedAt": "2026-12-18", "source": "EA", "sourceUrl": "https://www.ea.com/games/ea-sports-fc/fc-27/news/fc-27-winter-wildcards", "keywords": [], "priority": 3, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "apex-winter-express-2026", "gameId": "apex", "companyIds": ["ea"], "scope": "game", "type": "update", "category": "이벤트", "newsCategory": null, "updateCategory": "event", "title": "에이펙스 레전드 · 윈터 익스프레스 복귀", "summary": "에이펙스 레전드의 연말 한정 모드 윈터 익스프레스가 12월 8일 돌아왔습니다.", "details": ["기간 중 분대 단위로 열차를 두고 경쟁하는 모드를 다시 이용할 수 있습니다."], "publishedAt": "2026-12-03", "source": "EA", "sourceUrl": "https://www.ea.com/games/apex-legends/apex-legends/news/winter-express-event", "keywords": [], "priority": 3, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "battlenet-30-years", "gameId": null, "companyIds": ["blizzard"], "scope": "company", "type": "update", "category": "이벤트", "newsCategory": null, "updateCategory": "event", "title": "배틀넷 30주년 행사 · 일부 게임 꾸미기 상품 복귀", "summary": "블리자드가 배틀넷 30주년을 맞아 여러 게임에서 기존 꾸미기 아이템의 재등장을 안내했습니다.", "details": ["월드 오브 워크래프트, 하스스톤, 오버워치와 디아블로 IV가 대상이며, 후속 공지로 기념 할인 일정도 추가됐습니다."], "publishedAt": "2026-12-08", "source": "블리자드", "sourceUrl": "https://news.blizzard.com/en-us/article/24315206/celebrate-30-years-of-battle-net-with-returning-favorites", "keywords": [], "priority": 3, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "valorant-night-ride-card", "gameId": "valorant", "companyIds": ["riot"], "scope": "game", "type": "update", "category": "이벤트", "newsCategory": null, "updateCategory": "event", "title": "발로란트 · 오퍼레이션 나이트폴 기념 플레이어 카드", "summary": "라이엇이 오퍼레이션 나이트폴 예고편과 나이트 라이드 플레이어 카드 획득 방법을 공개했습니다.", "details": ["이벤트 페이지에서 예고편과 이메일 등록 등 카드 수령 조건을 확인할 수 있습니다."], "publishedAt": "2026-12-11", "source": "라이엇 게임즈", "sourceUrl": "https://playvalorant.com/en-us/news/game-updates/watch-the-operation-nightfall-trailer-and-claim-a-new-player-card/", "keywords": [], "priority": 2, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "steam-client-2026-12-22", "gameId": null, "companyIds": ["steam"], "scope": "platform_wide", "type": "update", "category": "운영 공지", "newsCategory": null, "updateCategory": "operations", "title": "스팀 클라이언트 12월 22일 수정", "summary": "스팀 창작마당 항목과 일부 시작 화면의 로딩 문제가 수정됐습니다.", "details": ["새 클라이언트는 자동 다운로드되며, Windows의 일부 오래된 게임에서 오버레이가 나타나지 않던 현상도 개선했습니다."], "publishedAt": "2026-12-22", "source": "Valve", "sourceUrl": "https://steamcommunity.com/games/593110/announcements/detail/760708993051002419", "keywords": [], "priority": 4, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "maplestory-challengers-maintenance-2026-12-26", "gameId": "maplestory", "companyIds": ["nexon"], "scope": "game", "type": "update", "category": "운영 공지", "newsCategory": null, "updateCategory": "operations", "title": "메이플스토리 챌린저스 월드 채널 점검 완료", "summary": "넥슨이 12월 26일 챌린저스 월드 채널 점검을 완료했다고 공지했습니다.", "details": ["공식 공지에는 점검 대상 월드, 콘텐츠별 이용 제한, 작업 중 변경된 시간이 기록돼 있습니다."], "publishedAt": "2026-12-26", "source": "넥슨", "sourceUrl": "https://maplestory.nexon.com/News/Notice/All/150714", "keywords": [], "priority": 3, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "lostark-west-transition-dates", "gameId": "lostark", "companyIds": ["smilegate"], "scope": "game", "type": "update", "category": "운영 공지", "newsCategory": null, "updateCategory": "operations", "title": "로스트아크 서구판 · 스마일게이트 이관 일정", "summary": "Amazon Games가 로스트아크 서구 서비스 이관 작업을 1월 18일 한국 시각 기준 시작한다고 안내했습니다.", "details": ["기존 Steam 앱에서 실행하며, 이관 이후 첫 로그인 때 새 약관 동의 절차를 거칩니다. 구매 중단 일정도 공식 공지에 나와 있습니다."], "publishedAt": "2026-12-21", "source": "Amazon Games", "sourceUrl": "https://www.playlostark.com/en-us/news/articles/transition-key-dates", "keywords": [], "priority": 5, "isFeatured": true, "additionalSources": [], "patchAnalysis": null}, {"id": "warhammer-dark-heresy-delay", "gameId": null, "companyIds": [], "scope": "industry", "type": "news", "category": "신작 개발·출시", "newsCategory": "release", "updateCategory": null, "title": "워해머 40,000: 다크 헤러시 출시 2월 25일로 변경", "summary": "다크 헤러시의 출시일이 2027년 2월 25일로 변경됐습니다.", "details": ["기존 공개 일정을 기준으로 출시를 기다렸다면 새 날짜를 확인할 수 있습니다."], "publishedAt": "2026-12-29", "source": "Gematsu", "sourceUrl": "https://www.gematsu.com/2026/12/warhammer-40000-dark-heresy-delayed-to-february-25-2027", "keywords": [], "priority": 3, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "awakener-battle-tendency-ps5", "gameId": null, "companyIds": [], "scope": "industry", "type": "news", "category": "신작 개발·출시", "newsCategory": "release", "updateCategory": null, "title": "더 어웨이크너: 배틀 텐던시 PS5 출시", "summary": "더 어웨이크너: 배틀 텐던시의 PS5판이 출시됐습니다.", "details": ["이번 소식은 신규 플랫폼 발매로, 발매일과 PS5판 정보가 공개됐습니다."], "publishedAt": "2026-12-28", "source": "Gematsu", "sourceUrl": "https://www.gematsu.com/2026/12/the-awakener-battle-tendency-now-available-for-ps5", "keywords": [], "priority": 2, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "fate-extra-record-arenas", "gameId": null, "companyIds": [], "scope": "industry", "type": "news", "category": "신작 개발·출시", "newsCategory": "release", "updateCategory": null, "title": "페이트/엑스트라 레코드 · 아레나 영상 공개", "summary": "페이트/엑스트라 레코드의 아레나를 소개하는 새 영상이 공개됐습니다.", "details": ["영상은 리메이크에서 탐색하게 되는 아레나의 모습을 보여줍니다."], "publishedAt": "2026-12-28", "source": "Gematsu", "sourceUrl": "https://www.gematsu.com/2026/12/fate-extra-record-arenas-trailer", "keywords": [], "priority": 3, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "end-of-history-release", "gameId": null, "companyIds": [], "scope": "industry", "type": "news", "category": "신작 개발·출시", "newsCategory": "release", "updateCategory": null, "title": "디 엔드 오브 히스토리 1월 11일 출시 발표", "summary": "디 엔드 오브 히스토리의 새 출시일이 2027년 1월 11일로 공개됐습니다.", "details": ["보도는 발표된 날짜와 지원 플랫폼을 함께 정리했습니다."], "publishedAt": "2026-12-28", "source": "Gematsu", "sourceUrl": "https://www.gematsu.com/2026/12/the-end-of-history-launches-january-11-2027", "keywords": [], "priority": 2, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "ever-fables-announcement", "gameId": null, "companyIds": [], "scope": "industry", "type": "news", "category": "신작 개발·출시", "newsCategory": "release", "updateCategory": null, "title": "다크 동화 어드벤처 에버 페이블즈 발표", "summary": "에버 페이블즈가 PS5·Xbox Series·Switch 2·PC용으로 발표됐습니다.", "details": ["신작은 어두운 동화를 소재로 하는 어드벤처로 소개됐습니다."], "publishedAt": "2026-12-27", "source": "Gematsu", "sourceUrl": "https://www.gematsu.com/2026/12/dark-fairy-tale-adventure-game-ever-fables-announced-for-ps5-xbox-series-switch-2-and-pc", "keywords": [], "priority": 3, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "entergram-student-council", "gameId": null, "companyIds": [], "scope": "industry", "type": "news", "category": "신작 개발·출시", "newsCategory": "release", "updateCategory": null, "title": "엔터그램, 학생회 소재 만화의 콘솔 게임화 발표", "summary": "엔터그램이 Even the Student Council Has Its Holes!의 콘솔 게임화를 공개했습니다.", "details": ["원작 만화를 바탕으로 제작되며, 발표 시점에 공개된 플랫폼 범위는 콘솔입니다."], "publishedAt": "2026-12-26", "source": "Gematsu", "sourceUrl": "https://www.gematsu.com/2026/12/entergram-announces-even-the-student-council-has-its-holes-game-for-consoles", "keywords": [], "priority": 2, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "sugar-lies-switch-release", "gameId": null, "companyIds": [], "scope": "industry", "type": "news", "category": "신작 개발·출시", "newsCategory": "release", "updateCategory": null, "title": "슈가 라이즈 Switch판 4월 28일 발매 예정", "summary": "슈가 라이즈의 Switch 발매일이 2027년 4월 28일로 발표됐습니다.", "details": ["발매 플랫폼과 공개 일정은 보도 원문에서 확인할 수 있습니다."], "publishedAt": "2026-12-25", "source": "Gematsu", "sourceUrl": "https://www.gematsu.com/2026/12/sugar-lies-for-switch-launches-april-28-2027", "keywords": [], "priority": 2, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "zeverland-early-access", "gameId": null, "companyIds": [], "scope": "industry", "type": "news", "category": "신작 개발·출시", "newsCategory": "release", "updateCategory": null, "title": "제버랜드 2월 17일 얼리 액세스 예고", "summary": "제버랜드가 2027년 2월 17일 PC 얼리 액세스를 시작할 예정입니다.", "details": ["공개된 날짜는 얼리 액세스 시작 일정입니다."], "publishedAt": "2026-12-24", "source": "Gematsu", "sourceUrl": "https://www.gematsu.com/2026/12/zeverland-launches-in-early-access-on-february-17-2027", "keywords": [], "priority": 2, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "raiden-collection", "gameId": null, "companyIds": [], "scope": "industry", "type": "news", "category": "신작 개발·출시", "newsCategory": "release", "updateCategory": null, "title": "라이덴 I·II·DX 컬렉션 발표", "summary": "아케이드 슈팅 라이덴 I·II·DX를 묶은 컬렉션이 발표됐습니다.", "details": ["세 작품을 한 패키지로 모은다고 발표했습니다."], "publishedAt": "2026-12-24", "source": "Gematsu", "sourceUrl": "https://www.gematsu.com/2026/12/raiden-i-ii-dx-collection-announced", "keywords": [], "priority": 2, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "pba-pro-bowling-2027-ps5", "gameId": null, "companyIds": [], "scope": "industry", "type": "news", "category": "신작 개발·출시", "newsCategory": "release", "updateCategory": null, "title": "PBA 프로 볼링 2027 · PS5 발매일 안내", "summary": "개발팀이 PS5판의 12월 17일 출시를 발표했습니다.", "details": ["PlayStation Blog 발표에는 전작에서 달라진 점과 출시 시점의 DLC 안내도 담겼습니다."], "publishedAt": "2026-12-14", "source": "PlayStation Blog", "sourceUrl": "https://blog.playstation.com/2026/12/14/pba-pro-bowling-2027-rolls-onto-ps5-december-17", "keywords": [], "priority": 2, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "tft-prismatic-pro-circuit", "gameId": "tft", "companyIds": ["riot"], "scope": "game", "type": "news", "category": "게임 이슈", "newsCategory": "game", "updateCategory": null, "title": "롤체 프리즘 투어 프로 서킷 운영 방식 공개", "summary": "라이엇이 프리즘 투어 프로 서킷의 대회 구조와 참여 정보를 공개했습니다.", "details": ["지역별 경쟁과 상위 대회로 이어지는 방식은 라이엇의 프리즘 투어 안내에 정리돼 있습니다."], "publishedAt": "2026-12-17", "source": "라이엇 게임즈", "sourceUrl": "https://teamfighttactics.leagueoflegends.com/en-us/news/esports/tft-pro-circuit-prismatic-tour-everything-you-need-to-know/", "keywords": [], "priority": 3, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "lol-2027-ranked-rush", "gameId": "league-of-legends", "companyIds": ["riot"], "scope": "game", "type": "news", "category": "게임 이슈", "newsCategory": "game", "updateCategory": null, "title": "롤 · 2027년 첫 시즌 랭크 러시 예고", "summary": "라이엇이 1월 랭크 등반을 앞두고 첫 시즌의 변경 방향을 설명했습니다.", "details": ["개발자 글은 새 시즌 시작 시 플레이어가 확인할 경쟁 운영과 랭크 러시의 취지를 설명합니다."], "publishedAt": "2026-12-18", "source": "라이엇 게임즈", "sourceUrl": "https://www.leagueoflegends.com/en-gb/news/dev/dev-ranked-rush/", "keywords": [], "priority": 4, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "valorant-vct-season-2026", "gameId": "valorant", "companyIds": ["riot"], "scope": "game", "type": "news", "category": "게임 이슈", "newsCategory": "game", "updateCategory": null, "title": "발로란트 챔피언스 투어 2026 결산", "summary": "VCT가 2026 시즌을 돌아보고 2027년 경쟁 체제 전환을 예고했습니다.", "details": ["공식 결산에는 프리미어 출신 팀의 국제 대회 성과와 팀 디지털 상품 수익 배분 내용이 포함됐습니다."], "publishedAt": "2026-12-18", "source": "라이엇 게임즈", "sourceUrl": "https://playvalorant.com/en-us/news/esports/closing-out-the-2026-vct-season-our-community-our-growth-our-future/", "keywords": [], "priority": 3, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "valorant-vct-americas-2027", "gameId": "valorant", "companyIds": ["riot"], "scope": "game", "type": "news", "category": "게임 이슈", "newsCategory": "game", "updateCategory": null, "title": "발로란트 VCT 아메리카스 2027 킥오프 일정", "summary": "VCT 아메리카스가 2027년 1월 14일 시작하는 킥오프 일정을 공개했습니다.", "details": ["공식 안내는 아메리카스 지역 대회의 시작 시간과 경쟁 구조를 다룹니다."], "publishedAt": "2026-12-14", "source": "VALORANT Esports", "sourceUrl": "https://valorantesports.com/en-us/news/vct-americas-2027-kickoff-everything-you-need-to-know", "keywords": [], "priority": 3, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "pubg-pgc-2026-finals", "gameId": "pubg", "companyIds": ["krafton"], "scope": "game", "type": "news", "category": "게임 이슈", "newsCategory": "game", "updateCategory": null, "title": "배틀그라운드 PGC 2026 결승 중계와 보상 안내", "summary": "PGC 2026 결승은 12월 11~13일 PUBG UNITED 행사에서 열렸습니다.", "details": ["공식 안내는 일자별 중계 시작 시간과 지정 채널 시청 보상 조건을 기록합니다."], "publishedAt": "2026-12-09", "source": "PUBG: 배틀그라운드", "sourceUrl": "https://www.pubg.com/en/news/11486", "keywords": [], "priority": 3, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "lostark-winter-showcase-2026", "gameId": "lostark", "companyIds": ["smilegate"], "scope": "game", "type": "news", "category": "게임 이슈", "newsCategory": "game", "updateCategory": null, "title": "로스트아크 윈터 쇼케이스 · 신규 클래스와 레이드 예고", "summary": "스마일게이트가 국내 겨울 쇼케이스에서 트레이서와 새 대륙·레이드를 공개했습니다.", "details": ["새 클래스와 대륙을 포함한 콘텐츠가 12월 말부터 순차적으로 적용되는 일정이 소개됐습니다."], "publishedAt": "2026-12-19", "source": "게임조선", "sourceUrl": "https://www.gamechosun.co.kr/webzine/article/view.php?no=229321", "keywords": [], "priority": 5, "isFeatured": true, "additionalSources": [], "patchAnalysis": null}, {"id": "fc27-the-grounds-december", "gameId": "fc27", "companyIds": ["ea"], "scope": "game", "type": "news", "category": "게임 이슈", "newsCategory": "game", "updateCategory": null, "title": "FC 27 · 더 그라운즈 12월 개발자 노트", "summary": "EA가 FC 27의 더 그라운즈에 대한 12월 개발자 노트를 공개했습니다.", "details": ["더 그라운즈에서 제공하는 클럽·커뮤니티 기능과 12월 개발진 설명을 확인할 수 있습니다."], "publishedAt": "2026-12-09", "source": "EA", "sourceUrl": "https://www.ea.com/games/ea-sports-fc/fc-27/news/fc27-december-the-grounds-developer-notes", "keywords": [], "priority": 2, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "valorant-dev-holiday-2026", "gameId": "valorant", "companyIds": ["riot"], "scope": "game", "type": "news", "category": "게임 이슈", "newsCategory": "game", "updateCategory": null, "title": "발로란트 개발팀 연말 인사와 V27 예고", "summary": "발로란트 개발팀이 2026년 플레이어에게 감사를 전하고 V27을 짧게 예고했습니다.", "details": ["기사에는 2026년 게임의 변화와 내년 전망에 대한 팀의 설명이 포함됩니다."], "publishedAt": "2026-12-16", "source": "라이엇 게임즈", "sourceUrl": "https://playvalorant.com/en-us/news/dev/gg-wp-happy-holidays-from-the-valorant-dev-team/", "keywords": [], "priority": 2, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "riot-give-back-2026", "gameId": null, "companyIds": ["riot"], "scope": "company", "type": "news", "category": "게임사 이슈", "newsCategory": "company", "updateCategory": null, "title": "라이엇 · 발로란트 기브백 번들 지원 대상 공개", "summary": "라이엇이 기브백 번들과 연계한 지원금을 25개 지역의 50개 기관에 배분한다고 발표했습니다.", "details": ["플레이어가 투표한 사회적 지원 분야에 따라 기관을 지원하는 프로그램입니다."], "publishedAt": "2026-12-15", "source": "라이엇 게임즈", "sourceUrl": "https://playvalorant.com/en-us/news/", "keywords": [], "priority": 3, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "krafton-q3-2026", "gameId": null, "companyIds": ["krafton"], "scope": "company", "type": "news", "category": "게임사 이슈", "newsCategory": "company", "updateCategory": null, "title": "크래프톤 2026년 3분기 실적 발표", "summary": "크래프톤이 2026년 3분기 실적과 1~3분기 누적 성과를 공개했습니다.", "details": ["회사 발표는 누적 매출과 영업이익이 각각 전년 동기보다 51%, 14% 증가했다고 밝혔습니다."], "publishedAt": "2026-11-10", "source": "크래프톤", "sourceUrl": "https://press.krafton.com/KRAFTON-ANNOUNCES-THIRD-QUARTER-2026-RESULTS", "keywords": [], "priority": 3, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "nexon-q3-2026", "gameId": null, "companyIds": ["nexon"], "scope": "company", "type": "news", "category": "게임사 이슈", "newsCategory": "company", "updateCategory": null, "title": "넥슨 2026년 3분기 실적과 메이플스토리 전망", "summary": "넥슨이 3분기 사업 실적과 주요 게임의 후속 운영 전망을 공개했습니다.", "details": ["회사는 메이플스토리 가을 업데이트와 겨울 업데이트를 다음 분기 전망의 요인으로 들었습니다."], "publishedAt": "2026-11-10", "source": "넥슨", "sourceUrl": "https://pdf.irpocket.com/C3659/xoA3/DnNg/FEEm/XfmV.pdf", "keywords": [], "priority": 3, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "blizzard-year-in-review-2026", "gameId": null, "companyIds": ["blizzard"], "scope": "company", "type": "news", "category": "게임사 이슈", "newsCategory": "company", "updateCategory": null, "title": "블리자드 2026년 결산 · 블리즈컨과 주요 게임", "summary": "블리자드가 복귀한 블리즈컨과 주요 게임 커뮤니티의 2026년을 돌아봤습니다.", "details": ["결산 자료는 게임과 행사별 지표의 집계 기준일도 함께 명시합니다."], "publishedAt": "2026-12-29", "source": "블리자드", "sourceUrl": "https://news.blizzard.com/en-us/article/24315747/celebrating-2026-thank-you-for-an-incredible-year", "keywords": [], "priority": 3, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "smilegate-absurd-ventures-publishing", "gameId": null, "companyIds": ["smilegate"], "scope": "company", "type": "news", "category": "게임사 이슈", "newsCategory": "company", "updateCategory": null, "title": "스마일게이트 · 앱서드 벤처스 퍼블리싱 협력 확대", "summary": "스마일게이트가 앱서드 벤처스의 개발 중 AAA 프로젝트를 퍼블리싱하는 협력을 발표했습니다.", "details": ["보도자료에서 해당 프로젝트를 풍자적 오픈월드 액션 어드벤처로 소개했습니다."], "publishedAt": "2026-12-03", "source": "스마일게이트", "sourceUrl": "https://newsroom.smilegate.com/eng/1796264351", "keywords": [], "priority": 4, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "ea-year-in-gaming-2026", "gameId": null, "companyIds": ["ea"], "scope": "company", "type": "news", "category": "게임사 이슈", "newsCategory": "company", "updateCategory": null, "title": "EA 2026년 결산 · 게임별 플레이 활동 공개", "summary": "EA가 자사 게임 커뮤니티의 2026년 플레이 활동을 결산했습니다.", "details": ["게임별 주요 수치와 이용 사례를 한곳에 정리한 회사 발표입니다."], "publishedAt": "2026-12-22", "source": "EA", "sourceUrl": "https://www.ea.com/news/ea-year-in-gaming-2026", "keywords": [], "priority": 3, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "ea-accessibility-pledge-2026", "gameId": null, "companyIds": ["ea"], "scope": "company", "type": "news", "category": "게임사 이슈", "newsCategory": "company", "updateCategory": null, "title": "EA · 접근성 특허 공개 서약 범위 확대", "summary": "EA가 2026년 접근성 특허 서약에 새 기술을 추가했다고 발표했습니다.", "details": ["공식 글은 새로 추가한 혁신과 접근성 서약의 범위를 설명합니다."], "publishedAt": "2026-12-03", "source": "EA", "sourceUrl": "https://www.ea.com/news/accessibility-patent-pledge-2026", "keywords": [], "priority": 3, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "steam-winter-sale-2026", "gameId": null, "companyIds": ["steam"], "scope": "platform_wide", "type": "news", "category": "산업 뉴스", "newsCategory": "industry", "updateCategory": null, "title": "스팀 2026 겨울 할인과 스팀 어워드 투표 시작", "summary": "스팀 겨울 할인이 12월 17일 시작했고 스팀 어워드 투표도 열렸습니다.", "details": ["공식 공지 기준 할인은 1월 4일까지, 스팀 어워드 투표는 1월 2일 오전 10시까지 진행됩니다. 시간은 태평양 표준시입니다."], "publishedAt": "2026-12-17", "source": "Valve", "sourceUrl": "https://steamcommunity.com/gid/103582791457287600/announcements/detail/678517573151623429", "keywords": [], "priority": 5, "isFeatured": true, "additionalSources": [], "patchAnalysis": null}, {"id": "steam-replay-2026", "gameId": null, "companyIds": ["steam"], "scope": "platform_wide", "type": "news", "category": "산업 뉴스", "newsCategory": "industry", "updateCategory": null, "title": "스팀 리플레이 2026 공개", "summary": "Valve가 개인별 게임 이용을 되돌아볼 수 있는 연간 리플레이를 공개했습니다.", "details": ["주로 플레이한 게임, 이전 해와의 이용 시간 비교, 업적 달성 정보를 확인할 수 있습니다."], "publishedAt": "2026-12-15", "source": "Valve", "sourceUrl": "https://steamcommunity.com/gid/103582791457287600/announcements/detail/685272339021037993", "keywords": [], "priority": 4, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}, {"id": "the-game-awards-2026-winners", "gameId": null, "companyIds": [], "scope": "industry", "type": "news", "category": "산업 뉴스", "newsCategory": "industry", "updateCategory": null, "title": "더 게임 어워드 2026 수상작 공개", "summary": "더 게임 어워드 2026 시상식에서 올해의 게임 등 부문별 수상작이 공개됐습니다.", "details": ["시상식은 12월 10일 열렸으며 공식 결과 페이지에서 후보와 수상작을 확인할 수 있습니다."], "publishedAt": "2026-12-10", "source": "The Game Awards", "sourceUrl": "https://thegameawards.com/winners/game-of-the-year", "keywords": [], "priority": 4, "isFeatured": false, "additionalSources": [], "patchAnalysis": null}], "metadata": {"lastUpdated": "2026-12-30T14:13:50+09:00"}};
+
+    const NEWS_CATEGORY_LABELS = {
+      all: "전체 분류",
+      release: "신작·출시",
+      game: "게임 이슈",
+      company: "게임사 이슈",
+      industry: "산업·플랫폼",
+    };
+
+    const IMG_MAP = {
+      release: "../public/images/editorial/release.webp",
+      game: "../public/images/editorial/game.webp",
+      company: "../public/images/editorial/company.webp",
+      industry: "../public/images/editorial/industry.webp",
+      patch: "../public/images/editorial/patch.webp",
+    };
+
+    const state = {
+      screen: "home", // home | updates | news | search | detail | company | states | tokens
+      game: "all",
+      sort: "latest", // latest | priority
+      company: "riot",
+      newsCategory: "all",
+      steamType: "all", // all | news | update
+      query: "롤체",
+      searchType: "all",
+      detailId: "tft-19-2b",
+      returnLabel: "이전 목록으로",
+      returnAction: { screen: "home" },
+    };
+
+    const gameById = Object.fromEntries(DATA.games.map(g => [g.id, g]));
+    const companyById = Object.fromEntries(DATA.companies.map(c => [c.id, c]));
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return "";
+      return iso.slice(0, 10).replace(/-/g, ".");
+    }
+
+    function fmtDateTime(iso) {
+      if (!iso) return "";
+      const [d, t] = iso.split("T");
+      const hhmm = t ? t.slice(0, 5) : "";
+      return `${d.replace(/-/g, ".")} ${hhmm}`;
+    }
+
+    function getImg(item) {
+      if (item.newsCategory && IMG_MAP[item.newsCategory]) return IMG_MAP[item.newsCategory];
+      if (item.patchAnalysis) return IMG_MAP.patch;
+      if (item.scope === "platform_wide" || item.scope === "industry") return IMG_MAP.industry;
+      if (item.scope === "company" || item.updateCategory === "operations") return IMG_MAP.company;
+      return IMG_MAP.game;
+    }
+
+    function sortItems(items, mode) {
+      const copy = [...items];
+      copy.sort((a, b) => {
+        if (mode === "priority") {
+          const pd = (b.priority || 0) - (a.priority || 0);
+          if (pd !== 0) return pd;
+        }
+        return b.publishedAt.localeCompare(a.publishedAt);
+      });
+      return copy;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function renderBadges(item) {
+      const out = [];
+      if (item.scope === "platform_wide") {
+        out.push(`<span class="nw-badge nw-badge-neutral">스팀</span>`);
+      } else if (item.gameId && gameById[item.gameId]) {
+        out.push(`<span class="nw-badge nw-badge-neutral">${esc(gameById[item.gameId].name)}</span>`);
+      } else if (item.companyIds?.[0] && companyById[item.companyIds[0]]) {
+        out.push(`<span class="nw-badge nw-badge-neutral">${esc(companyById[item.companyIds[0]].name)}</span>`);
+      }
+
+      if (item.newsCategory) {
+        out.push(`<span class="nw-badge nw-badge-accent">${esc(NEWS_CATEGORY_LABELS[item.newsCategory] || item.category)}</span>`);
+      } else if (item.category) {
+        out.push(`<span class="nw-badge nw-badge-accent">${esc(item.category)}</span>`);
+      }
+
+      if (item.patchAnalysis) {
+        const cur = gameById[item.gameId]?.currentPatchVersion;
+        const isOutdated = cur && cur !== item.patchAnalysis.version;
+        if (isOutdated) {
+          out.push(`<span class="nw-badge nw-badge-warning">이전 패치 분석 ${esc(item.patchAnalysis.version)}</span>`);
+        } else {
+          out.push(`<span class="nw-badge nw-badge-positive">패치 분석 ${esc(item.patchAnalysis.version)}</span>`);
+        }
+      }
+      return out.join("");
+    }
+
+    function renderCard(item, opts = {}) {
+      const img = getImg(item);
+      const cls = opts.featuredLead ? "nw-card" : "nw-card";
+      return `
+        <article class="${cls}" role="link" tabindex="0" data-open-detail="${esc(item.id)}">
+          <div class="nw-card-media">
+            <img src="${img}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="nw-img-fallback" style="display:none">이미지 준비 중 (16:9 대체)</div>
+          </div>
+          <div class="nw-card-body">
+            <div class="nw-card-tags">${renderBadges(item)}</div>
+            <h3 class="nw-card-title">${esc(item.title)}</h3>
+            <p class="nw-card-summary">${esc(item.summary)}</p>
+            <div class="nw-meta">
+              <time datetime="${esc(item.publishedAt)}">${fmtDate(item.publishedAt)}</time>
+              <span class="nw-meta-dot" aria-hidden="true"></span>
+              <span>${esc(item.source)}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderRow(item) {
+      const img = getImg(item);
+      return `
+        <article class="nw-row" role="link" tabindex="0" data-open-detail="${esc(item.id)}">
+          <div class="nw-row-thumb">
+            <img src="${img}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="nw-img-fallback" style="display:none">16:9 대체</div>
+          </div>
+          <div class="nw-row-content">
+            <div class="nw-card-tags">${renderBadges(item)}</div>
+            <h3 class="nw-row-title">${esc(item.title)}</h3>
+            <p class="nw-row-summary">${esc(item.summary)}</p>
+            <div class="nw-meta" style="padding-top:2px">
+              <time datetime="${esc(item.publishedAt)}">${fmtDate(item.publishedAt)}</time>
+              <span class="nw-meta-dot" aria-hidden="true"></span>
+              <span>${esc(item.source)}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function gameOptionsHtml(selected) {
+      const opts = [`<option value="all" ${selected === "all" ? "selected" : ""}>전체 게임</option>`];
+      DATA.games.forEach(g => {
+        opts.push(`<option value="${esc(g.id)}" ${selected === g.id ? "selected" : ""}>${esc(g.name)}</option>`);
+      });
+      return opts.join("");
+    }
+
+    function renderHeaderNav() {
+      const pNav = document.getElementById("primary-nav");
+      const items = [
+        { key: "home", label: "홈" },
+        { key: "updates", label: "업데이트" },
+        { key: "news", label: "뉴스" },
+      ];
+      pNav.innerHTML = items.map(it => {
+        const active =
+          state.screen === it.key ||
+          (it.key === "news" && state.screen === "company");
+        return `<button type="button" class="nw-nav-link" data-nav="${it.key}" ${active ? 'aria-current="page"' : ""}>${it.label}</button>`;
+      }).join("");
+
+      const cNav = document.getElementById("company-nav");
+      const allActive = state.screen === "news" && state.company === "all";
+      const parts = [
+        `<button type="button" class="nw-company-tab" data-company="all" ${allActive ? 'aria-current="true"' : ""}>전체</button>`,
+        `<span class="nw-tab-sep" aria-hidden="true"></span>`,
+      ];
+      DATA.companies.forEach(c => {
+        if (c.id === "steam") {
+          parts.push(`<span class="nw-tab-sep" aria-hidden="true"></span>`);
+        }
+        const active = state.screen === "company" && state.company === c.id;
+        parts.push(`<button type="button" class="nw-company-tab" data-company="${esc(c.id)}" ${active ? 'aria-current="true"' : ""}>${esc(c.name)}</button>`);
+      });
+      cNav.innerHTML = parts.join("");
+
+      document.getElementById("header-updated").textContent = `갱신 ${fmtDateTime(DATA.metadata.lastUpdated)}`;
+      document.getElementById("footer-updated").textContent = `마지막 전체 갱신: ${fmtDateTime(DATA.metadata.lastUpdated)} KST`;
+      document.getElementById("search-input").value = state.screen === "search" ? state.query : "";
+
+      // Sync proto bar highlight
+      document.querySelectorAll("#screen-buttons .proto-btn").forEach(btn => {
+        const go = btn.dataset.go;
+        let on = false;
+        if (go === state.screen) on = true;
+        if (go === `detail:${state.detailId}` && state.screen === "detail") on = true;
+        if (go === `company:${state.company}` && state.screen === "company") on = true;
+        if (go === "company:riot" && state.screen === "company" && state.company !== "steam") on = true;
+        btn.setAttribute("aria-pressed", String(on));
+      });
+    }
+
+    function filterByGame(items) {
+      if (state.game === "all") return items;
+      return items.filter(c => c.gameId === state.game);
+    }
+
+    /* ============ SCREENS ============ */
+    function renderHome() {
+      const scoped = filterByGame(DATA.contents);
+      const featured = sortItems(scoped.filter(c => c.isFeatured), "priority").slice(0, 3);
+      const updates = sortItems(scoped.filter(c => c.type === "update"), state.sort).slice(0, 6);
+      const news = sortItems(scoped.filter(c => c.type === "news"), state.sort).slice(0, 6);
+
+      return `
+        <div class="nw-toolbar">
+          <div class="nw-toolbar-controls">
+            <select class="nw-select" id="filter-game" aria-label="게임 필터">${gameOptionsHtml(state.game)}</select>
+            <select class="nw-select" id="filter-sort" aria-label="정렬">
+              <option value="latest" ${state.sort === "latest" ? "selected" : ""}>최신순</option>
+              <option value="priority" ${state.sort === "priority" ? "selected" : ""}>주요순</option>
+            </select>
+          </div>
+          <span class="nw-meta-note tabular">공개 데이터 ${DATA.contents.length}건 · 마지막 갱신 ${fmtDateTime(DATA.metadata.lastUpdated)}</span>
+        </div>
+
+        ${featured.length ? `
+        <section>
+          <div class="nw-section-head featured">
+            <h2 class="nw-section-title">주요 소식 <span class="nw-section-count tabular">${featured.length}</span></h2>
+            <span class="nw-meta-note">편집자 선정 · 중요도 순</span>
+          </div>
+          <div class="nw-card-grid nw-featured-grid">
+            ${featured.map(i => renderCard(i)).join("")}
+          </div>
+        </section>` : ""}
+
+        <section>
+          <div class="nw-section-head">
+            <h2 class="nw-section-title">게임 업데이트 <span class="nw-section-count tabular">${updates.length}</span></h2>
+            <button type="button" class="nw-section-more" data-nav="updates">전체 보기 →</button>
+          </div>
+          ${updates.length
+            ? `<div class="nw-card-grid">${updates.map(i => renderCard(i)).join("")}</div>`
+            : `<div class="nw-state-box"><p class="nw-state-title">선택한 게임의 업데이트가 없습니다</p><button class="nw-btn" id="reset-game-btn">전체 게임 보기</button></div>`
+          }
+        </section>
+
+        <section>
+          <div class="nw-section-head">
+            <h2 class="nw-section-title">게임 뉴스 <span class="nw-section-count tabular">${news.length}</span></h2>
+            <button type="button" class="nw-section-more" data-nav="news">전체 보기 →</button>
+          </div>
+          ${news.length
+            ? `<div class="nw-list">${news.map(i => renderRow(i)).join("")}</div>`
+            : `<div class="nw-state-box"><p class="nw-state-title">선택한 게임의 뉴스가 없습니다</p><button class="nw-btn" id="reset-game-btn">전체 게임 보기</button></div>`
+          }
+        </section>
+      `;
+    }
+
+    function renderUpdates() {
+      const list = sortItems(filterByGame(DATA.contents.filter(c => c.type === "update")), state.sort);
+      return `
+        <div class="nw-page-head">
+          <span class="nw-page-eyebrow">S02 · Updates</span>
+          <h1 class="nw-page-title">게임 업데이트</h1>
+          <p class="nw-page-desc">패치 노트, 이벤트, 점검·운영 공지를 카드형으로 확인합니다. 주요 밸런스 패치에는 공식 변경점 기반 분석을 함께 제공합니다.</p>
+        </div>
+        <div class="nw-toolbar">
+          <div class="nw-toolbar-controls">
+            <select class="nw-select" id="filter-game" aria-label="게임 필터">${gameOptionsHtml(state.game)}</select>
+            <select class="nw-select" id="filter-sort" aria-label="정렬">
+              <option value="latest" ${state.sort === "latest" ? "selected" : ""}>최신순</option>
+              <option value="priority" ${state.sort === "priority" ? "selected" : ""}>주요순</option>
+            </select>
+          </div>
+          <span class="nw-meta-note tabular">총 ${list.length}건</span>
+        </div>
+        ${list.length
+          ? `<div class="nw-card-grid">${list.map(i => renderCard(i)).join("")}</div>`
+          : `<div class="nw-state-box"><p class="nw-state-title">조건에 맞는 업데이트가 없습니다</p><button class="nw-btn" id="reset-game-btn">필터 초기화</button></div>`
+        }
+      `;
+    }
+
+    function renderNews() {
+      const list = sortItems(filterByGame(DATA.contents.filter(c => c.type === "news")), state.sort);
+      return `
+        <div class="nw-page-head">
+          <span class="nw-page-eyebrow">S03 · News</span>
+          <h1 class="nw-page-title">전체 뉴스</h1>
+          <p class="nw-page-desc">신작·출시, 게임·게임사 이슈, 스팀·산업 소식을 한 줄 한 기사 헤드라인 목록으로 빠르게 비교합니다.</p>
+        </div>
+        <div class="nw-toolbar">
+          <div class="nw-toolbar-controls">
+            <select class="nw-select" id="filter-game" aria-label="게임 필터">${gameOptionsHtml(state.game)}</select>
+            <select class="nw-select" id="filter-sort" aria-label="정렬">
+              <option value="latest" ${state.sort === "latest" ? "selected" : ""}>최신순</option>
+              <option value="priority" ${state.sort === "priority" ? "selected" : ""}>주요순</option>
+            </select>
+          </div>
+          <span class="nw-meta-note tabular">총 ${list.length}건</span>
+        </div>
+        ${list.length
+          ? `<div class="nw-list">${list.map(i => renderRow(i)).join("")}</div>`
+          : `<div class="nw-state-box"><p class="nw-state-title">조건에 맞는 뉴스가 없습니다</p><button class="nw-btn" id="reset-game-btn">필터 초기화</button></div>`
+        }
+      `;
+    }
+
+    function renderCompany() {
+      const comp = companyById[state.company] || DATA.companies[0];
+      const isSteam = comp.id === "steam";
+      let list = [];
+      if (isSteam) {
+        list = DATA.contents.filter(c => c.scope === "platform_wide" && c.companyIds.includes("steam"));
+        if (state.steamType !== "all") list = list.filter(c => c.type === state.steamType);
+      } else {
+        list = DATA.contents.filter(c => c.type === "news" && c.companyIds.includes(comp.id));
+        if (state.game !== "all") list = list.filter(c => c.gameId === state.game);
+        if (state.newsCategory !== "all") list = list.filter(c => c.newsCategory === state.newsCategory);
+      }
+      list = sortItems(list, state.sort);
+
+      return `
+        <div class="nw-page-head">
+          <span class="nw-page-eyebrow">${isSteam ? "S08 · Platform" : "S07 · Company"}</span>
+          <h1 class="nw-page-title">${esc(comp.name)}</h1>
+          <p class="nw-page-desc">${
+            isSteam
+              ? "스팀 플랫폼 전체에 영향을 주는 뉴스와 클라이언트 업데이트를 유형별로 확인합니다."
+              : `${esc(comp.name)}와 직접 연결된 뉴스만 모아 게임과 세부 분류로 좁혀 봅니다.`
+          }</p>
+        </div>
+
+        <div class="nw-toolbar" style="flex-direction:column;align-items:stretch;gap:10px">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+            <div class="nw-toolbar-controls">
+              ${isSteam
+                ? `<div class="nw-chip-row" role="group" aria-label="스팀 유형">
+                     ${[["all","전체 유형"],["news","뉴스"],["update","업데이트"]].map(([k,l]) =>
+                       `<button type="button" class="nw-chip" data-steam-type="${k}" aria-pressed="${state.steamType===k}">${l}</button>`
+                     ).join("")}
+                   </div>`
+                : `<select class="nw-select" id="filter-game" aria-label="게임 필터">${gameOptionsHtml(state.game)}</select>`
+              }
+              <select class="nw-select" id="filter-sort" aria-label="정렬">
+                <option value="latest" ${state.sort === "latest" ? "selected" : ""}>최신순</option>
+                <option value="priority" ${state.sort === "priority" ? "selected" : ""}>주요순</option>
+              </select>
+            </div>
+            <span class="nw-meta-note tabular">총 ${list.length}건</span>
+          </div>
+          ${!isSteam ? `
+            <div class="nw-desktop-cat-chips nw-chip-row" role="group" aria-label="세부 분류">
+              ${Object.entries(NEWS_CATEGORY_LABELS).map(([k,l]) =>
+                `<button type="button" class="nw-chip" data-news-cat="${k}" aria-pressed="${state.newsCategory===k}">${l}</button>`
+              ).join("")}
+            </div>
+            <select class="nw-select nw-mobile-cat-select" id="filter-news-cat-mobile" aria-label="세부 분류">
+              ${Object.entries(NEWS_CATEGORY_LABELS).map(([k,l]) =>
+                `<option value="${k}" ${state.newsCategory===k?"selected":""}>${l}</option>`
+              ).join("")}
+            </select>
+          ` : ""}
+        </div>
+
+        ${list.length
+          ? `<div class="nw-list">${list.map(i => renderRow(i)).join("")}</div>`
+          : `<div class="nw-state-box">
+               <p class="nw-state-title">${isSteam ? "선택한 유형의 스팀 소식이 없습니다" : "조건에 맞는 회사 뉴스가 없습니다"}</p>
+               <p class="nw-state-desc">필터를 초기화하거나 전체 목록으로 이동해 다른 소식을 확인해 보세요.</p>
+               <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+                 <button type="button" class="nw-btn nw-btn-primary" id="reset-company-btn">${isSteam ? "전체 유형 보기" : "필터 초기화"}</button>
+                 <button type="button" class="nw-btn" data-nav="news">전체 뉴스 보기</button>
+               </div>
+             </div>`
+        }
+      `;
+    }
+
+    function renderSearch() {
+      const q = (state.query || "").trim().toLowerCase();
+      let list = DATA.contents.filter(c => {
+        if (!q) return false;
+        const g = gameById[c.gameId];
+        const compText = (c.companyIds || []).map(cid => {
+          const co = companyById[cid];
+          return co ? [co.name, ...(co.aliases || [])].join(" ") : "";
+        }).join(" ");
+        const paText = c.patchAnalysis
+          ? [c.patchAnalysis.version, ...(c.patchAnalysis.recommendations || []).map(r => r.name)].join(" ")
+          : "";
+        const hay = [
+          c.title, c.summary, (c.keywords || []).join(" "),
+          g ? [g.name, ...(g.aliases || [])].join(" ") : "",
+          compText, paText
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+      if (state.game !== "all") list = list.filter(c => c.gameId === state.game);
+      if (state.searchType !== "all") list = list.filter(c => c.type === state.searchType);
+      list = sortItems(list, state.sort);
+
+      return `
+        <div class="nw-page-head">
+          <span class="nw-page-eyebrow">S04 · Search</span>
+          <h1 class="nw-page-title">‘${esc(state.query)}’ 검색 결과</h1>
+          <p class="nw-page-desc">게임명·회사명·별칭·제목·요약·키워드·패치 추천 구성명을 기준으로 검색합니다.</p>
+        </div>
+        <div class="nw-toolbar">
+          <div class="nw-toolbar-controls">
+            <select class="nw-select" id="filter-game" aria-label="게임 필터">${gameOptionsHtml(state.game)}</select>
+            <select class="nw-select" id="filter-search-type" aria-label="유형">
+              <option value="all" ${state.searchType==="all"?"selected":""}>전체 유형</option>
+              <option value="update" ${state.searchType==="update"?"selected":""}>업데이트</option>
+              <option value="news" ${state.searchType==="news"?"selected":""}>뉴스</option>
+            </select>
+            <select class="nw-select" id="filter-sort" aria-label="정렬">
+              <option value="latest" ${state.sort==="latest"?"selected":""}>최신순</option>
+              <option value="priority" ${state.sort==="priority"?"selected":""}>주요순</option>
+            </select>
+          </div>
+          <span class="nw-meta-note tabular">결과 ${list.length}건</span>
+        </div>
+        ${list.length
+          ? `<div class="nw-list">${list.map(i => renderRow(i)).join("")}</div>`
+          : `<div class="nw-state-box">
+               <p class="nw-state-title">‘${esc(state.query)}’에 대한 결과가 없습니다</p>
+               <p class="nw-state-desc">검색어는 유지한 채 게임·유형 필터만 초기화하거나 다른 키워드를 입력해 보세요.</p>
+               <button type="button" class="nw-btn nw-btn-primary" id="reset-search-filter-btn">검색 필터 초기화</button>
+             </div>`
+        }
+      `;
+    }
+
+    function renderDetail() {
+      const item = DATA.contents.find(c => c.id === state.detailId) || DATA.contents[0];
+      const img = getImg(item);
+      const g = item.gameId ? gameById[item.gameId] : null;
+      const pa = item.patchAnalysis;
+      const isOutdated = pa && g?.currentPatchVersion && g.currentPatchVersion !== pa.version;
+      const related = sortItems(
+        DATA.contents.filter(c => c.id !== item.id && (item.gameId ? c.gameId === item.gameId : c.companyIds.some(cid => item.companyIds.includes(cid)))),
+        "latest"
+      ).slice(0, 3);
+
+      return `
+        <div class="nw-detail-shell">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <button type="button" class="nw-btn nw-btn-ghost" id="back-to-list-btn">← ${esc(state.returnLabel)}</button>
+            <span class="nw-meta-note">S05 · 상세</span>
+          </div>
+
+          <header class="nw-detail-header">
+            <div class="nw-card-tags">${renderBadges(item)}</div>
+            <h1 class="nw-detail-title">${esc(item.title)}</h1>
+            <p class="nw-detail-lead">${esc(item.summary)}</p>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--border)">
+              <div class="nw-meta" style="margin:0;padding:0">
+                <time datetime="${esc(item.publishedAt)}">게시일 ${fmtDate(item.publishedAt)}</time>
+                <span class="nw-meta-dot" aria-hidden="true"></span>
+                <span>출처: <strong style="color:var(--fg)">${esc(item.source)}</strong></span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="nw-btn nw-btn-sm" id="detail-share-btn">링크 복사</button>
+                ${item.sourceUrl ? `<a class="nw-btn nw-btn-sm nw-btn-primary" href="${esc(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>` : ""}
+              </div>
+            </div>
+          </header>
+
+          <figure class="nw-detail-figure">
+            <div class="nw-detail-figure-media">
+              <img src="${img}" alt="분류용 편집 이미지" />
+            </div>
+            <figcaption class="nw-detail-caption">분류용 편집 이미지 · 실제 게임 스크린샷이나 공식 키 아트가 아닙니다.</figcaption>
+          </figure>
+
+          <section class="nw-article-card">
+            <h2 class="nw-section-title" style="font-size:17px">주요 내용</h2>
+            ${(item.details || []).map(d => `<p>${esc(d)}</p>`).join("")}
+          </section>
+
+          ${pa ? `
+          <section class="nw-patch-panel" aria-label="버전별 패치 분석">
+            <div class="nw-patch-head">
+              <h2 class="nw-patch-head-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                패치 분석 · ${esc(pa.version)}
+              </h2>
+              <span class="nw-badge ${isOutdated ? "nw-badge-warning" : "nw-badge-positive"}">
+                ${isOutdated ? `이전 패치 기준 (현재 ${esc(g.currentPatchVersion)})` : "공식 변경점 기반 예상"}
+              </span>
+            </div>
+            ${isOutdated ? `
+              <div style="padding:14px 20px 0">
+                <div class="nw-alert nw-alert-warning">
+                  <strong>이전 패치 안내:</strong> 이후 버전(${esc(g.currentPatchVersion)})이 적용되었습니다. 아래 구성은 <strong>${esc(pa.version)}</strong> 기준입니다.
+                </div>
+              </div>
+            ` : ""}
+            <dl class="nw-patch-kv">
+              <div><dt>적용 버전</dt><dd class="tabular">${esc(pa.version)}</dd></div>
+              <div><dt>적용 모드</dt><dd>${esc(pa.mode)}</dd></div>
+              <div><dt>적용일 / 검토일</dt><dd class="tabular">${esc(pa.rollout?.[0]?.date || item.publishedAt)} · ${esc(pa.reviewedAt)}</dd></div>
+            </dl>
+            <div class="nw-patch-body">
+              <div>
+                <h3 class="nw-patch-sub">1. 공식 변경점</h3>
+                <ul class="nw-patch-list">${(pa.changes || []).map(ch => `<li>${esc(ch)}</li>`).join("")}</ul>
+              </div>
+              <div>
+                <h3 class="nw-patch-sub">2. 유리해진 구성과 선택 조건</h3>
+                ${(pa.recommendations || []).length ? (pa.recommendations || []).map(r => `
+                  <div class="nw-rec-card">
+                    <div class="nw-rec-title">${esc(r.name)}</div>
+                    ${(r.core || []).length ? `<div class="nw-rec-core">${r.core.map(u => `<span class="nw-rec-unit">${esc(u)}</span>`).join("")}</div>` : ""}
+                    <p class="nw-rec-note"><strong>근거:</strong> ${esc(r.reason)}</p>
+                    <p class="nw-rec-note"><strong>선택 조건:</strong> ${esc(r.condition)}</p>
+                  </div>
+                `).join("") : `<p class="nw-meta-note">현재 근거가 부족해 추천 구성을 제공하지 않습니다.</p>`}
+              </div>
+              ${(pa.cautions || []).length ? `
+              <div>
+                <h3 class="nw-patch-sub">3. 주의할 구성</h3>
+                <div class="nw-alert nw-alert-warning"><ul style="margin:0;padding-left:16px">${pa.cautions.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>
+              </div>` : ""}
+            </div>
+          </section>
+          ` : ""}
+
+          <section class="nw-article-card">
+            <h2 class="nw-section-title" style="font-size:17px">원문 및 추가 출처</h2>
+            <ul class="nw-patch-list">
+              ${item.sourceUrl ? `<li><a href="${esc(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);font-weight:600;text-decoration:underline">${esc(item.source)} 원문 열기 ↗</a></li>` : ""}
+              ${(item.additionalSources || []).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);text-decoration:underline">${esc(s.label)} ↗</a></li>`).join("")}
+            </ul>
+          </section>
+
+          ${related.length ? `
+          <section>
+            <div class="nw-section-head">
+              <h2 class="nw-section-title">관련 정보 <span class="nw-section-count tabular">${related.length}</span></h2>
+            </div>
+            <div class="nw-list">${related.map(r => renderRow(r)).join("")}</div>
+          </section>` : ""}
+        </div>
+      `;
+    }
+
+    function renderStates() {
+      return `
+        <div class="nw-page-head">
+          <span class="nw-page-eyebrow">S06 · Empty & Error States</span>
+          <h1 class="nw-page-title">빈 결과 · 오류 · 이미지 대체 상태</h1>
+          <p class="nw-page-desc">모든 예외 화면에서 사용자가 막히지 않도록 명확한 안내 문구와 복구 동작을 제공합니다.</p>
+        </div>
+        <div class="nw-state-grid">
+          <div class="nw-state-box">
+            <span class="nw-badge nw-badge-neutral">검색 결과 없음</span>
+            <p class="nw-state-title">‘없는키워드’에 대한 결과가 없습니다</p>
+            <p class="nw-state-desc">검색어는 유지한 채 필터만 초기화하거나 철자를 다시 확인해 보세요.</p>
+            <button type="button" class="nw-btn nw-btn-primary">검색 필터 초기화</button>
+          </div>
+          <div class="nw-state-box">
+            <span class="nw-badge nw-badge-neutral">스팀 유형 0건</span>
+            <p class="nw-state-title">선택한 유형의 스팀 소식이 없습니다</p>
+            <p class="nw-state-desc">전체 유형으로 돌아가면 스팀 플랫폼 뉴스와 업데이트를 모두 볼 수 있습니다.</p>
+            <button type="button" class="nw-btn nw-btn-primary" data-go-steam-all>전체 유형 보기</button>
+          </div>
+          <div class="nw-state-box">
+            <span class="nw-badge nw-badge-danger">404 / 잘못된 ID</span>
+            <p class="nw-state-title">요청한 정보를 찾을 수 없습니다</p>
+            <p class="nw-state-desc">삭제되었거나 공개되지 않은 주소입니다. 홈에서 최신 소식을 확인하세요.</p>
+            <button type="button" class="nw-btn" data-nav="home">홈으로 이동</button>
+          </div>
+          <div class="nw-state-box">
+            <span class="nw-badge nw-badge-warning">로딩 오류</span>
+            <p class="nw-state-title">정보를 불러오지 못했습니다</p>
+            <p class="nw-state-desc">일시적인 문제일 수 있습니다. 다시 시도해 주세요.</p>
+            <button type="button" class="nw-btn nw-btn-primary">다시 시도</button>
+          </div>
+        </div>
+        <section>
+          <div class="nw-section-head"><h2 class="nw-section-title">이미지 로딩 실패 시 16:9 대체 영역</h2></div>
+          <div class="nw-card-grid">
+            <div class="nw-card" style="cursor:default">
+              <div class="nw-card-media"><div class="nw-img-fallback">16:9 이미지 대체 영역 (레이아웃 높이 유지)</div></div>
+              <div class="nw-card-body">
+                <div class="nw-card-tags"><span class="nw-badge nw-badge-neutral">레이아웃 보호</span></div>
+                <h3 class="nw-card-title">썸네일 실패 시에도 카드 높이 유지</h3>
+                <p class="nw-card-summary">개별 이미지 → 분류용 편집 이미지 → 16:9 대체 영역 순으로 폴백합니다.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTokens() {
+      const swatches = [
+        ["--bg", "페이지 배경"],
+        ["--surface", "카드/헤더 표면"],
+        ["--surface-subtle", "보조 표면"],
+        ["--fg", "본문·제목"],
+        ["--fg-muted", "날짜·출처·보조"],
+        ["--accent", "브랜드 강조/CTA"],
+        ["--accent-soft", "선택 탭/추천 표면"],
+        ["--border", "1px 구분선"],
+        ["--positive", "분석/성공"],
+        ["--warning", "이전 패치/주의"],
+        ["--danger", "오류/부정"],
+      ];
+      const cs = getComputedStyle(document.getElementById("preview-frame"));
+      return `
+        <div class="nw-page-head">
+          <span class="nw-page-eyebrow">Design System Overview</span>
+          <h1 class="nw-page-title">현재 선택된 톤: ${esc(cs.getPropertyValue("--theme-label").replace(/"/g, ""))}</h1>
+          <p class="nw-page-desc">상단 <strong>톤 비교(A/B/C)</strong> 버튼을 누르면 아래 색상·타이포·버튼·칩·배지 토큰이 실시간으로 바뀝니다.</p>
+        </div>
+
+        <section>
+          <div class="nw-section-head"><h2 class="nw-section-title">컬러 토큰</h2></div>
+          <div class="nw-spec-grid">
+            ${swatches.map(([v, label]) => {
+              const val = cs.getPropertyValue(v).trim();
+              return `
+                <div class="nw-swatch">
+                  <div class="nw-swatch-color" style="background:${val}"></div>
+                  <div class="nw-swatch-info">
+                    <strong>${label}</strong>
+                    <span class="tabular" style="color:var(--fg-muted)">${v} · ${val}</span>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </section>
+
+        <section>
+          <div class="nw-section-head"><h2 class="nw-section-title">버튼 · 배지 · 칩 · 입력 상태</h2></div>
+          <div class="nw-article-card">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              <button type="button" class="nw-btn nw-btn-primary">원문 보기 (Primary)</button>
+              <button type="button" class="nw-btn">링크 복사 (Secondary)</button>
+              <button type="button" class="nw-btn nw-btn-soft">추천 조건 (Soft)</button>
+              <button type="button" class="nw-btn nw-btn-ghost">목록으로 (Ghost)</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              <span class="nw-badge nw-badge-neutral">전략적 팀 전투</span>
+              <span class="nw-badge nw-badge-accent">게임 이슈</span>
+              <span class="nw-badge nw-badge-positive">패치 분석 19.2b</span>
+              <span class="nw-badge nw-badge-warning">이전 패치 분석 19.2</span>
+              <span class="nw-badge nw-badge-danger">오류 안내</span>
+            </div>
+            <div class="nw-chip-row">
+              <button type="button" class="nw-chip" aria-pressed="true">선택됨</button>
+              <button type="button" class="nw-chip" aria-pressed="false">신작·출시</button>
+              <button type="button" class="nw-chip" aria-pressed="false">게임 이슈</button>
+              <button type="button" class="nw-chip" aria-pressed="false">게임사 이슈</button>
+              <button type="button" class="nw-chip" aria-pressed="false">산업·플랫폼</button>
+            </div>
+            <div style="max-width:360px">
+              <input class="nw-input" style="padding-left:12px" type="text" placeholder="기본 입력 상태 (4px 리듬)" />
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="nw-section-head"><h2 class="nw-section-title">편집 이미지 5종 (실제 로컬 자산)</h2></div>
+          <div class="nw-card-grid">
+            ${Object.entries(IMG_MAP).map(([k, src]) => `
+              <div class="nw-card" style="cursor:default">
+                <div class="nw-card-media"><img src="${src}" alt="${k}" /></div>
+                <div class="nw-card-body"><strong>${k}.webp</strong><span class="nw-meta-note">${src}</span></div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function render() {
+      renderHeaderNav();
+      const main = document.getElementById("app-main");
+      switch (state.screen) {
+        case "home": main.innerHTML = renderHome(); break;
+        case "updates": main.innerHTML = renderUpdates(); break;
+        case "news": main.innerHTML = renderNews(); break;
+        case "company": main.innerHTML = renderCompany(); break;
+        case "search": main.innerHTML = renderSearch(); break;
+        case "detail": main.innerHTML = renderDetail(); break;
+        case "states": main.innerHTML = renderStates(); break;
+        case "tokens": main.innerHTML = renderTokens(); break;
+        default: main.innerHTML = renderHome();
+      }
+      bindDynamicEvents();
+    }
+
+    function openDetail(id) {
+      const labelMap = {
+        home: "홈으로",
+        updates: "업데이트 목록으로",
+        news: "전체 뉴스로",
+        company: `${companyById[state.company]?.name || "목록"}으로`,
+        search: `‘${state.query}’ 검색 결과로`,
+      };
+      state.returnLabel = labelMap[state.screen] || "이전 목록으로";
+      state.returnAction = {
+        screen: state.screen,
+        company: state.company,
+        game: state.game,
+        sort: state.sort,
+        newsCategory: state.newsCategory,
+        steamType: state.steamType,
+        query: state.query,
+      };
+      state.detailId = id;
+      state.screen = "detail";
+      render();
+      document.getElementById("preview-frame").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function bindDynamicEvents() {
+      document.querySelectorAll("[data-open-detail]").forEach(el => {
+        el.addEventListener("click", () => openDetail(el.dataset.openDetail));
+        el.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openDetail(el.dataset.openDetail);
+          }
+        });
+      });
+
+      document.querySelectorAll("#app-main [data-nav]").forEach(el => {
+        el.addEventListener("click", e => {
+          e.preventDefault();
+          state.screen = el.dataset.nav;
+          render();
+        });
+      });
+
+      const fg = document.getElementById("filter-game");
+      if (fg) fg.addEventListener("change", () => { state.game = fg.value; render(); });
+
+      const fs = document.getElementById("filter-sort");
+      if (fs) fs.addEventListener("change", () => { state.sort = fs.value; render(); });
+
+      const fst = document.getElementById("filter-search-type");
+      if (fst) fst.addEventListener("change", () => { state.searchType = fst.value; render(); });
+
+      document.querySelectorAll("[data-news-cat]").forEach(b => {
+        b.addEventListener("click", () => { state.newsCategory = b.dataset.newsCat; render(); });
+      });
+
+      const mcat = document.getElementById("filter-news-cat-mobile");
+      if (mcat) mcat.addEventListener("change", () => { state.newsCategory = mcat.value; render(); });
+
+      document.querySelectorAll("[data-steam-type]").forEach(b => {
+        b.addEventListener("click", () => { state.steamType = b.dataset.steamType; render(); });
+      });
+
+      const rg = document.getElementById("reset-game-btn");
+      if (rg) rg.addEventListener("click", () => { state.game = "all"; render(); });
+
+      const rc = document.getElementById("reset-company-btn");
+      if (rc) rc.addEventListener("click", () => {
+        state.game = "all";
+        state.newsCategory = "all";
+        state.steamType = "all";
+        render();
+      });
+
+      const rs = document.getElementById("reset-search-filter-btn");
+      if (rs) rs.addEventListener("click", () => { state.game = "all"; state.searchType = "all"; render(); });
+
+      const back = document.getElementById("back-to-list-btn");
+      if (back) back.addEventListener("click", () => {
+        Object.assign(state, state.returnAction);
+        render();
+      });
+
+      const ds = document.getElementById("detail-share-btn");
+      if (ds) ds.addEventListener("click", () => showToast(`상세 링크가 복사되었습니다 (시안: /issues/${state.detailId})`));
+
+      const gsa = document.querySelector("[data-go-steam-all]");
+      if (gsa) gsa.addEventListener("click", () => { state.screen = "company"; state.company = "steam"; state.steamType = "all"; render(); });
+    }
+
+    // Header static events
+    document.getElementById("primary-nav").addEventListener("click", e => {
+      const btn = e.target.closest("[data-nav]");
+      if (!btn) return;
+      state.screen = btn.dataset.nav;
+      render();
+    });
+
+    document.querySelector(".nw-wordmark").addEventListener("click", e => {
+      e.preventDefault();
+      state.screen = "home";
+      state.game = "all";
+      render();
+    });
+
+    document.getElementById("company-nav").addEventListener("click", e => {
+      const btn = e.target.closest("[data-company]");
+      if (!btn) return;
+      const cid = btn.dataset.company;
+      if (cid === "all") {
+        state.screen = "news";
+        state.company = "all";
+      } else {
+        state.screen = "company";
+        state.company = cid;
+        state.game = "all";
+        state.newsCategory = "all";
+        state.steamType = "all";
+      }
+      render();
+    });
+
+    document.getElementById("search-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const val = document.getElementById("search-input").value.trim();
+      if (!val) {
+        showToast("검색어를 입력해 주세요.");
+        return;
+      }
+      state.query = val;
+      state.searchType = "all";
+      state.game = "all";
+      state.screen = "search";
+      render();
+    });
+
+    document.getElementById("site-share-btn").addEventListener("click", () => {
+      showToast("NEWSWEN 메인 주소가 복사되었습니다 (시안)");
+    });
+
+    // Prototype toolbar events
+    document.getElementById("theme-buttons").addEventListener("click", e => {
+      const btn = e.target.closest("[data-theme-set]");
+      if (!btn) return;
+      const t = btn.dataset.themeSet;
+      document.documentElement.setAttribute("data-theme", t);
+      document.querySelectorAll("[data-theme-set]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      if (state.screen === "tokens") render();
+    });
+
+    document.getElementById("vp-buttons").addEventListener("click", e => {
+      const btn = e.target.closest("[data-vp-set]");
+      if (!btn) return;
+      const vp = btn.dataset.vpSet;
+      document.getElementById("preview-frame").setAttribute("data-vp", vp);
+      document.querySelectorAll("[data-vp-set]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    });
+
+    document.getElementById("screen-buttons").addEventListener("click", e => {
+      const btn = e.target.closest("[data-go]");
+      if (!btn) return;
+      const go = btn.dataset.go;
+      if (go.startsWith("detail:")) {
+        state.detailId = go.split(":")[1];
+        state.screen = "detail";
+        state.returnLabel = "홈으로";
+        state.returnAction = { screen: "home" };
+      } else if (go.startsWith("company:")) {
+        state.company = go.split(":")[1];
+        state.screen = "company";
+        state.game = "all";
+        state.newsCategory = "all";
+        state.steamType = "all";
+      } else {
+        state.screen = go;
+      }
+      render();
+      document.getElementById("preview-frame").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    render();
+  </script>
+</body>
+</html>

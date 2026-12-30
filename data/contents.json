@@ -1,0 +1,2138 @@
+[
+  {
+    "id": "tft-19-2b",
+    "gameId": "tft",
+    "companyIds": [
+      "riot"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "밸런스 패치",
+    "title": "롤체 19.2b 추가 패치 · 애니와 잭스 하향",
+    "summary": "연말 추가 패치에서 애니의 보호막과 잭스의 강화 공격 피해가 줄었습니다.",
+    "details": [
+      "라이엇은 애니·애쉬·룰루 리롤과 잭스 중심 리롤의 위력을 낮추기 위해 후속 밸런스 조정을 적용했습니다.",
+      "스미치 해금 조건에 R&B 특성이 다시 반영되며, 일부 전투에서 서버가 중단되던 오류도 수정됐습니다."
+    ],
+    "publishedAt": "2026-12-18",
+    "source": "라이엇 게임즈",
+    "sourceUrl": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/",
+    "image": null,
+    "keywords": [
+      "하트스틸",
+      "HEARTSTEEL",
+      "아펠리오스",
+      "애니",
+      "잭스",
+      "프리즘 투어"
+    ],
+    "patchAnalysis": {
+      "version": "19.2b",
+      "mode": "세트 19 프리즘 투어 · 랭크",
+      "reviewedAt": "2026-12-30",
+      "changes": [
+        "애니 보호막의 주문력 계수가 325/375/525%에서 300/350/475%로 감소했습니다.",
+        "잭스 강화 공격 피해의 주문력 계수가 200/300/480%에서 190/285/450%로 감소했습니다."
+      ],
+      "recommendations": [
+        {
+          "name": "7 하트스틸 아펠리오스",
+          "core": [
+            "아펠리오스",
+            "크산테",
+            "요네",
+            "알룬",
+            "이즈리얼",
+            "세트",
+            "케인"
+          ],
+          "reason": "19.2의 하트스틸 7 상향이 유지됩니다. 19.2b에서는 경쟁 리롤 덱의 보호막과 피해가 줄어, 초반 체력을 보존하며 후반 덱을 완성할 여지가 생겼습니다.",
+          "condition": "초반에 하트스틸을 빠르게 모았을 때 고려하세요. 알룬이나 요네를 2성으로 만들어 아펠리오스를 해금하고, 후반 아펠리오스 2성에 쓸 골드를 남기세요."
+        }
+      ],
+      "cautions": [
+        "애니·애쉬·룰루 리롤은 애니 보호막이 줄었고, EDM 잭스 리롤은 잭스의 강화 공격 피해가 감소했습니다."
+      ],
+      "rollout": [
+        {
+          "platform": "추가 패치",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    "additionalSources": [
+      {
+        "label": "라이엇 19.2 기본 패치 노트 (한국어)",
+        "url": "https://teamfighttactics.leagueoflegends.com/ko-kr/news/game-updates/teamfight-tactics-patch-19-2/"
+      },
+      {
+        "label": "PivotTFT · 19.2b 하트스틸 아펠리오스 구성과 해금 조건",
+        "url": "https://www.pivottft.com/comps/heartsteel-aphelios/"
+      }
+    ],
+    "priority": 5,
+    "priorityReason": "랭크 조합 선택과 연결되는 주요 밸런스 변경",
+    "isFeatured": true,
+    "isDemo": false,
+    "updateCategory": "patch"
+  },
+  {
+    "id": "tft-19-2",
+    "gameId": "tft",
+    "companyIds": [
+      "riot"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "밸런스 패치",
+    "title": "롤체 19.2 패치 · 하트스틸 7 상향",
+    "summary": "프리즘 투어 첫 주요 밸런스 패치에서 하트스틸 7이 상향됐고, 룰루의 적중 시 효과가 수정됐습니다.",
+    "details": [
+      "하트스틸, 비전 마법사, 클래식 등 특성별 보상이 조정됐습니다.",
+      "더블 업에서는 일반 모드와의 격차를 줄이기 위해 자원 획득량을 낮췄습니다."
+    ],
+    "publishedAt": "2026-12-15T19:00:00Z",
+    "source": "라이엇 게임즈",
+    "sourceUrl": "https://teamfighttactics.leagueoflegends.com/ko-kr/news/game-updates/teamfight-tactics-patch-19-2/",
+    "image": null,
+    "keywords": [
+      "하트스틸",
+      "HEARTSTEEL",
+      "아펠리오스",
+      "프리즘 투어"
+    ],
+    "patchAnalysis": {
+      "version": "19.2",
+      "mode": "세트 19 프리즘 투어 · 랭크",
+      "reviewedAt": "2026-12-30",
+      "changes": [
+        "하트스틸 7 활성화 시 하트스틸 유닛이 받는 강화 효과가 +120%에서 +140%로 증가했습니다.",
+        "룰루의 효과가 애쉬의 세 발에 각각 적용되도록 수정됐고, 애쉬의 개별 타격 계수는 60%에서 45%로 조정됐습니다.",
+        "EDM 잭스의 레이저 피해 계수가 주문력 50/75/115%에서 42/63/100%로 감소했습니다."
+      ],
+      "recommendations": [
+        {
+          "name": "7 하트스틸 아펠리오스",
+          "core": [
+            "아펠리오스",
+            "크산테",
+            "요네",
+            "알룬",
+            "이즈리얼",
+            "세트",
+            "케인"
+          ],
+          "reason": "7 하트스틸을 완성하면 아펠리오스와 크산테가 받는 특성 보너스가 커져 후반 딜과 탱킹에 이득을 봅니다.",
+          "condition": "하트스틸을 초반에 모았을 때 선택하세요. 알룬이나 요네 2성으로 아펠리오스를 해금한 뒤 7 구간을 완성할 골드와 체력을 확보하세요."
+        },
+        {
+          "name": "애쉬·룰루 리롤",
+          "core": [
+            "애쉬",
+            "룰루",
+            "애니"
+          ],
+          "reason": "룰루의 적중 시 효과가 애쉬의 세 발에 따로 적용돼, 개별 타격 계수 감소를 감안해도 둘을 함께 쓸 때의 효과가 커졌습니다.",
+          "condition": "애쉬와 룰루를 초반에 확보하고 앞라인을 마련했을 때 노려볼 만합니다."
+        }
+      ],
+      "cautions": [
+        "EDM 잭스에 의존하는 구성은 레이저 피해가 줄어 이전 버전과 같은 화력을 기대하기 어렵습니다."
+      ],
+      "rollout": [
+        {
+          "platform": "본 패치",
+          "date": "2026-12-15"
+        }
+      ]
+    },
+    "additionalSources": [
+      {
+        "label": "Mobalytics · 세트 19 하트스틸 구성과 운용",
+        "url": "https://mobalytics.gg/tft/guides/set-19-heartsteel"
+      }
+    ],
+    "priority": 4,
+    "priorityReason": "랭크 조합 선택과 연결되는 주요 밸런스 변경",
+    "isFeatured": false,
+    "isDemo": false,
+    "updateCategory": "patch"
+  },
+  {
+    "id": "maplestory-1-2-422",
+    "gameId": "maplestory",
+    "companyIds": [
+      "nexon"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "콘텐츠 업데이트",
+    "title": "메이플스토리 1.2.422 · 최고 레벨 확장과 울티마 폴리스",
+    "summary": "신규 지역 울티마 폴리스가 추가되고 캐릭터 최고 레벨이 확장됐습니다.",
+    "details": [
+      "신규 지역 울티마 폴리스의 입장 조건과 퀘스트가 공개됐습니다.",
+      "단축키 변경 화면을 개편하고, 스킬 재사용 대기시간을 확인할 수 있는 즐겨찾기를 추가했습니다."
+    ],
+    "publishedAt": "2026-12-17",
+    "source": "넥슨 메이플스토리",
+    "sourceUrl": "https://maplestory.nexon.com/News/Update/818",
+    "image": null,
+    "keywords": [
+      "1.2.422",
+      "울티마 폴리스",
+      "최고 레벨",
+      "재사용 대기시간"
+    ],
+    "priority": 4,
+    "priorityReason": "새 지역과 최고 레벨 확장",
+    "isFeatured": true,
+    "isDemo": false,
+    "updateCategory": "patch"
+  },
+  {
+    "id": "u-001",
+    "gameId": "astral-frontier",
+    "companyIds": [],
+    "scope": "game",
+    "type": "update",
+    "category": "신규 지역",
+    "title": "신규 성계 '벨라 성운' 개방 및 탐사 임무 추가",
+    "summary": "새로운 성계 벨라 성운이 열리고, 이곳에서만 진행할 수 있는 탐사 임무 12종이 추가됩니다.",
+    "details": [
+      "벨라 성운 성계가 개방되며 레벨 40 이상 이용자가 입장할 수 있습니다.",
+      "성운 전용 탐사 임무 12종과 보상 함선 부품이 추가됩니다.",
+      "성운 내부에서는 일정 시간마다 이온 폭풍이 발생해 항로가 바뀝니다.",
+      "기존 성계의 워프 게이트에서 벨라 성운으로 바로 이동할 수 있습니다."
+    ],
+    "publishedAt": "2026-12-27T10:00:00+09:00",
+    "source": "아스트랄 프론티어 공식 홈페이지 (예시)",
+    "sourceUrl": null,
+    "image": "/images/astral-frontier.png",
+    "keywords": [
+      "벨라 성운",
+      "신규 지역",
+      "탐사",
+      "Astral Frontier"
+    ],
+    "priority": 5,
+    "isFeatured": false,
+    "isDemo": true
+  },
+  {
+    "id": "u-002",
+    "gameId": "harvest-valley",
+    "companyIds": [],
+    "scope": "game",
+    "type": "update",
+    "category": "게임 내 이벤트",
+    "title": "겨울 축제 이벤트 시작, 눈꽃 장식 아이템 획득 가능",
+    "summary": "기간 한정 겨울 축제가 열리며 미니게임과 눈꽃 장식 보상이 제공됩니다.",
+    "details": [
+      "마을 광장에서 겨울 축제 미니게임 3종을 즐길 수 있습니다.",
+      "미니게임 점수에 따라 눈꽃 장식 아이템을 받을 수 있습니다.",
+      "이벤트 기간 동안 겨울 작물의 성장 속도가 빨라집니다."
+    ],
+    "publishedAt": "2026-12-26T14:00:00+09:00",
+    "source": "하베스트 밸리 공식 공지 (예시)",
+    "sourceUrl": null,
+    "image": "/images/harvest-valley.png",
+    "keywords": [
+      "겨울 축제",
+      "이벤트",
+      "장식",
+      "Harvest Valley"
+    ],
+    "priority": 4,
+    "isFeatured": false,
+    "isDemo": true
+  },
+  {
+    "id": "u-003",
+    "gameId": "neon-circuit",
+    "companyIds": [],
+    "scope": "game",
+    "type": "update",
+    "category": "밸런스 변경",
+    "title": "부스트 게이지 충전량 조정 및 일부 차량 성능 변경",
+    "summary": "드리프트로 얻는 부스트 게이지 충전량이 줄고, 경량급 차량 3종의 최고 속도가 조정됩니다.",
+    "details": [
+      "드리프트 시 부스트 게이지 충전량이 15% 감소합니다.",
+      "경량급 차량 3종의 최고 속도가 소폭 하향됩니다.",
+      "중량급 차량의 코너링 감속이 완화됩니다.",
+      "랭크 경기 매칭 기준은 변경되지 않습니다."
+    ],
+    "publishedAt": "2026-12-25T11:00:00+09:00",
+    "source": "네온 서킷 개발자 노트 (예시)",
+    "sourceUrl": null,
+    "image": "/images/neon-circuit.png",
+    "keywords": [
+      "부스트",
+      "밸런스",
+      "차량",
+      "Neon Circuit"
+    ],
+    "priority": 3,
+    "isFeatured": false,
+    "isDemo": true
+  },
+  {
+    "id": "u-004",
+    "gameId": "crown-tactics",
+    "companyIds": [],
+    "scope": "game",
+    "type": "update",
+    "category": "신규 캐릭터",
+    "title": "신규 지휘관 '방패기사 엘런' 합류",
+    "summary": "아군 보호에 특화된 신규 지휘관 엘런이 추가되고, 전용 스토리 임무가 함께 공개됩니다.",
+    "details": [
+      "신규 지휘관 엘런은 인접한 아군이 받는 피해를 대신 받는 능력을 가집니다.",
+      "엘런 전용 스토리 임무 5개가 추가됩니다.",
+      "엘런 획득 확률이 높아지는 모집 기간이 함께 진행됩니다."
+    ],
+    "publishedAt": "2026-12-24T16:00:00+09:00",
+    "source": "크라운 택틱스 공식 홈페이지 (예시)",
+    "sourceUrl": null,
+    "image": "/images/crown-tactics.png",
+    "keywords": [
+      "엘런",
+      "신규 지휘관",
+      "캐릭터",
+      "Crown Tactics"
+    ],
+    "priority": 4,
+    "isFeatured": false,
+    "isDemo": true
+  },
+  {
+    "id": "u-005",
+    "gameId": "astral-frontier",
+    "companyIds": [],
+    "scope": "game",
+    "type": "update",
+    "category": "서버 점검",
+    "title": "12월 30일 정기 서버 점검 안내",
+    "summary": "12월 30일 오전 6시부터 10시까지 정기 점검이 진행되며, 점검 중에는 접속할 수 없습니다.",
+    "details": [
+      "점검 시간: 12월 30일 오전 6시 ~ 10시 (예정)",
+      "점검 중에는 게임 접속과 상점 이용이 제한됩니다.",
+      "점검 시간은 상황에 따라 연장될 수 있습니다.",
+      "점검 완료 후 보상 우편이 지급됩니다."
+    ],
+    "publishedAt": "2026-12-23T18:00:00+09:00",
+    "source": "아스트랄 프론티어 공식 공지 (예시)",
+    "sourceUrl": null,
+    "image": null,
+    "keywords": [
+      "점검",
+      "서버",
+      "정기 점검",
+      "Astral Frontier"
+    ],
+    "priority": 2,
+    "isFeatured": false,
+    "isDemo": true
+  },
+  {
+    "id": "u-006",
+    "gameId": "harvest-valley",
+    "companyIds": [],
+    "scope": "game",
+    "type": "update",
+    "category": "시스템 개선",
+    "title": "창고 정리 기능 개선 및 자동 분류 옵션 추가",
+    "summary": "창고 아이템을 종류별로 자동 정리하는 옵션이 생기고, 보관 칸이 20칸 늘어납니다.",
+    "details": [
+      "창고 화면에 자동 분류 버튼이 추가됩니다.",
+      "기본 창고 보관 칸이 20칸 늘어납니다.",
+      "자주 쓰는 아이템을 상단에 고정할 수 있습니다."
+    ],
+    "publishedAt": "2026-12-22T10:30:00+09:00",
+    "source": "하베스트 밸리 공식 공지 (예시)",
+    "sourceUrl": null,
+    "image": "/images/harvest-valley.png",
+    "keywords": [
+      "창고",
+      "편의성",
+      "시스템 개선",
+      "Harvest Valley"
+    ],
+    "priority": 2,
+    "isFeatured": false,
+    "isDemo": true
+  },
+  {
+    "id": "u-007",
+    "gameId": "neon-circuit",
+    "companyIds": [],
+    "scope": "game",
+    "type": "update",
+    "category": "신규 콘텐츠",
+    "title": "야간 시가지 트랙 '크롬 애비뉴' 추가",
+    "summary": "비 오는 밤 시가지를 달리는 신규 트랙과 해당 트랙 전용 타임 어택 모드가 추가됩니다.",
+    "details": [
+      "신규 트랙 크롬 애비뉴가 모든 모드에 추가됩니다.",
+      "노면이 젖어 있어 제동 거리가 길어지는 특성이 있습니다.",
+      "전용 타임 어택 순위표가 시즌 동안 운영됩니다."
+    ],
+    "publishedAt": "2026-12-21T12:00:00+09:00",
+    "source": "네온 서킷 공식 홈페이지 (예시)",
+    "sourceUrl": null,
+    "image": "/images/neon-circuit.png",
+    "keywords": [
+      "크롬 애비뉴",
+      "트랙",
+      "타임 어택",
+      "Neon Circuit"
+    ],
+    "priority": 4,
+    "isFeatured": false,
+    "isDemo": true
+  },
+  {
+    "id": "u-008",
+    "gameId": "crown-tactics",
+    "companyIds": [],
+    "scope": "game",
+    "type": "update",
+    "category": "오류 수정",
+    "title": "전투 중 화면 멈춤 현상 등 오류 수정",
+    "summary": "특정 스킬 사용 시 전투 화면이 멈추던 현상을 포함한 오류 7건이 수정되었습니다.",
+    "details": [
+      "광역 스킬을 연속으로 사용하면 화면이 멈추던 현상을 수정했습니다.",
+      "일부 임무에서 보상이 두 번 표시되던 문제를 수정했습니다.",
+      "설정 화면의 글자가 잘려 보이던 문제를 수정했습니다."
+    ],
+    "publishedAt": "2026-12-20T09:00:00+09:00",
+    "source": "크라운 택틱스 공식 공지 (예시)",
+    "sourceUrl": null,
+    "image": "/images/crown-tactics.png",
+    "keywords": [
+      "오류",
+      "버그",
+      "수정",
+      "Crown Tactics"
+    ],
+    "priority": 3,
+    "isFeatured": false,
+    "isDemo": true
+  },
+  {
+    "id": "u-009",
+    "gameId": "astral-frontier",
+    "companyIds": [],
+    "scope": "game",
+    "type": "update",
+    "category": "패치 노트",
+    "title": "1.8 버전 패치 노트",
+    "summary": "함선 조작 감도 설정 추가, 거래소 수수료 조정 등 1.8 버전의 변경 사항을 정리했습니다.",
+    "details": [
+      "함선 조작 감도를 세부적으로 설정할 수 있습니다.",
+      "거래소 판매 수수료가 일부 조정됩니다.",
+      "임무 목록에 진행도 표시가 추가됩니다.",
+      "일부 번역 오류가 수정됩니다."
+    ],
+    "publishedAt": "2026-12-18T15:00:00+09:00",
+    "source": "아스트랄 프론티어 공식 홈페이지 (예시)",
+    "sourceUrl": null,
+    "image": "/images/astral-frontier.png",
+    "keywords": [
+      "패치 노트",
+      "1.8",
+      "거래소",
+      "Astral Frontier"
+    ],
+    "priority": 3,
+    "isFeatured": false,
+    "isDemo": true
+  },
+  {
+    "id": "u-010",
+    "gameId": "harvest-valley",
+    "companyIds": [],
+    "scope": "game",
+    "type": "update",
+    "category": "운영 공지",
+    "title": "부적절한 거래 행위에 대한 운영 정책 안내",
+    "summary": "이용자 간 거래에서 발생하는 부적절한 행위를 줄이기 위한 운영 정책이 안내되었습니다.",
+    "details": [
+      "외부 사이트를 통한 아이템 거래는 제재 대상입니다.",
+      "의심 거래는 게임 내 신고 기능으로 접수할 수 있습니다.",
+      "정책은 공지일 기준 7일 후부터 적용됩니다."
+    ],
+    "publishedAt": "2026-12-15T11:00:00+09:00",
+    "source": "하베스트 밸리 공식 공지 (예시)",
+    "sourceUrl": null,
+    "image": null,
+    "keywords": [
+      "운영 정책",
+      "거래",
+      "제재",
+      "Harvest Valley"
+    ],
+    "priority": 1,
+    "isFeatured": false,
+    "isDemo": true
+  },
+  {
+    "id": "n-001",
+    "gameId": "astral-frontier",
+    "companyIds": [],
+    "scope": "game",
+    "type": "news",
+    "category": "출시 일정 변경",
+    "newsCategory": "release",
+    "title": "아스트랄 프론티어 콘솔판 출시 일정 내년 상반기로 조정",
+    "summary": "개발사는 콘솔판 완성도를 높이기 위해 출시 일정을 내년 상반기로 옮긴다고 밝혔습니다.",
+    "details": [
+      "콘솔판 출시 일정이 내년 상반기로 조정되었습니다.",
+      "개발사는 조작 최적화와 성능 개선을 이유로 들었습니다.",
+      "PC판 업데이트 일정에는 변화가 없습니다."
+    ],
+    "publishedAt": "2026-12-27T17:30:00+09:00",
+    "source": "게임 뉴스 예시 매체",
+    "sourceUrl": null,
+    "image": "/images/astral-frontier.png",
+    "keywords": [
+      "콘솔",
+      "출시 일정",
+      "연기",
+      "Astral Frontier"
+    ],
+    "priority": 5,
+    "isFeatured": true,
+    "isDemo": true
+  },
+  {
+    "id": "n-002",
+    "gameId": null,
+    "companyIds": [],
+    "scope": "industry",
+    "type": "news",
+    "category": "게임 산업 관련 뉴스",
+    "newsCategory": "industry",
+    "title": "연말 게임 전시회, 인디 게임 전용 관 신설",
+    "summary": "올해 연말 게임 전시회에는 인디 게임 전용 관이 처음 마련되어 40여 개 팀이 참가합니다.",
+    "details": [
+      "인디 게임 전용 관이 처음으로 마련됩니다.",
+      "40여 개 개발 팀이 시연 부스를 운영합니다.",
+      "방문객은 현장에서 시연판을 직접 플레이할 수 있습니다."
+    ],
+    "publishedAt": "2026-12-26T09:00:00+09:00",
+    "source": "게임 뉴스 예시 매체",
+    "sourceUrl": null,
+    "image": "/images/industry-expo.png",
+    "keywords": [
+      "전시회",
+      "인디 게임",
+      "산업",
+      "행사"
+    ],
+    "priority": 3,
+    "isFeatured": false,
+    "isDemo": true
+  },
+  {
+    "id": "n-003",
+    "gameId": "harvest-valley",
+    "companyIds": [],
+    "scope": "game",
+    "type": "news",
+    "category": "게임사 관련 소식",
+    "newsCategory": "company",
+    "title": "하베스트 밸리 개발사, 신규 개발 스튜디오 개소",
+    "summary": "하베스트 밸리 개발사가 차기작 개발을 위한 두 번째 스튜디오를 열었다고 발표했습니다.",
+    "details": [
+      "두 번째 개발 스튜디오가 새로 문을 열었습니다.",
+      "신규 스튜디오는 차기작 개발을 담당합니다.",
+      "하베스트 밸리 운영 인력은 기존과 동일하게 유지됩니다."
+    ],
+    "publishedAt": "2026-12-24T13:00:00+09:00",
+    "source": "게임 뉴스 예시 매체",
+    "sourceUrl": null,
+    "image": "/images/industry-studio.png",
+    "keywords": [
+      "개발사",
+      "스튜디오",
+      "차기작",
+      "Harvest Valley"
+    ],
+    "priority": 3,
+    "isFeatured": false,
+    "isDemo": true
+  },
+  {
+    "id": "n-004",
+    "gameId": "neon-circuit",
+    "companyIds": [],
+    "scope": "game",
+    "type": "news",
+    "category": "게임 관련 주요 사건",
+    "newsCategory": "game",
+    "title": "네온 서킷 첫 공식 대회 결승, 온라인 동시 시청 기록",
+    "summary": "네온 서킷 첫 공식 대회 결승전이 열렸으며, 주최 측은 예상보다 많은 시청자가 몰렸다고 밝혔습니다.",
+    "details": [
+      "첫 공식 대회 결승전이 온라인으로 진행되었습니다.",
+      "주최 측은 다음 시즌 대회 일정도 함께 공개했습니다.",
+      "결승 경기는 크롬 애비뉴 트랙에서 진행되었습니다."
+    ],
+    "publishedAt": "2026-12-22T20:00:00+09:00",
+    "source": "e스포츠 예시 매체",
+    "sourceUrl": null,
+    "image": "/images/neon-circuit.png",
+    "keywords": [
+      "대회",
+      "e스포츠",
+      "결승",
+      "Neon Circuit"
+    ],
+    "priority": 4,
+    "isFeatured": false,
+    "isDemo": true
+  },
+  {
+    "id": "n-005",
+    "gameId": null,
+    "companyIds": [],
+    "scope": "industry",
+    "type": "news",
+    "category": "신규 게임 발표",
+    "newsCategory": "company",
+    "title": "중소 개발사 연합, 협동 퍼즐 신작 공동 발표",
+    "summary": "여러 중소 개발사가 함께 만드는 협동 퍼즐 게임이 공개되었으며, 내년 중 체험판이 예정되어 있습니다.",
+    "details": [
+      "중소 개발사 세 곳이 공동으로 신작을 발표했습니다.",
+      "2~4인 협동 퍼즐 장르로 개발되고 있습니다.",
+      "체험판은 내년 중 공개될 예정입니다."
+    ],
+    "publishedAt": "2026-12-19T10:00:00+09:00",
+    "source": "게임 뉴스 예시 매체",
+    "sourceUrl": null,
+    "image": null,
+    "keywords": [
+      "신작",
+      "발표",
+      "협동",
+      "퍼즐"
+    ],
+    "priority": 2,
+    "isFeatured": false,
+    "isDemo": true
+  },
+  {
+    "id": "n-006",
+    "gameId": "harvest-valley",
+    "companyIds": [],
+    "scope": "game",
+    "type": "news",
+    "category": "게임 출시",
+    "newsCategory": "release",
+    "title": "하베스트 밸리 모바일판 정식 출시",
+    "summary": "하베스트 밸리 모바일판이 정식 출시되었으며, PC판과 진행 상황을 연동할 수 있습니다.",
+    "details": [
+      "모바일판이 정식 출시되었습니다.",
+      "같은 계정으로 PC판과 진행 상황을 연동할 수 있습니다.",
+      "출시 기념 보상이 우편으로 지급됩니다."
+    ],
+    "publishedAt": "2026-12-17T11:00:00+09:00",
+    "source": "게임 뉴스 예시 매체",
+    "sourceUrl": null,
+    "image": "/images/harvest-valley.png",
+    "keywords": [
+      "모바일",
+      "출시",
+      "연동",
+      "Harvest Valley"
+    ],
+    "priority": 4,
+    "isFeatured": false,
+    "isDemo": true
+  },
+  {
+    "id": "demo-company-news",
+    "gameId": null,
+    "companyIds": [
+      "riot",
+      "nexon"
+    ],
+    "scope": "company",
+    "type": "news",
+    "category": "게임사 이슈",
+    "newsCategory": "company",
+    "publishedAt": "2026-12-20",
+    "source": "시연 자료",
+    "summary": "회사와 플랫폼 탐색을 확인하기 위한 화면 시연 자료입니다.",
+    "details": [
+      "이 항목으로 탭, 목록 및 상세 화면의 연결을 확인할 수 있습니다."
+    ],
+    "sourceUrl": null,
+    "image": null,
+    "keywords": [],
+    "isDemo": true,
+    "title": "게임사 공동 개발자 행사 예시",
+    "context": {
+      "facts": "두 회사가 관련된 사례를 보여주는 시연 항목입니다.",
+      "followUp": "회사 탭에서 같은 상세 주소를 열 수 있습니다."
+    }
+  },
+  {
+    "id": "demo-steam-news",
+    "gameId": null,
+    "companyIds": [
+      "steam"
+    ],
+    "scope": "platform_wide",
+    "type": "news",
+    "category": "플랫폼 뉴스",
+    "newsCategory": "industry",
+    "publishedAt": "2026-12-20",
+    "source": "시연 자료",
+    "summary": "회사와 플랫폼 탐색을 확인하기 위한 화면 시연 자료입니다.",
+    "details": [
+      "이 항목으로 탭, 목록 및 상세 화면의 연결을 확인할 수 있습니다."
+    ],
+    "sourceUrl": null,
+    "image": null,
+    "keywords": [],
+    "isDemo": true,
+    "title": "스팀 플랫폼 소식 예시"
+  },
+  {
+    "id": "demo-steam-update",
+    "gameId": null,
+    "companyIds": [
+      "steam"
+    ],
+    "scope": "platform_wide",
+    "type": "update",
+    "category": "플랫폼 공지",
+    "publishedAt": "2026-12-20",
+    "source": "시연 자료",
+    "summary": "회사와 플랫폼 탐색을 확인하기 위한 화면 시연 자료입니다.",
+    "details": [
+      "이 항목으로 탭, 목록 및 상세 화면의 연결을 확인할 수 있습니다."
+    ],
+    "sourceUrl": null,
+    "image": null,
+    "keywords": [],
+    "isDemo": true,
+    "title": "스팀 클라이언트 업데이트 예시"
+  },
+  {
+    "id": "tft-19-1b",
+    "gameId": "tft",
+    "companyIds": [
+      "riot"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "밸런스 패치",
+    "title": "롤체 19.1b · 요네와 케일 상향",
+    "summary": "프리즘 투어 개막 직후 추가 패치에서 요네와 케일의 피해가 상향됐습니다.",
+    "details": [
+      "콜라보 특성의 중반 보상과 세라핀 3성 피해도 하향됐습니다."
+    ],
+    "publishedAt": "2026-12-04",
+    "source": "라이엇 게임즈",
+    "sourceUrl": "https://teamfighttactics.leagueoflegends.com/ko-kr/news/game-updates/teamfight-tactics-patch-19-1/",
+    "image": null,
+    "keywords": [
+      "19.1b"
+    ],
+    "priority": 4,
+    "priorityReason": "플레이어의 구성이나 선택 우선순위에 영향을 주는 공식 밸런스 변경",
+    "isDemo": false,
+    "patchAnalysis": {
+      "version": "19.1b",
+      "mode": "세트 19 프리즘 투어 · 랭크",
+      "reviewedAt": "2026-12-30",
+      "changes": [
+        "요네의 주 대상 타격 비율은 50%에서 60%로, 2성 기준 주 대상 피해 계수는 280%에서 300%로 올랐습니다.",
+        "케일의 2성 검당 추가 피해 계수가 주문력 63%에서 68%로 올랐습니다.",
+        "콜라보의 스테이지 3~5 보상 가치가 감소했습니다."
+      ],
+      "recommendations": [
+        {
+          "name": "하트스틸 요네 중심 중반 구성",
+          "core": [
+            "요네",
+            "세트",
+            "크산테"
+          ],
+          "reason": "주 대상 타격과 피해가 모두 올라, 요네에게 아이템을 배분했을 때 중반 전투에서 얻는 이득이 커졌습니다.",
+          "condition": "요네를 일찍 확보하고 앞라인과 공격 아이템을 갖췄을 때 활용할 수 있습니다."
+        }
+      ],
+      "cautions": [
+        "콜라보 고단계 보상을 전제로 중반 전력을 과도하게 희생하는 운영은 이전보다 부담이 큽니다."
+      ],
+      "rollout": [
+        {
+          "platform": "추가 패치",
+          "date": "2026-12-04"
+        }
+      ]
+    },
+    "updateCategory": "patch"
+  },
+  {
+    "id": "lol-26-24",
+    "gameId": "league-of-legends",
+    "companyIds": [
+      "riot"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "밸런스 패치",
+    "title": "롤 26.24 · 베인 Q와 라이즈 주문력 계수 상향",
+    "summary": "2026년 마지막 패치에서 베인과 라이즈가 상향되고 오공의 한타 주기가 길어졌습니다.",
+    "details": [
+      "협곡 밸런스와 함께 칼바람 아수라장 증강, 클래식 모드 오류, 로딩 화면 랭크 표시도 조정됐습니다."
+    ],
+    "publishedAt": "2026-12-08T19:00:00Z",
+    "source": "라이엇 게임즈",
+    "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-24-notes/",
+    "image": null,
+    "keywords": [
+      "26.24"
+    ],
+    "priority": 4,
+    "priorityReason": "플레이어의 구성이나 선택 우선순위에 영향을 주는 공식 밸런스 변경",
+    "isDemo": false,
+    "patchAnalysis": {
+      "version": "26.24",
+      "mode": "소환사의 협곡 · 랭크",
+      "reviewedAt": "2026-12-30",
+      "changes": [
+        "베인 Q 추가 피해의 공격력 계수가 전 구간에서 10%p 올랐습니다.",
+        "라이즈 Q 주문력 계수는 55%에서 60%로, E는 50%에서 60%로 상승했습니다.",
+        "오공 궁극기의 2·3레벨 재사용 대기시간이 늘어났습니다."
+      ],
+      "recommendations": [
+        {
+          "name": "베인과 보호형 서포터",
+          "core": [
+            "베인",
+            "룰루"
+          ],
+          "reason": "베인의 Q 강화 공격 피해가 늘어, 보호형 서포터가 공격 시간을 확보해 주는 조합에서 변경점의 이점을 활용하기 쉽습니다.",
+          "condition": "아군 앞라인이 있고 베인이 교전 내내 사거리를 유지할 수 있을 때 고려하세요."
+        },
+        {
+          "name": "후반 딜러 라이즈 중심 조합",
+          "core": [
+            "라이즈",
+            "앞라인"
+          ],
+          "reason": "Q·E의 주문력 계수가 올라 후반 주문력 투자와 반복 시전의 효율이 커졌습니다.",
+          "condition": "상대의 즉시 진입을 받아줄 앞라인이 있을 때 선택하세요."
+        }
+      ],
+      "cautions": [
+        "오공 중심의 연속 교전 조합은 후반에 궁극기가 돌아오는 간격을 다시 잡아야 합니다."
+      ],
+      "rollout": [
+        {
+          "platform": "협곡",
+          "date": "2026-12-09"
+        }
+      ]
+    },
+    "updateCategory": "patch",
+    "additionalSources": [
+      {
+        "label": "라이엇 26.24 일정 확인 · Strafe",
+        "url": "https://www.strafe.com/news/read/lol-patch-26-24-closes-2026-with-17-champion-changes-and-four-new-skins/"
+      }
+    ]
+  },
+  {
+    "id": "valorant-13-11",
+    "gameId": "valorant",
+    "companyIds": [
+      "riot"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "밸런스 패치",
+    "title": "발로란트 13.11 · 워든 연사와 벽 관통 상향",
+    "summary": "워든의 연사 속도가 오르고 벽 관통 등급이 상향됐습니다.",
+    "details": [
+      "허시의 스킬 상호작용과 Xbox Series X|S에서의 일부 시각 효과 성능 문제도 수정됐습니다."
+    ],
+    "publishedAt": "2026-12-01T14:00:00Z",
+    "source": "라이엇 게임즈",
+    "sourceUrl": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-11/",
+    "image": null,
+    "keywords": [
+      "13.11"
+    ],
+    "priority": 4,
+    "priorityReason": "플레이어의 구성이나 선택 우선순위에 영향을 주는 공식 밸런스 변경",
+    "isDemo": false,
+    "patchAnalysis": {
+      "version": "13.11",
+      "mode": "경쟁전",
+      "reviewedAt": "2026-12-30",
+      "changes": [
+        "워든 연사 속도는 초당 6.5발에서 7발로 증가했습니다.",
+        "워든의 벽 관통 등급은 중간에서 높음으로 상향됐습니다."
+      ],
+      "recommendations": [
+        {
+          "name": "워든과 위치 확인 요원",
+          "core": [
+            "워든",
+            "소바"
+          ],
+          "reason": "워든이 높은 관통 등급을 얻어 게임 내 위치 확인 스킬과 결합하는 선택 가치가 올라갔습니다.",
+          "condition": "관통 가능한 게임 내 지형과 정보 스킬을 함께 활용할 수 있는 라운드에 적합합니다."
+        }
+      ],
+      "cautions": [
+        "밴달·팬텀과 같은 가격대이므로, 정보 활용이 어려운 라운드에는 기존 구매 기준을 적용하세요."
+      ],
+      "rollout": [
+        {
+          "platform": "PC·콘솔",
+          "date": "2026-12-01"
+        }
+      ]
+    },
+    "updateCategory": "patch"
+  },
+  {
+    "id": "pubg-44-2",
+    "gameId": "pubg",
+    "companyIds": [
+      "krafton"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "밸런스 패치",
+    "title": "배틀그라운드 44.2 · 데몰리션 전용 밸런스 도입",
+    "summary": "아케이드에 별도 전투 밸런스와 RP가 적용되는 5대5 데몰리션이 추가됐습니다.",
+    "details": [
+      "데몰리션은 PC 12월 2일, 콘솔 12월 10일 점검 후부터 열렸습니다. 아케이드와 커스텀 매치에서 이용할 수 있습니다."
+    ],
+    "publishedAt": "2026-12-01",
+    "source": "PUBG: 배틀그라운드",
+    "sourceUrl": "https://www.pubg.com/en/news/11419",
+    "image": null,
+    "keywords": [
+      "44.2"
+    ],
+    "priority": 4,
+    "priorityReason": "플레이어의 구성이나 선택 우선순위에 영향을 주는 공식 밸런스 변경",
+    "isDemo": false,
+    "patchAnalysis": {
+      "version": "44.2",
+      "mode": "아케이드 · 데몰리션",
+      "reviewedAt": "2026-12-30",
+      "changes": [
+        "신규 데몰리션에는 배틀로얄과 구분되는 장비 피해·이동 보정이 적용됩니다.",
+        "데몰리션에서는 데저트 이글과 베릴 M762가 게임 내 특정 거리에서 한 번의 헤드샷으로 상대를 쓰러뜨릴 수 있습니다.",
+        "라운드 장비는 같은 모드의 라운드 재화와 전술 포인트로 구매합니다."
+      ],
+      "recommendations": [
+        {
+          "name": "데몰리션 베릴 M762 구매 구성",
+          "core": [
+            "베릴 M762",
+            "데저트 이글"
+          ],
+          "reason": "이 모드에서 두 장비가 특정 거리의 게임 내 헤드샷 보정을 받으므로, 전용 장비 성능을 활용할 여지가 있습니다.",
+          "condition": "데몰리션에서 해당 장비를 살 재화가 있고 전용 보정이 적용되는 상황에만 고려하세요."
+        }
+      ],
+      "cautions": [
+        "일반 배틀로얄에서는 데몰리션 전용 피해·이동 보정이 적용되지 않습니다."
+      ],
+      "rollout": [
+        {
+          "platform": "PC",
+          "date": "2026-12-02"
+        },
+        {
+          "platform": "콘솔",
+          "date": "2026-12-10"
+        }
+      ]
+    },
+    "updateCategory": "patch"
+  },
+  {
+    "id": "demo-analysis-confirmed",
+    "gameId": "tft",
+    "companyIds": [
+      "riot"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "밸런스 패치",
+    "title": "패치 분석 검토 완료 예시",
+    "summary": "분석 상태 화면을 확인하는 시연 항목입니다.",
+    "details": [
+      "이 기록은 패치 분석 상태의 시연 자료입니다."
+    ],
+    "publishedAt": "2026-12-15T19:00:00Z",
+    "source": "시연 자료",
+    "sourceUrl": null,
+    "image": null,
+    "keywords": [
+      "하트스틸",
+      "HEARTSTEEL",
+      "아펠리오스",
+      "프리즘 투어"
+    ],
+    "patchAnalysis": {
+      "version": "19.2",
+      "mode": "세트 19 프리즘 투어 · 랭크",
+      "reviewedAt": "2026-12-30",
+      "changes": [
+        "하트스틸 7 활성화 시 하트스틸 유닛이 받는 강화 효과가 +120%에서 +140%로 증가했습니다.",
+        "룰루의 효과가 애쉬의 세 발에 각각 적용되도록 수정됐고, 애쉬의 개별 타격 계수는 60%에서 45%로 조정됐습니다.",
+        "EDM 잭스의 레이저 피해 계수가 주문력 50/75/115%에서 42/63/100%로 감소했습니다."
+      ],
+      "recommendations": [
+        {
+          "name": "7 하트스틸 아펠리오스",
+          "core": [
+            "아펠리오스",
+            "크산테",
+            "요네",
+            "알룬",
+            "이즈리얼",
+            "세트",
+            "케인"
+          ],
+          "reason": "7 하트스틸을 완성하면 아펠리오스와 크산테가 받는 특성 보너스가 커져 후반 딜과 탱킹에 이득을 봅니다.",
+          "condition": "하트스틸을 초반에 모았을 때 선택하세요. 알룬이나 요네 2성으로 아펠리오스를 해금한 뒤 7 구간을 완성할 골드와 체력을 확보하세요."
+        },
+        {
+          "name": "애쉬·룰루 리롤",
+          "core": [
+            "애쉬",
+            "룰루",
+            "애니"
+          ],
+          "reason": "룰루의 적중 시 효과가 애쉬의 세 발에 따로 적용돼, 개별 타격 계수 감소를 감안해도 둘을 함께 쓸 때의 효과가 커졌습니다.",
+          "condition": "애쉬와 룰루를 초반에 확보하고 앞라인을 마련했을 때 노려볼 만합니다."
+        }
+      ],
+      "cautions": [
+        "EDM 잭스에 의존하는 구성은 레이저 피해가 줄어 이전 버전과 같은 화력을 기대하기 어렵습니다."
+      ],
+      "evidence": "confirmed"
+    },
+    "additionalSources": [
+      {
+        "label": "Mobalytics · 세트 19 하트스틸 구성과 운용",
+        "url": "https://mobalytics.gg/tft/guides/set-19-heartsteel"
+      }
+    ],
+    "priorityReason": "랭크 조합 선택과 연결되는 주요 밸런스 변경",
+    "isFeatured": false,
+    "isDemo": true
+  },
+  {
+    "id": "demo-analysis-insufficient",
+    "gameId": "tft",
+    "companyIds": [
+      "riot"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "밸런스 패치",
+    "title": "패치 분석 자료 부족 예시",
+    "summary": "분석 상태 화면을 확인하는 시연 항목입니다.",
+    "details": [
+      "이 기록은 패치 분석 상태의 시연 자료입니다."
+    ],
+    "publishedAt": "2026-12-15T19:00:00Z",
+    "source": "시연 자료",
+    "sourceUrl": null,
+    "image": null,
+    "keywords": [
+      "하트스틸",
+      "HEARTSTEEL",
+      "아펠리오스",
+      "프리즘 투어"
+    ],
+    "patchAnalysis": {
+      "version": "19.2",
+      "mode": "세트 19 프리즘 투어 · 랭크",
+      "reviewedAt": "2026-12-30",
+      "changes": [
+        "하트스틸 7 활성화 시 하트스틸 유닛이 받는 강화 효과가 +120%에서 +140%로 증가했습니다.",
+        "룰루의 효과가 애쉬의 세 발에 각각 적용되도록 수정됐고, 애쉬의 개별 타격 계수는 60%에서 45%로 조정됐습니다.",
+        "EDM 잭스의 레이저 피해 계수가 주문력 50/75/115%에서 42/63/100%로 감소했습니다."
+      ],
+      "recommendations": [],
+      "cautions": [
+        "EDM 잭스에 의존하는 구성은 레이저 피해가 줄어 이전 버전과 같은 화력을 기대하기 어렵습니다."
+      ]
+    },
+    "additionalSources": [
+      {
+        "label": "Mobalytics · 세트 19 하트스틸 구성과 운용",
+        "url": "https://mobalytics.gg/tft/guides/set-19-heartsteel"
+      }
+    ],
+    "priorityReason": "랭크 조합 선택과 연결되는 주요 밸런스 변경",
+    "isFeatured": false,
+    "isDemo": true
+  },
+  {
+    "id": "lostark-crit-the-halls",
+    "gameId": "lostark",
+    "companyIds": [
+      "smilegate"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "콘텐츠 업데이트",
+    "updateCategory": "patch",
+    "title": "로스트아크 서구판 · 치명타 초과 효과와 카제로스 익스트림",
+    "summary": "치명타 확률 100% 초과분에도 효과를 주는 체계와 카제로스 레이드 익스트림이 공개됐습니다.",
+    "details": [
+      "서구 서비스 기준 변경입니다. 카제로스 레이드의 새 난이도와 적용 조건을 공식 릴리스 노트에서 확인할 수 있습니다."
+    ],
+    "publishedAt": "2026-12-15",
+    "source": "Amazon Games",
+    "sourceUrl": "https://www.playlostark.com/en-us/news/articles/crit-the-halls-release-notes",
+    "image": null,
+    "keywords": [],
+    "priority": 4,
+    "priorityReason": "실제 콘텐츠·플레이 변경을 알리는 공식 패치",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "sims4-2026-12-16",
+    "gameId": "sims4",
+    "companyIds": [
+      "ea"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "콘텐츠 업데이트",
+    "updateCategory": "patch",
+    "title": "심즈 4 PC·Mac · 메이커 팩 자동 복구 추가",
+    "summary": "게임 데이터가 누락되거나 손상됐다는 오류를 수정하는 PC·Mac 후속 업데이트가 배포됐습니다.",
+    "details": [
+      "마켓플레이스가 메이커 팩 파일을 검사하고 자동 복구합니다. 진행 상태는 다운로드 대기열에서 확인할 수 있습니다."
+    ],
+    "publishedAt": "2026-12-16",
+    "source": "EA",
+    "sourceUrl": "https://www.ea.com/games/the-sims/the-sims-4/news/update-12-16-2026",
+    "image": null,
+    "keywords": [],
+    "priority": 3,
+    "priorityReason": "실제 콘텐츠·플레이 변경을 알리는 공식 패치",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "tfd-1-4-12",
+    "gameId": "tfd",
+    "companyIds": [
+      "nexon"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "콘텐츠 업데이트",
+    "updateCategory": "patch",
+    "title": "퍼스트 디센던트 1.4.12 패치",
+    "summary": "넥슨이 1.4.12 패치 변경점과 연말 상품 일정을 공개했습니다.",
+    "details": [
+      "공지는 12월 17일 적용되는 상품과 스킨 콘테스트 번들의 판매 기간을 별도로 안내합니다."
+    ],
+    "publishedAt": "2026-12-16",
+    "source": "넥슨",
+    "sourceUrl": "https://tfd.nexon.com/en/news/3606947",
+    "image": null,
+    "keywords": [],
+    "priority": 3,
+    "priorityReason": "실제 콘텐츠·플레이 변경을 알리는 공식 패치",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "wow-forever-2026-12-18",
+    "gameId": "wow",
+    "companyIds": [
+      "blizzard"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "콘텐츠 업데이트",
+    "updateCategory": "patch",
+    "title": "와우 포에버 · 캠핑 효과와 전사 버그 수정",
+    "summary": "유사 효과를 받았을 때 캠핑 효과가 사라지던 현상과 전사 특성 동작이 수정됐습니다.",
+    "details": [
+      "중복 효과가 끝나면 캠핑 효과가 다시 적용됩니다. 전사의 강철 의지가 공포와 기절을 줄이지 못하던 문제도 수정했습니다."
+    ],
+    "publishedAt": "2026-12-18",
+    "source": "블리자드",
+    "sourceUrl": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-18-2026",
+    "image": null,
+    "keywords": [],
+    "priority": 3,
+    "priorityReason": "실제 콘텐츠·플레이 변경을 알리는 공식 패치",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "overwatch-season-6",
+    "gameId": "overwatch",
+    "companyIds": [
+      "blizzard"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "콘텐츠 업데이트",
+    "updateCategory": "patch",
+    "title": "오버워치 시즌 6 · 신규 영웅 허드슨 공개",
+    "summary": "오버워치가 신규 영웅 허드슨과 12월 8일 시작하는 시즌 6을 안내했습니다.",
+    "details": [
+      "공식 시즌 안내에는 허드슨 기술 구성과 윈터 원더랜드 기간이 포함돼 있습니다."
+    ],
+    "publishedAt": "2026-12-07",
+    "source": "블리자드",
+    "sourceUrl": "https://news.blizzard.com/en-us/article/24316571/crack-the-case-in-overwatch-season-6-chasing-shadows",
+    "image": null,
+    "keywords": [],
+    "priority": 4,
+    "priorityReason": "실제 콘텐츠·플레이 변경을 알리는 공식 패치",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "maplestory-422-events",
+    "gameId": "maplestory",
+    "companyIds": [
+      "nexon"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "이벤트",
+    "updateCategory": "event",
+    "title": "메이플스토리 겨울 이벤트 · 챌린저스 월드와 하이퍼 블링크",
+    "summary": "1.2.422의 겨울 이벤트로 챌린저스 월드와 하이퍼 블링크가 열렸습니다.",
+    "details": [
+      "하이퍼 블링크는 신규 하이퍼 버닝 MAX 캐릭터 등 공지의 조건을 충족하면 참여할 수 있습니다. 해당 이벤트는 3월 17일까지입니다."
+    ],
+    "publishedAt": "2026-12-17",
+    "source": "넥슨",
+    "sourceUrl": "https://maplestory.nexon.com/News/Update/819",
+    "image": null,
+    "keywords": [],
+    "priority": 4,
+    "priorityReason": "참여 기간이나 조건이 있는 공식 이벤트",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "pubg-golden-egg-2026",
+    "gameId": "pubg",
+    "companyIds": [
+      "krafton"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "이벤트",
+    "updateCategory": "event",
+    "title": "배틀그라운드 골든 에그 · 12월 접속 이벤트",
+    "summary": "배틀그라운드가 12월 접속으로 골든 에그를 모을 수 있는 연말 행사를 안내했습니다.",
+    "details": [
+      "이벤트는 UTC 기준 12월 3일 시작해 12월 31일까지 진행되며, 연말 특정 날짜에는 접속 혜택이 달라집니다."
+    ],
+    "publishedAt": "2026-12-02",
+    "source": "PUBG: 배틀그라운드",
+    "sourceUrl": "https://pubg.com/en/events/notice/11422",
+    "image": null,
+    "keywords": [],
+    "priority": 2,
+    "priorityReason": "참여 기간이나 조건이 있는 공식 이벤트",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "fc27-festive-showdowns",
+    "gameId": "fc27",
+    "companyIds": [
+      "ea"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "이벤트",
+    "updateCategory": "event",
+    "title": "FC 27 · 페스티브 쇼다운 시리즈",
+    "summary": "12월 실제 경기 결과에 따라 일부 FUT 선수 아이템의 능력치가 달라지는 시리즈가 공개됐습니다.",
+    "details": [
+      "대상 경기는 12월 17~22일입니다. 스쿼드 구성 챌린지와 목표를 통해 관련 아이템을 획득할 수 있습니다."
+    ],
+    "publishedAt": "2026-12-11",
+    "source": "EA",
+    "sourceUrl": "https://www.ea.com/games/ea-sports-fc/news/fc-27-festive-showdowns-series",
+    "image": null,
+    "keywords": [],
+    "priority": 3,
+    "priorityReason": "참여 기간이나 조건이 있는 공식 이벤트",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "fc27-winter-wildcards",
+    "gameId": "fc27",
+    "companyIds": [
+      "ea"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "이벤트",
+    "updateCategory": "event",
+    "title": "FC 27 · 윈터 와일드카드 공개",
+    "summary": "EA가 FUT 27의 윈터 와일드카드 연말 이벤트를 공개했습니다.",
+    "details": [
+      "이벤트 대상과 선수 아이템은 EA의 윈터 와일드카드 안내에서 확인할 수 있습니다."
+    ],
+    "publishedAt": "2026-12-18",
+    "source": "EA",
+    "sourceUrl": "https://www.ea.com/games/ea-sports-fc/fc-27/news/fc-27-winter-wildcards",
+    "image": null,
+    "keywords": [],
+    "priority": 3,
+    "priorityReason": "참여 기간이나 조건이 있는 공식 이벤트",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "apex-winter-express-2026",
+    "gameId": "apex",
+    "companyIds": [
+      "ea"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "이벤트",
+    "updateCategory": "event",
+    "title": "에이펙스 레전드 · 윈터 익스프레스 복귀",
+    "summary": "에이펙스 레전드의 연말 한정 모드 윈터 익스프레스가 12월 8일 돌아왔습니다.",
+    "details": [
+      "기간 중 분대 단위로 열차를 두고 경쟁하는 모드를 다시 이용할 수 있습니다."
+    ],
+    "publishedAt": "2026-12-03",
+    "source": "EA",
+    "sourceUrl": "https://www.ea.com/games/apex-legends/apex-legends/news/winter-express-event",
+    "image": null,
+    "keywords": [],
+    "priority": 3,
+    "priorityReason": "참여 기간이나 조건이 있는 공식 이벤트",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "battlenet-30-years",
+    "gameId": null,
+    "companyIds": [
+      "blizzard"
+    ],
+    "scope": "company",
+    "type": "update",
+    "category": "이벤트",
+    "updateCategory": "event",
+    "title": "배틀넷 30주년 행사 · 일부 게임 꾸미기 상품 복귀",
+    "summary": "블리자드가 배틀넷 30주년을 맞아 여러 게임에서 기존 꾸미기 아이템의 재등장을 안내했습니다.",
+    "details": [
+      "월드 오브 워크래프트, 하스스톤, 오버워치와 디아블로 IV가 대상이며, 후속 공지로 기념 할인 일정도 추가됐습니다."
+    ],
+    "publishedAt": "2026-12-08",
+    "source": "블리자드",
+    "sourceUrl": "https://news.blizzard.com/en-us/article/24315206/celebrate-30-years-of-battle-net-with-returning-favorites",
+    "image": null,
+    "keywords": [],
+    "priority": 3,
+    "priorityReason": "참여 기간이나 조건이 있는 공식 이벤트",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "valorant-night-ride-card",
+    "gameId": "valorant",
+    "companyIds": [
+      "riot"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "이벤트",
+    "updateCategory": "event",
+    "title": "발로란트 · 오퍼레이션 나이트폴 기념 플레이어 카드",
+    "summary": "라이엇이 오퍼레이션 나이트폴 예고편과 나이트 라이드 플레이어 카드 획득 방법을 공개했습니다.",
+    "details": [
+      "이벤트 페이지에서 예고편과 이메일 등록 등 카드 수령 조건을 확인할 수 있습니다."
+    ],
+    "publishedAt": "2026-12-11",
+    "source": "라이엇 게임즈",
+    "sourceUrl": "https://playvalorant.com/en-us/news/game-updates/watch-the-operation-nightfall-trailer-and-claim-a-new-player-card/",
+    "image": null,
+    "keywords": [],
+    "priority": 2,
+    "priorityReason": "참여 기간이나 조건이 있는 공식 이벤트",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "steam-client-2026-12-22",
+    "gameId": null,
+    "companyIds": [
+      "steam"
+    ],
+    "scope": "platform_wide",
+    "type": "update",
+    "category": "운영 공지",
+    "updateCategory": "operations",
+    "title": "스팀 클라이언트 12월 22일 수정",
+    "summary": "스팀 창작마당 항목과 일부 시작 화면의 로딩 문제가 수정됐습니다.",
+    "details": [
+      "새 클라이언트는 자동 다운로드되며, Windows의 일부 오래된 게임에서 오버레이가 나타나지 않던 현상도 개선했습니다."
+    ],
+    "publishedAt": "2026-12-22",
+    "source": "Valve",
+    "sourceUrl": "https://steamcommunity.com/games/593110/announcements/detail/760708993051002419",
+    "image": null,
+    "keywords": [],
+    "priority": 4,
+    "priorityReason": "접속 또는 이용에 영향을 주는 공식 운영 공지",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "maplestory-challengers-maintenance-2026-12-26",
+    "gameId": "maplestory",
+    "companyIds": [
+      "nexon"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "운영 공지",
+    "updateCategory": "operations",
+    "title": "메이플스토리 챌린저스 월드 채널 점검 완료",
+    "summary": "넥슨이 12월 26일 챌린저스 월드 채널 점검을 완료했다고 공지했습니다.",
+    "details": [
+      "공식 공지에는 점검 대상 월드, 콘텐츠별 이용 제한, 작업 중 변경된 시간이 기록돼 있습니다."
+    ],
+    "publishedAt": "2026-12-26",
+    "source": "넥슨",
+    "sourceUrl": "https://maplestory.nexon.com/News/Notice/All/150714",
+    "image": null,
+    "keywords": [],
+    "priority": 3,
+    "priorityReason": "접속 또는 이용에 영향을 주는 공식 운영 공지",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "lostark-west-transition-dates",
+    "gameId": "lostark",
+    "companyIds": [
+      "smilegate"
+    ],
+    "scope": "game",
+    "type": "update",
+    "category": "운영 공지",
+    "updateCategory": "operations",
+    "title": "로스트아크 서구판 · 스마일게이트 이관 일정",
+    "summary": "Amazon Games가 로스트아크 서구 서비스 이관 작업을 1월 18일 한국 시각 기준 시작한다고 안내했습니다.",
+    "details": [
+      "기존 Steam 앱에서 실행하며, 이관 이후 첫 로그인 때 새 약관 동의 절차를 거칩니다. 구매 중단 일정도 공식 공지에 나와 있습니다."
+    ],
+    "publishedAt": "2026-12-21",
+    "source": "Amazon Games",
+    "sourceUrl": "https://www.playlostark.com/en-us/news/articles/transition-key-dates",
+    "image": null,
+    "keywords": [],
+    "priority": 5,
+    "priorityReason": "접속 또는 이용에 영향을 주는 공식 운영 공지",
+    "isFeatured": true,
+    "isDemo": false
+  },
+  {
+    "id": "warhammer-dark-heresy-delay",
+    "gameId": null,
+    "companyIds": [],
+    "scope": "industry",
+    "type": "news",
+    "category": "신작 개발·출시",
+    "newsCategory": "release",
+    "title": "워해머 40,000: 다크 헤러시 출시 2월 25일로 변경",
+    "summary": "다크 헤러시의 출시일이 2027년 2월 25일로 변경됐습니다.",
+    "details": [
+      "기존 공개 일정을 기준으로 출시를 기다렸다면 새 날짜를 확인할 수 있습니다."
+    ],
+    "publishedAt": "2026-12-29",
+    "source": "Gematsu",
+    "sourceUrl": "https://www.gematsu.com/2026/12/warhammer-40000-dark-heresy-delayed-to-february-25-2027",
+    "image": null,
+    "keywords": [],
+    "priority": 3,
+    "priorityReason": "출시일·공개 플랫폼 또는 신규 개발 발표",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "awakener-battle-tendency-ps5",
+    "gameId": null,
+    "companyIds": [],
+    "scope": "industry",
+    "type": "news",
+    "category": "신작 개발·출시",
+    "newsCategory": "release",
+    "title": "더 어웨이크너: 배틀 텐던시 PS5 출시",
+    "summary": "더 어웨이크너: 배틀 텐던시의 PS5판이 출시됐습니다.",
+    "details": [
+      "이번 소식은 신규 플랫폼 발매로, 발매일과 PS5판 정보가 공개됐습니다."
+    ],
+    "publishedAt": "2026-12-28",
+    "source": "Gematsu",
+    "sourceUrl": "https://www.gematsu.com/2026/12/the-awakener-battle-tendency-now-available-for-ps5",
+    "image": null,
+    "keywords": [],
+    "priority": 2,
+    "priorityReason": "출시일·공개 플랫폼 또는 신규 개발 발표",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "fate-extra-record-arenas",
+    "gameId": null,
+    "companyIds": [],
+    "scope": "industry",
+    "type": "news",
+    "category": "신작 개발·출시",
+    "newsCategory": "release",
+    "title": "페이트/엑스트라 레코드 · 아레나 영상 공개",
+    "summary": "페이트/엑스트라 레코드의 아레나를 소개하는 새 영상이 공개됐습니다.",
+    "details": [
+      "영상은 리메이크에서 탐색하게 되는 아레나의 모습을 보여줍니다."
+    ],
+    "publishedAt": "2026-12-28",
+    "source": "Gematsu",
+    "sourceUrl": "https://www.gematsu.com/2026/12/fate-extra-record-arenas-trailer",
+    "image": null,
+    "keywords": [],
+    "priority": 3,
+    "priorityReason": "출시일·공개 플랫폼 또는 신규 개발 발표",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "end-of-history-release",
+    "gameId": null,
+    "companyIds": [],
+    "scope": "industry",
+    "type": "news",
+    "category": "신작 개발·출시",
+    "newsCategory": "release",
+    "title": "디 엔드 오브 히스토리 1월 11일 출시 발표",
+    "summary": "디 엔드 오브 히스토리의 새 출시일이 2027년 1월 11일로 공개됐습니다.",
+    "details": [
+      "보도는 발표된 날짜와 지원 플랫폼을 함께 정리했습니다."
+    ],
+    "publishedAt": "2026-12-28",
+    "source": "Gematsu",
+    "sourceUrl": "https://www.gematsu.com/2026/12/the-end-of-history-launches-january-11-2027",
+    "image": null,
+    "keywords": [],
+    "priority": 2,
+    "priorityReason": "출시일·공개 플랫폼 또는 신규 개발 발표",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "ever-fables-announcement",
+    "gameId": null,
+    "companyIds": [],
+    "scope": "industry",
+    "type": "news",
+    "category": "신작 개발·출시",
+    "newsCategory": "release",
+    "title": "다크 동화 어드벤처 에버 페이블즈 발표",
+    "summary": "에버 페이블즈가 PS5·Xbox Series·Switch 2·PC용으로 발표됐습니다.",
+    "details": [
+      "신작은 어두운 동화를 소재로 하는 어드벤처로 소개됐습니다."
+    ],
+    "publishedAt": "2026-12-27",
+    "source": "Gematsu",
+    "sourceUrl": "https://www.gematsu.com/2026/12/dark-fairy-tale-adventure-game-ever-fables-announced-for-ps5-xbox-series-switch-2-and-pc",
+    "image": null,
+    "keywords": [],
+    "priority": 3,
+    "priorityReason": "출시일·공개 플랫폼 또는 신규 개발 발표",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "entergram-student-council",
+    "gameId": null,
+    "companyIds": [],
+    "scope": "industry",
+    "type": "news",
+    "category": "신작 개발·출시",
+    "newsCategory": "release",
+    "title": "엔터그램, 학생회 소재 만화의 콘솔 게임화 발표",
+    "summary": "엔터그램이 Even the Student Council Has Its Holes!의 콘솔 게임화를 공개했습니다.",
+    "details": [
+      "원작 만화를 바탕으로 제작되며, 발표 시점에 공개된 플랫폼 범위는 콘솔입니다."
+    ],
+    "publishedAt": "2026-12-26",
+    "source": "Gematsu",
+    "sourceUrl": "https://www.gematsu.com/2026/12/entergram-announces-even-the-student-council-has-its-holes-game-for-consoles",
+    "image": null,
+    "keywords": [],
+    "priority": 2,
+    "priorityReason": "출시일·공개 플랫폼 또는 신규 개발 발표",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "sugar-lies-switch-release",
+    "gameId": null,
+    "companyIds": [],
+    "scope": "industry",
+    "type": "news",
+    "category": "신작 개발·출시",
+    "newsCategory": "release",
+    "title": "슈가 라이즈 Switch판 4월 28일 발매 예정",
+    "summary": "슈가 라이즈의 Switch 발매일이 2027년 4월 28일로 발표됐습니다.",
+    "details": [
+      "발매 플랫폼과 공개 일정은 보도 원문에서 확인할 수 있습니다."
+    ],
+    "publishedAt": "2026-12-25",
+    "source": "Gematsu",
+    "sourceUrl": "https://www.gematsu.com/2026/12/sugar-lies-for-switch-launches-april-28-2027",
+    "image": null,
+    "keywords": [],
+    "priority": 2,
+    "priorityReason": "출시일·공개 플랫폼 또는 신규 개발 발표",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "zeverland-early-access",
+    "gameId": null,
+    "companyIds": [],
+    "scope": "industry",
+    "type": "news",
+    "category": "신작 개발·출시",
+    "newsCategory": "release",
+    "title": "제버랜드 2월 17일 얼리 액세스 예고",
+    "summary": "제버랜드가 2027년 2월 17일 PC 얼리 액세스를 시작할 예정입니다.",
+    "details": [
+      "공개된 날짜는 얼리 액세스 시작 일정입니다."
+    ],
+    "publishedAt": "2026-12-24",
+    "source": "Gematsu",
+    "sourceUrl": "https://www.gematsu.com/2026/12/zeverland-launches-in-early-access-on-february-17-2027",
+    "image": null,
+    "keywords": [],
+    "priority": 2,
+    "priorityReason": "출시일·공개 플랫폼 또는 신규 개발 발표",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "raiden-collection",
+    "gameId": null,
+    "companyIds": [],
+    "scope": "industry",
+    "type": "news",
+    "category": "신작 개발·출시",
+    "newsCategory": "release",
+    "title": "라이덴 I·II·DX 컬렉션 발표",
+    "summary": "아케이드 슈팅 라이덴 I·II·DX를 묶은 컬렉션이 발표됐습니다.",
+    "details": [
+      "세 작품을 한 패키지로 모은다고 발표했습니다."
+    ],
+    "publishedAt": "2026-12-24",
+    "source": "Gematsu",
+    "sourceUrl": "https://www.gematsu.com/2026/12/raiden-i-ii-dx-collection-announced",
+    "image": null,
+    "keywords": [],
+    "priority": 2,
+    "priorityReason": "출시일·공개 플랫폼 또는 신규 개발 발표",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "pba-pro-bowling-2027-ps5",
+    "gameId": null,
+    "companyIds": [],
+    "scope": "industry",
+    "type": "news",
+    "category": "신작 개발·출시",
+    "newsCategory": "release",
+    "title": "PBA 프로 볼링 2027 · PS5 발매일 안내",
+    "summary": "개발팀이 PS5판의 12월 17일 출시를 발표했습니다.",
+    "details": [
+      "PlayStation Blog 발표에는 전작에서 달라진 점과 출시 시점의 DLC 안내도 담겼습니다."
+    ],
+    "publishedAt": "2026-12-14",
+    "source": "PlayStation Blog",
+    "sourceUrl": "https://blog.playstation.com/2026/12/14/pba-pro-bowling-2027-rolls-onto-ps5-december-17",
+    "image": null,
+    "keywords": [],
+    "priority": 2,
+    "priorityReason": "출시일·공개 플랫폼 또는 신규 개발 발표",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "tft-prismatic-pro-circuit",
+    "gameId": "tft",
+    "companyIds": [
+      "riot"
+    ],
+    "scope": "game",
+    "type": "news",
+    "category": "게임 이슈",
+    "newsCategory": "game",
+    "title": "롤체 프리즘 투어 프로 서킷 운영 방식 공개",
+    "summary": "라이엇이 프리즘 투어 프로 서킷의 대회 구조와 참여 정보를 공개했습니다.",
+    "details": [
+      "지역별 경쟁과 상위 대회로 이어지는 방식은 라이엇의 프리즘 투어 안내에 정리돼 있습니다."
+    ],
+    "publishedAt": "2026-12-17",
+    "source": "라이엇 게임즈",
+    "sourceUrl": "https://teamfighttactics.leagueoflegends.com/en-us/news/esports/tft-pro-circuit-prismatic-tour-everything-you-need-to-know/",
+    "image": null,
+    "keywords": [],
+    "priority": 3,
+    "priorityReason": "게임의 서비스·대회·플레이에 관련된 공개 정보",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "lol-2027-ranked-rush",
+    "gameId": "league-of-legends",
+    "companyIds": [
+      "riot"
+    ],
+    "scope": "game",
+    "type": "news",
+    "category": "게임 이슈",
+    "newsCategory": "game",
+    "title": "롤 · 2027년 첫 시즌 랭크 러시 예고",
+    "summary": "라이엇이 1월 랭크 등반을 앞두고 첫 시즌의 변경 방향을 설명했습니다.",
+    "details": [
+      "개발자 글은 새 시즌 시작 시 플레이어가 확인할 경쟁 운영과 랭크 러시의 취지를 설명합니다."
+    ],
+    "publishedAt": "2026-12-18",
+    "source": "라이엇 게임즈",
+    "sourceUrl": "https://www.leagueoflegends.com/en-gb/news/dev/dev-ranked-rush/",
+    "image": null,
+    "keywords": [],
+    "priority": 4,
+    "priorityReason": "게임의 서비스·대회·플레이에 관련된 공개 정보",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "valorant-vct-season-2026",
+    "gameId": "valorant",
+    "companyIds": [
+      "riot"
+    ],
+    "scope": "game",
+    "type": "news",
+    "category": "게임 이슈",
+    "newsCategory": "game",
+    "title": "발로란트 챔피언스 투어 2026 결산",
+    "summary": "VCT가 2026 시즌을 돌아보고 2027년 경쟁 체제 전환을 예고했습니다.",
+    "details": [
+      "공식 결산에는 프리미어 출신 팀의 국제 대회 성과와 팀 디지털 상품 수익 배분 내용이 포함됐습니다."
+    ],
+    "publishedAt": "2026-12-18",
+    "source": "라이엇 게임즈",
+    "sourceUrl": "https://playvalorant.com/en-us/news/esports/closing-out-the-2026-vct-season-our-community-our-growth-our-future/",
+    "image": null,
+    "keywords": [],
+    "priority": 3,
+    "priorityReason": "게임의 서비스·대회·플레이에 관련된 공개 정보",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "valorant-vct-americas-2027",
+    "gameId": "valorant",
+    "companyIds": [
+      "riot"
+    ],
+    "scope": "game",
+    "type": "news",
+    "category": "게임 이슈",
+    "newsCategory": "game",
+    "title": "발로란트 VCT 아메리카스 2027 킥오프 일정",
+    "summary": "VCT 아메리카스가 2027년 1월 14일 시작하는 킥오프 일정을 공개했습니다.",
+    "details": [
+      "공식 안내는 아메리카스 지역 대회의 시작 시간과 경쟁 구조를 다룹니다."
+    ],
+    "publishedAt": "2026-12-14",
+    "source": "VALORANT Esports",
+    "sourceUrl": "https://valorantesports.com/en-us/news/vct-americas-2027-kickoff-everything-you-need-to-know",
+    "image": null,
+    "keywords": [],
+    "priority": 3,
+    "priorityReason": "게임의 서비스·대회·플레이에 관련된 공개 정보",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "pubg-pgc-2026-finals",
+    "gameId": "pubg",
+    "companyIds": [
+      "krafton"
+    ],
+    "scope": "game",
+    "type": "news",
+    "category": "게임 이슈",
+    "newsCategory": "game",
+    "title": "배틀그라운드 PGC 2026 결승 중계와 보상 안내",
+    "summary": "PGC 2026 결승은 12월 11~13일 PUBG UNITED 행사에서 열렸습니다.",
+    "details": [
+      "공식 안내는 일자별 중계 시작 시간과 지정 채널 시청 보상 조건을 기록합니다."
+    ],
+    "publishedAt": "2026-12-09",
+    "source": "PUBG: 배틀그라운드",
+    "sourceUrl": "https://www.pubg.com/en/news/11486",
+    "image": null,
+    "keywords": [],
+    "priority": 3,
+    "priorityReason": "게임의 서비스·대회·플레이에 관련된 공개 정보",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "lostark-winter-showcase-2026",
+    "gameId": "lostark",
+    "companyIds": [
+      "smilegate"
+    ],
+    "scope": "game",
+    "type": "news",
+    "category": "게임 이슈",
+    "newsCategory": "game",
+    "title": "로스트아크 윈터 쇼케이스 · 신규 클래스와 레이드 예고",
+    "summary": "스마일게이트가 국내 겨울 쇼케이스에서 트레이서와 새 대륙·레이드를 공개했습니다.",
+    "details": [
+      "새 클래스와 대륙을 포함한 콘텐츠가 12월 말부터 순차적으로 적용되는 일정이 소개됐습니다."
+    ],
+    "publishedAt": "2026-12-19",
+    "source": "게임조선",
+    "sourceUrl": "https://www.gamechosun.co.kr/webzine/article/view.php?no=229321",
+    "image": null,
+    "keywords": [],
+    "priority": 5,
+    "priorityReason": "게임의 서비스·대회·플레이에 관련된 공개 정보",
+    "isFeatured": true,
+    "isDemo": false
+  },
+  {
+    "id": "fc27-the-grounds-december",
+    "gameId": "fc27",
+    "companyIds": [
+      "ea"
+    ],
+    "scope": "game",
+    "type": "news",
+    "category": "게임 이슈",
+    "newsCategory": "game",
+    "title": "FC 27 · 더 그라운즈 12월 개발자 노트",
+    "summary": "EA가 FC 27의 더 그라운즈에 대한 12월 개발자 노트를 공개했습니다.",
+    "details": [
+      "더 그라운즈에서 제공하는 클럽·커뮤니티 기능과 12월 개발진 설명을 확인할 수 있습니다."
+    ],
+    "publishedAt": "2026-12-09",
+    "source": "EA",
+    "sourceUrl": "https://www.ea.com/games/ea-sports-fc/fc-27/news/fc27-december-the-grounds-developer-notes",
+    "image": null,
+    "keywords": [],
+    "priority": 2,
+    "priorityReason": "게임의 서비스·대회·플레이에 관련된 공개 정보",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "valorant-dev-holiday-2026",
+    "gameId": "valorant",
+    "companyIds": [
+      "riot"
+    ],
+    "scope": "game",
+    "type": "news",
+    "category": "게임 이슈",
+    "newsCategory": "game",
+    "title": "발로란트 개발팀 연말 인사와 V27 예고",
+    "summary": "발로란트 개발팀이 2026년 플레이어에게 감사를 전하고 V27을 짧게 예고했습니다.",
+    "details": [
+      "기사에는 2026년 게임의 변화와 내년 전망에 대한 팀의 설명이 포함됩니다."
+    ],
+    "publishedAt": "2026-12-16",
+    "source": "라이엇 게임즈",
+    "sourceUrl": "https://playvalorant.com/en-us/news/dev/gg-wp-happy-holidays-from-the-valorant-dev-team/",
+    "image": null,
+    "keywords": [],
+    "priority": 2,
+    "priorityReason": "게임의 서비스·대회·플레이에 관련된 공개 정보",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "riot-give-back-2026",
+    "gameId": null,
+    "companyIds": [
+      "riot"
+    ],
+    "scope": "company",
+    "type": "news",
+    "category": "게임사 이슈",
+    "newsCategory": "company",
+    "title": "라이엇 · 발로란트 기브백 번들 지원 대상 공개",
+    "summary": "라이엇이 기브백 번들과 연계한 지원금을 25개 지역의 50개 기관에 배분한다고 발표했습니다.",
+    "details": [
+      "플레이어가 투표한 사회적 지원 분야에 따라 기관을 지원하는 프로그램입니다."
+    ],
+    "publishedAt": "2026-12-15",
+    "source": "라이엇 게임즈",
+    "sourceUrl": "https://playvalorant.com/en-us/news/",
+    "image": null,
+    "keywords": [],
+    "priority": 3,
+    "priorityReason": "개발사·퍼블리셔의 운영 또는 사업 발표",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "krafton-q3-2026",
+    "gameId": null,
+    "companyIds": [
+      "krafton"
+    ],
+    "scope": "company",
+    "type": "news",
+    "category": "게임사 이슈",
+    "newsCategory": "company",
+    "title": "크래프톤 2026년 3분기 실적 발표",
+    "summary": "크래프톤이 2026년 3분기 실적과 1~3분기 누적 성과를 공개했습니다.",
+    "details": [
+      "회사 발표는 누적 매출과 영업이익이 각각 전년 동기보다 51%, 14% 증가했다고 밝혔습니다."
+    ],
+    "publishedAt": "2026-11-10",
+    "source": "크래프톤",
+    "sourceUrl": "https://press.krafton.com/KRAFTON-ANNOUNCES-THIRD-QUARTER-2026-RESULTS",
+    "image": null,
+    "keywords": [],
+    "priority": 3,
+    "priorityReason": "개발사·퍼블리셔의 운영 또는 사업 발표",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "nexon-q3-2026",
+    "gameId": null,
+    "companyIds": [
+      "nexon"
+    ],
+    "scope": "company",
+    "type": "news",
+    "category": "게임사 이슈",
+    "newsCategory": "company",
+    "title": "넥슨 2026년 3분기 실적과 메이플스토리 전망",
+    "summary": "넥슨이 3분기 사업 실적과 주요 게임의 후속 운영 전망을 공개했습니다.",
+    "details": [
+      "회사는 메이플스토리 가을 업데이트와 겨울 업데이트를 다음 분기 전망의 요인으로 들었습니다."
+    ],
+    "publishedAt": "2026-11-10",
+    "source": "넥슨",
+    "sourceUrl": "https://pdf.irpocket.com/C3659/xoA3/DnNg/FEEm/XfmV.pdf",
+    "image": null,
+    "keywords": [],
+    "priority": 3,
+    "priorityReason": "개발사·퍼블리셔의 운영 또는 사업 발표",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "blizzard-year-in-review-2026",
+    "gameId": null,
+    "companyIds": [
+      "blizzard"
+    ],
+    "scope": "company",
+    "type": "news",
+    "category": "게임사 이슈",
+    "newsCategory": "company",
+    "title": "블리자드 2026년 결산 · 블리즈컨과 주요 게임",
+    "summary": "블리자드가 복귀한 블리즈컨과 주요 게임 커뮤니티의 2026년을 돌아봤습니다.",
+    "details": [
+      "결산 자료는 게임과 행사별 지표의 집계 기준일도 함께 명시합니다."
+    ],
+    "publishedAt": "2026-12-29",
+    "source": "블리자드",
+    "sourceUrl": "https://news.blizzard.com/en-us/article/24315747/celebrating-2026-thank-you-for-an-incredible-year",
+    "image": null,
+    "keywords": [],
+    "priority": 3,
+    "priorityReason": "개발사·퍼블리셔의 운영 또는 사업 발표",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "smilegate-absurd-ventures-publishing",
+    "gameId": null,
+    "companyIds": [
+      "smilegate"
+    ],
+    "scope": "company",
+    "type": "news",
+    "category": "게임사 이슈",
+    "newsCategory": "company",
+    "title": "스마일게이트 · 앱서드 벤처스 퍼블리싱 협력 확대",
+    "summary": "스마일게이트가 앱서드 벤처스의 개발 중 AAA 프로젝트를 퍼블리싱하는 협력을 발표했습니다.",
+    "details": [
+      "보도자료에서 해당 프로젝트를 풍자적 오픈월드 액션 어드벤처로 소개했습니다."
+    ],
+    "publishedAt": "2026-12-03",
+    "source": "스마일게이트",
+    "sourceUrl": "https://newsroom.smilegate.com/eng/1796264351",
+    "image": null,
+    "keywords": [],
+    "priority": 4,
+    "priorityReason": "개발사·퍼블리셔의 운영 또는 사업 발표",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "ea-year-in-gaming-2026",
+    "gameId": null,
+    "companyIds": [
+      "ea"
+    ],
+    "scope": "company",
+    "type": "news",
+    "category": "게임사 이슈",
+    "newsCategory": "company",
+    "title": "EA 2026년 결산 · 게임별 플레이 활동 공개",
+    "summary": "EA가 자사 게임 커뮤니티의 2026년 플레이 활동을 결산했습니다.",
+    "details": [
+      "게임별 주요 수치와 이용 사례를 한곳에 정리한 회사 발표입니다."
+    ],
+    "publishedAt": "2026-12-22",
+    "source": "EA",
+    "sourceUrl": "https://www.ea.com/news/ea-year-in-gaming-2026",
+    "image": null,
+    "keywords": [],
+    "priority": 3,
+    "priorityReason": "개발사·퍼블리셔의 운영 또는 사업 발표",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "ea-accessibility-pledge-2026",
+    "gameId": null,
+    "companyIds": [
+      "ea"
+    ],
+    "scope": "company",
+    "type": "news",
+    "category": "게임사 이슈",
+    "newsCategory": "company",
+    "title": "EA · 접근성 특허 공개 서약 범위 확대",
+    "summary": "EA가 2026년 접근성 특허 서약에 새 기술을 추가했다고 발표했습니다.",
+    "details": [
+      "공식 글은 새로 추가한 혁신과 접근성 서약의 범위를 설명합니다."
+    ],
+    "publishedAt": "2026-12-03",
+    "source": "EA",
+    "sourceUrl": "https://www.ea.com/news/accessibility-patent-pledge-2026",
+    "image": null,
+    "keywords": [],
+    "priority": 3,
+    "priorityReason": "개발사·퍼블리셔의 운영 또는 사업 발표",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "steam-winter-sale-2026",
+    "gameId": null,
+    "companyIds": [
+      "steam"
+    ],
+    "scope": "platform_wide",
+    "type": "news",
+    "category": "산업 뉴스",
+    "newsCategory": "industry",
+    "title": "스팀 2026 겨울 할인과 스팀 어워드 투표 시작",
+    "summary": "스팀 겨울 할인이 12월 17일 시작했고 스팀 어워드 투표도 열렸습니다.",
+    "details": [
+      "공식 공지 기준 할인은 1월 4일까지, 스팀 어워드 투표는 1월 2일 오전 10시까지 진행됩니다. 시간은 태평양 표준시입니다."
+    ],
+    "publishedAt": "2026-12-17",
+    "source": "Valve",
+    "sourceUrl": "https://steamcommunity.com/gid/103582791457287600/announcements/detail/678517573151623429",
+    "image": null,
+    "keywords": [],
+    "priority": 5,
+    "priorityReason": "플랫폼 또는 복수 게임에 영향을 주는 업계 소식",
+    "isFeatured": true,
+    "isDemo": false
+  },
+  {
+    "id": "steam-replay-2026",
+    "gameId": null,
+    "companyIds": [
+      "steam"
+    ],
+    "scope": "platform_wide",
+    "type": "news",
+    "category": "산업 뉴스",
+    "newsCategory": "industry",
+    "title": "스팀 리플레이 2026 공개",
+    "summary": "Valve가 개인별 게임 이용을 되돌아볼 수 있는 연간 리플레이를 공개했습니다.",
+    "details": [
+      "주로 플레이한 게임, 이전 해와의 이용 시간 비교, 업적 달성 정보를 확인할 수 있습니다."
+    ],
+    "publishedAt": "2026-12-15",
+    "source": "Valve",
+    "sourceUrl": "https://steamcommunity.com/gid/103582791457287600/announcements/detail/685272339021037993",
+    "image": null,
+    "keywords": [],
+    "priority": 4,
+    "priorityReason": "플랫폼 또는 복수 게임에 영향을 주는 업계 소식",
+    "isFeatured": false,
+    "isDemo": false
+  },
+  {
+    "id": "the-game-awards-2026-winners",
+    "gameId": null,
+    "companyIds": [],
+    "scope": "industry",
+    "type": "news",
+    "category": "산업 뉴스",
+    "newsCategory": "industry",
+    "title": "더 게임 어워드 2026 수상작 공개",
+    "summary": "더 게임 어워드 2026 시상식에서 올해의 게임 등 부문별 수상작이 공개됐습니다.",
+    "details": [
+      "시상식은 12월 10일 열렸으며 공식 결과 페이지에서 후보와 수상작을 확인할 수 있습니다."
+    ],
+    "publishedAt": "2026-12-10",
+    "source": "The Game Awards",
+    "sourceUrl": "https://thegameawards.com/winners/game-of-the-year",
+    "image": null,
+    "keywords": [],
+    "priority": 4,
+    "priorityReason": "플랫폼 또는 복수 게임에 영향을 주는 업계 소식",
+    "isFeatured": false,
+    "isDemo": false
+  }
+]

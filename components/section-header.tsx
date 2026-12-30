@@ -5,18 +5,23 @@ interface SectionHeaderProps {
   id: string
   title: string
   moreHref?: string
+  featured?: boolean
 }
 
-export function SectionHeader({ id, title, moreHref }: SectionHeaderProps) {
+export function SectionHeader({ id, title, moreHref, featured }: SectionHeaderProps) {
   return (
-    <div className="mb-3 flex items-center justify-between gap-4">
-      <h2 id={id} className="text-lg font-bold">
+    <div
+      className={`mb-4 flex min-h-12 items-end justify-between gap-4 border-t-2 pt-2 ${
+        featured ? 'border-foreground' : 'border-section-rule'
+      }`}
+    >
+      <h2 id={id} className="pb-1 text-section-title font-extrabold tracking-tight text-foreground">
         {title}
       </h2>
       {moreHref && (
         <Link
           href={moreHref}
-          className="-mr-2 flex h-10 items-center gap-0.5 rounded-md px-2 text-sm font-medium text-muted-foreground hover:text-primary"
+          className="-mr-2 flex min-h-11 shrink-0 items-center gap-0.5 rounded-md px-2 text-sm font-semibold text-secondary-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 sm:h-10 sm:min-h-0"
         >
           전체 보기
           <ChevronRight aria-hidden="true" className="size-4" />
@@ -37,11 +42,11 @@ export function ListToolbar({
   children: React.ReactNode
 }) {
   return (
-    <div className="mb-4 flex flex-col gap-3">
-      {title && <h1 className="text-xl font-bold">{title}</h1>}
+    <div className="mb-5 flex flex-col gap-3 border-b border-section-rule pb-4">
+      {title && <h1 className="text-page-title font-extrabold tracking-tight text-foreground">{title}</h1>}
       {children}
       {count && (
-        <p className="text-sm text-muted-foreground" aria-live="polite">
+        <p className="text-meta font-medium text-muted-foreground tabular-nums" aria-live="polite">
           {count}
         </p>
       )}

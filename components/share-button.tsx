@@ -35,8 +35,12 @@ export function ShareButton({ label, path, title }: ShareButtonProps) {
   }
 
   return (
-    <Button variant="outline" onClick={handleShare} className="h-10 gap-1.5 px-3 text-sm">
-      <Share2 aria-hidden="true" />
+    <Button
+      variant="outline"
+      onClick={handleShare}
+      className="min-h-11 gap-1.5 rounded-lg border-border bg-card px-3.5 text-sm font-semibold text-foreground hover:border-input hover:bg-muted sm:h-10 sm:min-h-0"
+    >
+      <Share2 aria-hidden="true" className="size-4" />
       {label}
     </Button>
   )

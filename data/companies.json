@@ -1,0 +1,9 @@
+[
+  { "id": "riot", "name": "라이엇 게임즈", "aliases": ["라이엇", "Riot Games", "Riot"], "kind": "publisher" },
+  { "id": "krafton", "name": "크래프톤", "aliases": ["KRAFTON"], "kind": "publisher" },
+  { "id": "nexon", "name": "넥슨", "aliases": ["NEXON"], "kind": "publisher" },
+  { "id": "blizzard", "name": "블리자드", "aliases": ["Blizzard", "Blizzard Entertainment"], "kind": "publisher" },
+  { "id": "smilegate", "name": "스마일게이트", "aliases": ["Smilegate"], "kind": "publisher" },
+  { "id": "ea", "name": "EA", "aliases": ["일렉트로닉 아츠", "Electronic Arts"], "kind": "publisher" },
+  { "id": "steam", "name": "스팀", "aliases": ["Steam", "Valve", "밸브"], "kind": "platform" }
+]

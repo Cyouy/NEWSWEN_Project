@@ -1,8 +1,8 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { SEARCH_INPUT_ID } from '@/components/layout/search-bar'
 
 export function FocusSearchButton() {
@@ -14,23 +14,23 @@ export function FocusSearchButton() {
     input.focus()
   }
   return (
-    <Button variant="outline" onClick={handleClick} className="h-10 px-4 text-sm">
+    <Button variant="outline" onClick={handleClick} className="min-h-11 px-4 text-sm sm:h-10 sm:min-h-0">
       다른 검색어 입력
     </Button>
   )
 }
 
-/** 이전 목록으로 돌아가며 검색어·필터 상태(URL)를 그대로 복원합니다. */
-export function BackToListButton() {
-  const router = useRouter()
-  function handleClick() {
-    if (window.history.length > 1) router.back()
-    else router.push('/')
-  }
+export function BackToListButton({ href }: { href: string }) {
   return (
-    <Button variant="ghost" onClick={handleClick} className="-ml-2 h-10 gap-1 px-2 text-sm">
-      <ArrowLeft aria-hidden="true" />
+    <Link
+      href={href}
+      className={buttonVariants({
+        variant: 'ghost',
+        className: '-ml-2 min-h-11 gap-1.5 px-2.5 text-sm font-semibold text-muted-foreground hover:text-foreground sm:h-10 sm:min-h-0',
+      })}
+    >
+      <ArrowLeft aria-hidden="true" className="size-4" />
       목록으로 돌아가기
-    </Button>
+    </Link>
   )
 }

@@ -2,8 +2,8 @@
 
 import { usePathname, useRouter } from 'next/navigation'
 import { ChevronDown } from 'lucide-react'
-import type { Game, IssueType, SortOrder } from '@/lib/types'
-import { ISSUE_TYPE_LABEL, SORT_LABEL } from '@/lib/types'
+import type { Game, IssueType, NewsCategory, SortOrder } from '@/lib/types'
+import { ISSUE_TYPE_LABEL, NEWS_CATEGORIES, SORT_LABEL } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 interface ListFiltersProps {
@@ -13,6 +13,9 @@ interface ListFiltersProps {
   type?: IssueType
   /** 정보 유형 필터 표시 (검색 결과 화면) */
   showTypeFilter?: boolean
+  showGameFilter?: boolean
+  showCategoryFilter?: boolean
+  newsCategory?: NewsCategory
   /** 필터 앞에 텍스트 라벨 표시 */
   showLabels?: boolean
   /** 필터 변경 시 함께 유지할 값 (예: 검색어) */
@@ -25,21 +28,30 @@ export function ListFilters({
   sort,
   type,
   showTypeFilter = false,
+  showGameFilter = true,
+  showCategoryFilter = false,
+  newsCategory,
   showLabels = false,
   preserve = {},
 }: ListFiltersProps) {
   const router = useRouter()
   const pathname = usePathname()
 
-  function update(key: 'game' | 'sort' | 'type', value: string) {
+  function update(key: 'game' | 'sort' | 'type' | 'category', value: string) {
     const next = new URLSearchParams(preserve)
-    const state = { game: gameId ?? '', sort, type: type ?? '', [key]: value }
+    const state = { game: gameId ?? '', sort, type: type ?? '', category: newsCategory ?? '', [key]: value }
     if (state.game) next.set('game', state.game)
     if (state.sort !== 'latest') next.set('sort', state.sort)
     if (state.type) next.set('type', state.type)
+    if (state.category) next.set('category', state.category)
     const qs = next.toString()
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
   }
+
+  const categories = [
+    { value: '', label: '전체' },
+    ...Object.entries(NEWS_CATEGORIES).map(([value, label]) => ({ value, label })),
+  ]
 
   return (
     <div
@@ -61,13 +73,15 @@ export function ListFilters({
           ]}
         />
       )}
-      <FilterSelect
-        label="게임 선택"
-        showLabel={showLabels}
-        value={gameId ?? ''}
-        onChange={(v) => update('game', v)}
-        options={[{ value: '', label: '전체 게임' }, ...games.map((g) => ({ value: g.id, label: g.name }))]}
-      />
+      {showGameFilter && (
+        <FilterSelect
+          label="게임 선택"
+          showLabel={showLabels}
+          value={gameId ?? ''}
+          onChange={(v) => update('game', v)}
+          options={[{ value: '', label: '전체 게임' }, ...games.map((g) => ({ value: g.id, label: g.name }))]}
+        />
+      )}
       <FilterSelect
         label="정렬"
         showLabel={showLabels}
@@ -78,6 +92,41 @@ export function ListFilters({
           { value: 'important', label: SORT_LABEL.important },
         ]}
       />
+      {showCategoryFilter && (
+        <>
+          <div className="sm:hidden">
+            <FilterSelect
+              label="뉴스 분류"
+              showLabel={showLabels}
+              value={newsCategory ?? ''}
+              onChange={(value) => update('category', value)}
+              options={categories}
+            />
+          </div>
+          <fieldset className="hidden w-full flex-wrap items-center gap-2 sm:flex">
+            <legend className="sr-only">뉴스 분류</legend>
+            {categories.map(({ value, label }) => {
+              const active = value === (newsCategory ?? '')
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => update('category', value)}
+                  className={cn(
+                    'h-8 rounded-full border px-3.5 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2',
+                    active
+                      ? 'border-foreground bg-foreground font-bold text-card'
+                      : 'border-border bg-card font-medium text-muted-foreground hover:border-input hover:text-foreground',
+                  )}
+                >
+                  {label}
+                </button>
+              )
+            })}
+          </fieldset>
+        </>
+      )}
     </div>
   )
 }
@@ -104,7 +153,7 @@ function FilterSelect({ label, showLabel, value, onChange, options }: FilterSele
         <select
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="h-10 w-full min-w-32 appearance-none rounded-lg border border-input bg-card pr-9 pl-3 text-[15px] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 sm:w-44"
+          className="h-11 w-full min-w-32 appearance-none rounded-lg border border-input bg-card pr-9 pl-3 text-base outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 sm:w-44 sm:text-sm"
         >
           {options.map((o) => (
             <option key={o.value} value={o.value}>

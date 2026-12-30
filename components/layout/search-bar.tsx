@@ -34,7 +34,7 @@ export function SearchBar() {
   }
 
   return (
-    <form role="search" onSubmit={handleSubmit} className="flex flex-col gap-1">
+    <form role="search" action="/search" onSubmit={handleSubmit} className="flex flex-col gap-1">
       <div className="flex gap-2">
         <label htmlFor={SEARCH_INPUT_ID} className="sr-only">
           검색어
@@ -50,15 +50,16 @@ export function SearchBar() {
             id={SEARCH_INPUT_ID}
             type="search"
             name="q"
+            required
             defaultValue={currentQuery}
             onKeyDown={handleKeyDown}
             onChange={() => showHint && setShowHint(false)}
-            placeholder="게임명, 제목, 키워드를 검색하세요"
+            placeholder="게임명, 제목, 키워드 검색"
             aria-describedby={showHint ? 'search-hint' : undefined}
-            className="h-11 w-full rounded-lg border border-input bg-card pr-3 pl-9 text-[15px] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
+            className="h-11 w-full rounded-lg border border-input bg-card pr-3 pl-9 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40"
           />
         </div>
-        <Button type="submit" className="h-11 px-5 text-[15px]">
+        <Button type="submit" className="h-11 px-5 text-sm font-semibold">
           검색
         </Button>
       </div>

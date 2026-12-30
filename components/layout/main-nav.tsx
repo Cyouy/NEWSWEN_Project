@@ -1,7 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useSearchParams } from 'next/navigation'
+import { safeListHref } from '@/lib/list-url'
 import { cn } from '@/lib/utils'
 
 const NAV_ITEMS = [
@@ -12,22 +13,25 @@ const NAV_ITEMS = [
 
 export function MainNav() {
   const pathname = usePathname()
+  const params = useSearchParams()
+  const from = pathname.startsWith('/issues/') ? safeListHref(params.get('from')) : undefined
+  const activePath = from ? from.split('?')[0] : pathname
 
   return (
-    <nav aria-label="주요 메뉴" className="mx-auto max-w-6xl px-4">
-      <ul className="flex">
+    <nav aria-label="주요 메뉴" className="border-t bg-card">
+      <ul className="mx-auto flex max-w-6xl px-4">
         {NAV_ITEMS.map((item) => {
-          const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
+          const active = activePath === item.href
           return (
             <li key={item.href} className="flex-1 sm:flex-none">
               <Link
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex h-11 items-center justify-center border-b-2 px-4 text-[15px] font-medium transition-colors sm:px-5',
+                  'relative flex h-11 items-center justify-center px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 sm:px-5 sm:text-[15px]',
                   active
-                    ? 'border-primary text-primary'
-                    : 'border-transparent text-muted-foreground hover:text-foreground',
+                    ? 'font-bold text-secondary-foreground after:absolute after:inset-x-2 after:bottom-0 after:h-[2.5px] after:bg-primary'
+                    : 'font-medium text-muted-foreground hover:text-foreground',
                 )}
               >
                 {item.label}

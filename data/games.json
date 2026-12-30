@@ -1,9 +1,244 @@
 {
-  "lastUpdated": "2026-12-28T09:00:00+09:00",
   "games": [
-    { "id": "astral-frontier", "name": "아스트랄 프론티어", "genre": "우주 탐사 RPG" },
-    { "id": "harvest-valley", "name": "하베스트 밸리", "genre": "농장 시뮬레이션" },
-    { "id": "neon-circuit", "name": "네온 서킷", "genre": "레이싱" },
-    { "id": "crown-tactics", "name": "크라운 택틱스", "genre": "전략 시뮬레이션 RPG" }
+    {
+      "id": "astral-frontier",
+      "name": "아스트랄 프론티어",
+      "genre": "우주 탐사 RPG",
+      "companyIds": [],
+      "isDemo": true
+    },
+    {
+      "id": "harvest-valley",
+      "name": "하베스트 밸리",
+      "genre": "농장 시뮬레이션",
+      "companyIds": [],
+      "isDemo": true
+    },
+    {
+      "id": "neon-circuit",
+      "name": "네온 서킷",
+      "genre": "레이싱",
+      "companyIds": [],
+      "isDemo": true
+    },
+    {
+      "id": "crown-tactics",
+      "name": "크라운 택틱스",
+      "genre": "전략 시뮬레이션 RPG",
+      "companyIds": [],
+      "isDemo": true
+    },
+    {
+      "id": "tft",
+      "name": "전략적 팀 전투",
+      "genre": "오토 배틀러",
+      "aliases": [
+        "롤체",
+        "롤토체스",
+        "TFT"
+      ],
+      "currentPatchVersion": "19.2b",
+      "companyIds": [
+        "riot"
+      ],
+      "isDemo": false,
+      "selection": {
+        "group": "established",
+        "reason": "세트 단위로 업데이트되는 라이엇의 대표 오토 배틀러이며 프리즘 투어 후속 패치를 추적한다."
+      }
+    },
+    {
+      "id": "maplestory",
+      "name": "메이플스토리",
+      "genre": "MMORPG",
+      "aliases": [
+        "메이플",
+        "MapleStory"
+      ],
+      "companyIds": [
+        "nexon"
+      ],
+      "isDemo": false,
+      "selection": {
+        "group": "established",
+        "reason": "넥슨의 장기 운영 MMORPG이며 국내 겨울 대규모 업데이트가 공개됐다."
+      }
+    },
+    {
+      "id": "league-of-legends",
+      "name": "리그 오브 레전드",
+      "genre": "MOBA",
+      "aliases": [
+        "롤",
+        "LoL",
+        "League of Legends"
+      ],
+      "companyIds": [
+        "riot"
+      ],
+      "currentPatchVersion": "26.24",
+      "selection": {
+        "group": "established",
+        "reason": "장기 운영 중인 라이엇의 대표 MOBA이며 2027 랭크 전환을 앞두고 있다."
+      },
+      "isDemo": false
+    },
+    {
+      "id": "valorant",
+      "name": "발로란트",
+      "genre": "FPS",
+      "aliases": [
+        "VALORANT"
+      ],
+      "companyIds": [
+        "riot"
+      ],
+      "currentPatchVersion": "13.11",
+      "selection": {
+        "group": "established",
+        "reason": "라이엇의 글로벌 경쟁 FPS이며 새 VCT 시즌을 연결해서 볼 수 있다."
+      },
+      "isDemo": false
+    },
+    {
+      "id": "pubg",
+      "name": "PUBG: 배틀그라운드",
+      "genre": "배틀로얄",
+      "aliases": [
+        "배그",
+        "배틀그라운드",
+        "PUBG"
+      ],
+      "companyIds": [
+        "krafton"
+      ],
+      "currentPatchVersion": "44.2",
+      "selection": {
+        "group": "established",
+        "reason": "크래프톤의 대표 배틀로얄이며 44.2 신규 모드와 PGC 소식이 있다."
+      },
+      "isDemo": false
+    },
+    {
+      "id": "overwatch",
+      "name": "오버워치",
+      "genre": "팀 기반 FPS",
+      "companyIds": [
+        "blizzard"
+      ],
+      "aliases": [
+        "Overwatch",
+        "옵치"
+      ],
+      "selection": {
+        "group": "established",
+        "reason": "블리자드의 팀 기반 FPS이며 신규 시즌에 새 영웅이 공개됐다."
+      },
+      "isDemo": false
+    },
+    {
+      "id": "wow",
+      "name": "월드 오브 워크래프트",
+      "genre": "MMORPG",
+      "companyIds": [
+        "blizzard"
+      ],
+      "aliases": [
+        "WoW",
+        "와우",
+        "World of Warcraft"
+      ],
+      "selection": {
+        "group": "established",
+        "reason": "블리자드의 장기 운영 MMORPG이며 Forever 서비스 수정 내역을 추적할 수 있다."
+      },
+      "isDemo": false
+    },
+    {
+      "id": "sims4",
+      "name": "심즈 4",
+      "genre": "생활 시뮬레이션",
+      "companyIds": [
+        "ea"
+      ],
+      "aliases": [
+        "The Sims 4",
+        "심즈4"
+      ],
+      "selection": {
+        "group": "established",
+        "reason": "EA의 장기 운영 생활 시뮬레이션이며 PC·Mac의 최근 후속 패치가 있다."
+      },
+      "isDemo": false
+    },
+    {
+      "id": "lostark",
+      "name": "로스트아크",
+      "genre": "MMORPG",
+      "companyIds": [
+        "smilegate"
+      ],
+      "aliases": [
+        "Lost Ark",
+        "로아"
+      ],
+      "selection": {
+        "group": "trending",
+        "reason": "국내 2026 윈터 쇼케이스와 북미·유럽 서비스 이관 일정이 12월에 공개됐다."
+      },
+      "isDemo": false
+    },
+    {
+      "id": "tfd",
+      "name": "퍼스트 디센던트",
+      "genre": "루트 슈터",
+      "companyIds": [
+        "nexon"
+      ],
+      "aliases": [
+        "The First Descendant",
+        "퍼디"
+      ],
+      "selection": {
+        "group": "trending",
+        "reason": "12월 16일 1.4.12 패치와 연말 스킨 콘테스트 상품이 공개됐다."
+      },
+      "isDemo": false
+    },
+    {
+      "id": "fc27",
+      "name": "EA 스포츠 FC 27",
+      "genre": "축구",
+      "companyIds": [
+        "ea"
+      ],
+      "aliases": [
+        "EA SPORTS FC",
+        "FC27",
+        "피파"
+      ],
+      "selection": {
+        "group": "trending",
+        "reason": "12월 FUT 연말 시리즈와 윈터 와일드카드 연속 공개로 탐색 수요가 있다."
+      },
+      "isDemo": false
+    },
+    {
+      "id": "apex",
+      "name": "에이펙스 레전드",
+      "genre": "배틀로얄",
+      "companyIds": [
+        "ea"
+      ],
+      "aliases": [
+        "Apex Legends",
+        "에펙"
+      ],
+      "selection": {
+        "group": "trending",
+        "reason": "12월 Winter Express의 복귀를 신규 행사 공지에서 확인했다."
+      },
+      "isDemo": false
+    }
   ]
 }

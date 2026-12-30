@@ -7,6 +7,7 @@ import { IssueCardGrid } from '@/components/issue/issue-card'
 import { ListToolbar } from '@/components/section-header'
 import { EmptyState } from '@/components/states/empty-state'
 import { buttonVariants } from '@/components/ui/button'
+import { listHref } from '@/lib/list-url'
 
 export const metadata: Metadata = { title: '게임 업데이트' }
 
@@ -22,14 +23,15 @@ export default async function UpdatesPage({ searchParams }: { searchParams: Prom
         <ListFilters games={games} gameId={gameId} sort={sort} />
       </ListToolbar>
       {updates.length > 0 ? (
-        <IssueCardGrid issues={updates} />
+        <IssueCardGrid issues={updates} from={listHref('/updates', { game: gameId, sort })} />
       ) : (
         <EmptyState
           icon={<Inbox />}
+          badge="결과 없음"
           title="선택한 게임에 등록된 업데이트가 없습니다"
           description="다른 게임을 선택하거나 필터를 초기화해 주세요."
         >
-          <Link href="/updates" className={buttonVariants({ className: 'h-10 px-4' })}>
+          <Link href="/updates" className={buttonVariants({ className: 'min-h-11 px-4 sm:h-10 sm:min-h-0' })}>
             필터 초기화
           </Link>
         </EmptyState>

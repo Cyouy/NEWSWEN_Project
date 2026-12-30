@@ -2,10 +2,47 @@ export type IssueType = 'update' | 'news'
 
 export type SortOrder = 'latest' | 'important'
 
+export type ContentScope = 'game' | 'company' | 'industry' | 'platform_wide'
+
+export const NEWS_CATEGORIES = {
+  release: '신작 개발·출시',
+  game: '게임 이슈',
+  company: '게임사 이슈',
+  industry: '산업 뉴스',
+} as const
+
+export type NewsCategory = keyof typeof NEWS_CATEGORIES
+
 export interface Game {
   id: string
   name: string
   genre: string
+  aliases?: string[]
+  /** 편집자가 확인한 현재 적용 버전. 패치 분석을 제공하는 게임에 등록한다. */
+  currentPatchVersion?: string
+  companyIds?: string[]
+  isDemo?: boolean
+}
+
+export interface IssueSource {
+  label: string
+  url: string
+}
+
+export interface PatchAnalysis {
+  version: string
+  mode: string
+  reviewedAt: string
+  rollout?: { platform: string; date: string }[]
+  changes: string[]
+  recommendations: {
+    name: string
+    core: string[]
+    reason: string
+    condition: string
+  }[]
+  cautions?: string[]
+  evidence?: 'confirmed'
 }
 
 /** 데이터 파일(또는 추후 API)에 저장되는 원본 형태 */
@@ -13,28 +50,49 @@ export interface IssueRecord {
   id: string
   /** 특정 게임과 관련 없는 산업 뉴스는 null */
   gameId: string | null
+  companyIds: string[]
+  scope: ContentScope
   type: IssueType
   category: string
+  newsCategory?: NewsCategory
+  updateCategory?: 'patch' | 'event' | 'operations'
   title: string
   summary: string
   details: string[]
   publishedAt: string
   source: string
-  sourceUrl: string
+  sourceUrl: string | null
   image: string | null
   keywords: string[]
+  isDemo: boolean
+  isFeatured?: boolean
+  context?: {
+    facts?: string
+    allegations?: string
+    response?: string
+    followUp?: string
+  }
+  patchAnalysis?: PatchAnalysis
+  additionalSources?: IssueSource[]
   /** 1(낮음) ~ 5(높음) */
-  importance: number
+  priority?: number
+  priorityReason?: string
 }
 
 /** 화면에서 사용하는 형태 (게임명이 결합됨) */
 export interface Issue extends IssueRecord {
   gameName: string | null
-  isSample: boolean
+  gameAliases: string[]
+  companyName: string | null
+  companySearchTerms: string[]
+  currentPatchVersion?: string
 }
 
 export interface IssueQuery {
   gameId?: string
+  companyId?: string
+  newsCategory?: NewsCategory
+  featured?: boolean
   type?: IssueType
   keyword?: string
   sort?: SortOrder
