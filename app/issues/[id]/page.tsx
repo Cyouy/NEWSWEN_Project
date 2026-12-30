@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ExternalLink } from 'lucide-react'
-import { first, getIssueById, getRelatedIssues, type RawSearchParams } from '@/lib/issues'
-import { ISSUE_TYPE_LABEL } from '@/lib/types'
+import { first, getArticleConnections, getIssueById, getPatchTimeline, getRelatedIssues, type RawSearchParams } from '@/lib/issues'
+import { ISSUE_TYPE_LABEL, type Issue } from '@/lib/types'
 import { formatDate, formatDateTime } from '@/lib/site'
 import { IssueImage } from '@/components/issue/issue-image'
 import { SampleBadge } from '@/components/issue/issue-meta'
@@ -37,7 +38,9 @@ export default async function IssueDetailPage({ params, searchParams }: Props) {
   const issue = await getIssueById(id)
   if (!issue) notFound()
 
-  const related = await getRelatedIssues(issue)
+  const [related, timeline, connections] = await Promise.all([
+    getRelatedIssues(issue), getPatchTimeline(issue), getArticleConnections(issue),
+  ])
   const from = safeListHref(first((await searchParams).from))
   const fallback = issue.scope === 'platform_wide'
     ? listHref('/news', { company: issue.companyIds[0] })
@@ -79,12 +82,17 @@ export default async function IssueDetailPage({ params, searchParams }: Props) {
             {issue.isDemo && <SampleBadge className="ml-1" />}
           </p>
           <h1 className="text-article-title font-extrabold tracking-tight text-balance">{issue.title}</h1>
-          <p className="text-base leading-relaxed text-muted-foreground">{issue.summary}</p>
+          <p className={issue.article ? 'text-lg leading-relaxed text-foreground' : 'text-base leading-relaxed text-muted-foreground'}>
+            {issue.article?.lead ?? issue.summary}
+          </p>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-3">
             <p className="flex flex-wrap items-center gap-1.5 text-meta text-muted-foreground">
               <time dateTime={issue.publishedAt}>
                 {issue.publishedAt.includes('T') ? formatDateTime(issue.publishedAt) : formatDate(issue.publishedAt)}
               </time>
+              {issue.article?.editedAt && (
+                <span>· 수정 <time dateTime={issue.article.editedAt}>{formatDate(issue.article.editedAt)}</time></span>
+              )}
               <span aria-hidden="true">·</span>
               <span>
                 출처 <strong className="font-semibold text-foreground">{issue.source}</strong>
@@ -94,7 +102,7 @@ export default async function IssueDetailPage({ params, searchParams }: Props) {
           </div>
         </header>
 
-        <IssueImage
+        {(issue.image || !issue.article) && <IssueImage
           src={issue.image}
           fallbackSrc={getIssueFallbackImage(issue)}
           alt={`${displayName} 대표 이미지`}
@@ -102,18 +110,29 @@ export default async function IssueDetailPage({ params, searchParams }: Props) {
           sizes="(min-width: 768px) 768px, 100vw"
           priority
           showFallbackCaption
-        />
+        />}
 
-        <section aria-labelledby="details-heading" className="rounded-xl border bg-card p-5 shadow-[var(--shadow-card)] sm:p-6">
-          <h2 id="details-heading" className="mb-3 text-[1.0625rem] font-extrabold tracking-tight">
-            주요 내용
+        <section aria-labelledby="details-heading" className="min-w-0 rounded-xl border bg-card p-5 shadow-[var(--shadow-card)] sm:p-6">
+          <h2 id="details-heading" className={issue.article ? 'sr-only' : 'mb-3 text-[1.0625rem] font-extrabold tracking-tight'}>
+            {issue.article ? '기사 본문' : '주요 내용'}
           </h2>
-          <ul className="flex list-disc flex-col gap-2 pl-5 leading-relaxed marker:text-muted-foreground">
-            {issue.details.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
+          {issue.article ? (
+            <div className="space-y-6 leading-[1.85] [overflow-wrap:anywhere]">
+              {issue.article.sections.map((section, index) => (
+                <div key={index} className="space-y-3">
+                  {section.heading && <h3 className="text-base font-extrabold">{section.heading}</h3>}
+                  {section.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <ul className="flex list-disc flex-col gap-2 pl-5 leading-relaxed marker:text-muted-foreground">
+              {(issue.details ?? []).map((line) => <li key={line}>{line}</li>)}
+            </ul>
+          )}
         </section>
+
+        {issue.schedule && <ArticleSchedule schedule={issue.schedule} />}
 
         {issue.context && (
           <section aria-labelledby="context-heading" className="rounded-xl border bg-card p-5 shadow-[var(--shadow-card)] sm:p-6">
@@ -131,6 +150,27 @@ export default async function IssueDetailPage({ params, searchParams }: Props) {
 
         {issue.patchAnalysis && (
           <PatchAnalysisSection analysis={issue.patchAnalysis} currentVersion={issue.currentPatchVersion} />
+        )}
+
+        {timeline.length > 0 && (
+          <nav aria-labelledby="patch-timeline-heading" className="rounded-xl border bg-card p-5 shadow-[var(--shadow-card)]">
+            <h2 id="patch-timeline-heading" className="font-extrabold">패치 타임라인</h2>
+            <ol className="mt-2 flex flex-wrap gap-2">
+              {timeline.map((patch) => (
+                <li key={patch.id}>
+                  {patch.id === issue.id ? (
+                    <span aria-current="page" className="inline-flex min-h-11 items-center rounded-lg bg-muted px-3 text-sm font-bold">
+                      {patch.version} {patch.isCurrent ? '· 최신 분석' : '· 읽는 중'}
+                    </span>
+                  ) : (
+                    <Link href={detailHref(patch.id, from)} className={buttonVariants({ variant: 'outline', className: 'min-h-11 px-3' })}>
+                      {patch.version}{patch.isCurrent && ' · 최신 분석'}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
         )}
 
         <section
@@ -171,6 +211,23 @@ export default async function IssueDetailPage({ params, searchParams }: Props) {
             </ul>
           )}
         </section>
+        {connections.length > 0 && (
+          <section aria-labelledby="article-connections-heading" className="rounded-xl border bg-card p-5 shadow-[var(--shadow-card)]">
+            <h2 id="article-connections-heading" className="font-extrabold">이전·후속 기사</h2>
+            <ul className="mt-2 divide-y">
+              {connections.map((item) => (
+                <li key={item.id}>
+                  <Link href={detailHref(item.id, from)} className="flex min-h-11 flex-col justify-center gap-1 py-2 text-sm hover:underline">
+                    <span className="text-xs font-medium text-muted-foreground">
+                      {item.label} · <time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time>
+                    </span>
+                    <span className="font-semibold">{item.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {!issue.isDemo && <CommentsSection key={issue.id} issueId={issue.id} />}
       </article>
 
@@ -181,5 +238,24 @@ export default async function IssueDetailPage({ params, searchParams }: Props) {
         </section>
       )}
     </div>
+  )
+}
+
+function ArticleSchedule({ schedule }: { schedule: NonNullable<Issue['schedule']> }) {
+  const now = Date.now()
+  const status = now >= Date.parse(schedule.endsAt) ? '종료'
+    : now < Date.parse(schedule.startsAt) ? '시작 예정' : '진행 중'
+
+  return (
+    <section aria-labelledby="article-schedule-heading" className="rounded-xl border bg-card p-5 shadow-[var(--shadow-card)]">
+      <div className="flex flex-wrap items-center gap-2">
+        <h2 id="article-schedule-heading" className="font-extrabold">{schedule.label ?? '일정'}</h2>
+        <span className="rounded-md bg-accent px-2 py-1 text-xs font-semibold text-secondary-foreground">{status}</span>
+      </div>
+      <dl className="mt-3 grid gap-3 text-sm tabular-nums sm:grid-cols-2">
+        <div><dt className="text-muted-foreground">시작 (한국 시간)</dt><dd><time dateTime={schedule.startsAt}>{formatDateTime(schedule.startsAt)}</time></dd></div>
+        <div><dt className="text-muted-foreground">종료 (한국 시간)</dt><dd><time dateTime={schedule.endsAt}>{formatDateTime(schedule.endsAt)}</time></dd></div>
+      </dl>
+    </section>
   )
 }

@@ -2,8 +2,8 @@
 
 import { usePathname, useRouter } from 'next/navigation'
 import { ChevronDown } from 'lucide-react'
-import type { Game, IssueType, NewsCategory, SortOrder } from '@/lib/types'
-import { ISSUE_TYPE_LABEL, NEWS_CATEGORIES, SORT_LABEL } from '@/lib/types'
+import type { Game, IssueType, NewsCategory, SortOrder, UpdateCategory } from '@/lib/types'
+import { ISSUE_TYPE_LABEL, NEWS_CATEGORIES, SORT_LABEL, UPDATE_CATEGORIES } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 interface ListFiltersProps {
@@ -16,6 +16,8 @@ interface ListFiltersProps {
   showGameFilter?: boolean
   showCategoryFilter?: boolean
   newsCategory?: NewsCategory
+  showUpdateCategoryFilter?: boolean
+  updateCategory?: UpdateCategory
   /** 필터 앞에 텍스트 라벨 표시 */
   showLabels?: boolean
   /** 필터 변경 시 함께 유지할 값 (예: 검색어) */
@@ -31,15 +33,19 @@ export function ListFilters({
   showGameFilter = true,
   showCategoryFilter = false,
   newsCategory,
+  showUpdateCategoryFilter = false,
+  updateCategory,
   showLabels = false,
   preserve = {},
 }: ListFiltersProps) {
   const router = useRouter()
   const pathname = usePathname()
+  const selectedCategory = (showUpdateCategoryFilter ? updateCategory : newsCategory) ?? ''
+  const categoryLabel = showUpdateCategoryFilter ? '업데이트 분류' : '뉴스 분류'
 
   function update(key: 'game' | 'sort' | 'type' | 'category', value: string) {
     const next = new URLSearchParams(preserve)
-    const state = { game: gameId ?? '', sort, type: type ?? '', category: newsCategory ?? '', [key]: value }
+    const state = { game: gameId ?? '', sort, type: type ?? '', category: selectedCategory, [key]: value }
     if (state.game) next.set('game', state.game)
     if (state.sort !== 'latest') next.set('sort', state.sort)
     if (state.type) next.set('type', state.type)
@@ -50,7 +56,7 @@ export function ListFilters({
 
   const categories = [
     { value: '', label: '전체' },
-    ...Object.entries(NEWS_CATEGORIES).map(([value, label]) => ({ value, label })),
+    ...Object.entries(showUpdateCategoryFilter ? UPDATE_CATEGORIES : NEWS_CATEGORIES).map(([value, label]) => ({ value, label })),
   ]
 
   return (
@@ -92,21 +98,21 @@ export function ListFilters({
           { value: 'important', label: SORT_LABEL.important },
         ]}
       />
-      {showCategoryFilter && (
+      {(showCategoryFilter || showUpdateCategoryFilter) && (
         <>
           <div className="sm:hidden">
             <FilterSelect
-              label="뉴스 분류"
+              label={categoryLabel}
               showLabel={showLabels}
-              value={newsCategory ?? ''}
+              value={selectedCategory}
               onChange={(value) => update('category', value)}
               options={categories}
             />
           </div>
           <fieldset className="hidden w-full flex-wrap items-center gap-2 sm:flex">
-            <legend className="sr-only">뉴스 분류</legend>
+            <legend className="sr-only">{categoryLabel}</legend>
             {categories.map(({ value, label }) => {
-              const active = value === (newsCategory ?? '')
+              const active = value === selectedCategory
               return (
                 <button
                   key={value}

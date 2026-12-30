@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { href: '/', label: '전체' },
   { href: '/updates', label: '게임 업데이트' },
   { href: '/news', label: '게임 뉴스' },
+  { href: '/my-games', label: '관심 게임' },
 ]
 
 export function MainNav() {
@@ -28,7 +29,7 @@ export function MainNav() {
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'relative flex h-11 items-center justify-center px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 sm:px-5 sm:text-[15px]',
+                  'relative flex h-11 items-center justify-center px-1 text-[13px] whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 sm:px-5 sm:text-[15px]',
                   active
                     ? 'font-bold text-secondary-foreground after:absolute after:inset-x-2 after:bottom-0 after:h-[2.5px] after:bg-primary'
                     : 'font-medium text-muted-foreground hover:text-foreground',

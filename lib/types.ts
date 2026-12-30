@@ -13,6 +13,14 @@ export const NEWS_CATEGORIES = {
 
 export type NewsCategory = keyof typeof NEWS_CATEGORIES
 
+export const UPDATE_CATEGORIES = {
+  patch: '패치',
+  event: '이벤트',
+  operations: '점검·운영',
+} as const
+
+export type UpdateCategory = keyof typeof UPDATE_CATEGORIES
+
 export interface Game {
   id: string
   name: string
@@ -20,6 +28,7 @@ export interface Game {
   aliases?: string[]
   /** 편집자가 확인한 현재 적용 버전. 패치 분석을 제공하는 게임에 등록한다. */
   currentPatchVersion?: string
+  patchTimeline?: string[]
   companyIds?: string[]
   isDemo?: boolean
 }
@@ -43,6 +52,13 @@ export interface PatchAnalysis {
   }[]
   cautions?: string[]
   evidence?: 'confirmed'
+  comparison?: { subject: string; before: string; after: string }[]
+}
+
+export interface ArticleBody {
+  lead: string
+  sections: { heading?: string; paragraphs: string[] }[]
+  editedAt?: string
 }
 
 /** 데이터 파일(또는 추후 API)에 저장되는 원본 형태 */
@@ -55,10 +71,13 @@ export interface IssueRecord {
   type: IssueType
   category: string
   newsCategory?: NewsCategory
-  updateCategory?: 'patch' | 'event' | 'operations'
+  updateCategory?: UpdateCategory
   title: string
   summary: string
-  details: string[]
+  details?: string[]
+  article?: ArticleBody
+  schedule?: { startsAt: string; endsAt: string; label?: string }
+  connections?: { issueId: string; label: string }[]
   publishedAt: string
   source: string
   sourceUrl: string | null
@@ -92,6 +111,7 @@ export interface IssueQuery {
   gameId?: string
   companyId?: string
   newsCategory?: NewsCategory
+  updateCategory?: UpdateCategory
   featured?: boolean
   type?: IssueType
   keyword?: string

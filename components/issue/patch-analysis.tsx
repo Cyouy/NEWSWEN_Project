@@ -69,6 +69,26 @@ export function PatchAnalysisSection({
           </ul>
         </div>
 
+        {!!analysis.comparison?.length && (
+          <div>
+            <h3 id="patch-comparison-heading" className="mb-2 text-[15px] font-extrabold">변경 전후 비교</h3>
+            <table aria-labelledby="patch-comparison-heading" className="w-full table-fixed border-collapse text-left text-sm tabular-nums [overflow-wrap:anywhere]">
+              <thead className="bg-muted">
+                <tr><th scope="col" className="p-2">항목</th><th scope="col" className="p-2">변경 전</th><th scope="col" className="p-2">변경 후</th></tr>
+              </thead>
+              <tbody className="divide-y">
+                {analysis.comparison.map(({ subject, before, after }) => (
+                  <tr key={subject}>
+                    <th scope="row" className="p-2 font-medium">{subject}</th>
+                    <td className="p-2">{before}</td>
+                    <td className="p-2">{after}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
         <div>
           <h3 className="mb-2.5 text-[15px] font-extrabold text-foreground">2. 이번 버전에서 유리해진 구성</h3>
           {analysis.recommendations.length > 0 ? (

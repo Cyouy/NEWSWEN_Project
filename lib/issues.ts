@@ -3,8 +3,8 @@ import gamesFile from '@/data/games.json'
 import contentsFile from '@/data/contents.json'
 import metadataFile from '@/data/metadata.json'
 import { getCompany } from './companies'
-import type { ContentScope, Game, Issue, IssueQuery, IssueRecord, IssueType, NewsCategory, SortOrder } from './types'
-import { ISSUE_TYPE_LABEL, NEWS_CATEGORIES } from './types'
+import type { ContentScope, Game, Issue, IssueQuery, IssueRecord, IssueType, NewsCategory, SortOrder, UpdateCategory } from './types'
+import { ISSUE_TYPE_LABEL, NEWS_CATEGORIES, UPDATE_CATEGORIES } from './types'
 
 const allowDemo = process.env.VERCEL !== '1'
   && (process.env.NODE_ENV === 'development' || process.env.NEWSWEN_DEMO === '1')
@@ -117,6 +117,7 @@ export async function getIssues(query: IssueQuery = {}): Promise<Issue[]> {
     ))
   }
   if (query.newsCategory) list = list.filter((i) => i.newsCategory === query.newsCategory)
+  if (query.updateCategory) list = list.filter((i) => i.type === 'update' && i.updateCategory === query.updateCategory)
   if (query.keyword !== undefined) {
     const keyword = query.keyword
     list = list.filter((i) => matchesKeyword(i, keyword))
@@ -130,16 +131,38 @@ export async function getIssueById(id: string): Promise<Issue | null> {
   return all.find((i) => i.id === id) ?? null
 }
 
+export async function getPatchTimeline(issue: Issue) {
+  const game = issue.gameId && (await loadGames()).find((game) => game.id === issue.gameId)
+  if (!game || !game.patchTimeline?.includes(issue.id)) return []
+
+  const available = new Map((await getAllIssues()).map((item) => [item.id, item]))
+  return game.patchTimeline.flatMap((id) => {
+    const item = available.get(id)
+    if (!item?.patchAnalysis) return []
+    return [{ id, version: item.patchAnalysis.version, isCurrent: item.patchAnalysis.version === game.currentPatchVersion }]
+  })
+}
+
 export async function getRelatedIssues(issue: Issue, limit = 3): Promise<Issue[]> {
   const list = await getAllIssues()
+  const connected = new Set(issue.connections?.map(({ issueId }) => issueId))
   return sortIssues(list.filter((candidate) => {
-    if (candidate.id === issue.id) return false
+    if (candidate.id === issue.id || connected.has(candidate.id)) return false
     if (issue.gameId) return candidate.gameId === issue.gameId
     return issue.scope === 'company'
       && candidate.type === 'news'
       && candidate.scope !== 'platform_wide'
       && candidate.companyIds.some((id) => issue.companyIds.includes(id))
   })).slice(0, limit)
+}
+
+export async function getArticleConnections(issue: Issue) {
+  if (!issue.connections?.length) return []
+  const byId = new Map((await getAllIssues()).map((item) => [item.id, item]))
+  return issue.connections.flatMap(({ issueId, label }) => {
+    const item = byId.get(issueId)
+    return item && !item.isDemo ? [{ id: item.id, title: item.title, publishedAt: item.publishedAt, label }] : []
+  })
 }
 
 /* URL 검색 파라미터 해석 */
@@ -163,6 +186,7 @@ export async function parseListParams(params: RawSearchParams) {
     type,
     company: getCompany(first(params.company)),
     newsCategory: category && Object.hasOwn(NEWS_CATEGORIES, category) ? category as NewsCategory : undefined,
+    updateCategory: category && Object.hasOwn(UPDATE_CATEGORIES, category) ? category as UpdateCategory : undefined,
     q: first(params.q)?.trim() ?? '',
     simulateError: allowDemo && first(params.demo) === 'error',
   }

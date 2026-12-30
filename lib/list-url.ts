@@ -1,6 +1,7 @@
 import type { IssueType, NewsCategory, SortOrder } from './types'
 
-export type ListPath = '/' | '/news' | '/updates' | '/search'
+const listPaths = ['/', '/news', '/updates', '/search', '/my-games'] as const
+export type ListPath = typeof listPaths[number]
 
 export type ListParams = {
   q?: string
@@ -29,6 +30,6 @@ export function safeListHref(value: string | null | undefined): string | undefin
   const origin = 'https://newswen.invalid'
   const url = new URL(value, origin)
   if (url.origin !== origin || url.hash) return
-  if (url.pathname !== '/' && url.pathname !== '/news' && url.pathname !== '/updates' && url.pathname !== '/search') return
+  if (!listPaths.some((path) => path === url.pathname)) return
   return url.pathname + url.search
 }

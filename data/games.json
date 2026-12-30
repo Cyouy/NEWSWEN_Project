@@ -38,6 +38,7 @@
         "TFT"
       ],
       "currentPatchVersion": "19.2b",
+      "patchTimeline": ["tft-19-1b", "tft-19-2", "tft-19-2b"],
       "companyIds": [
         "riot"
       ],
