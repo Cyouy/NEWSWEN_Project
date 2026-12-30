@@ -1,5 +1,7 @@
 # NEWSWEN 무기명 댓글 기능 작업 계획 (Vercel Neon Postgres)
 
+현재 구현 상태와 후속 운영 범위는 [통합 기획](newswen-consolidated-product-plan.md)에서 확인한다.
+
 > 작성일: 2026-12-30
 >
 > 상위 계획: [NEWSWEN MVP 개발 페이즈 계획](game-feed-mvp-development-phases.md) (`8단계. 무기명 댓글`)
@@ -98,8 +100,8 @@ API의 `id`는 `BIGSERIAL`의 정밀도를 유지하도록 문자열로 반환�
   8. `crypto.scrypt` + 16바이트 랜덤 솔트로 `password_hash` 생성
 - **응답 (`201`):** `{ comment: { id, issueId, nickname, content, createdAt } }` (`password_hash`, `ip_hash` 제외)
 
-### `DELETE /api/comments?id=<commentId>` *(또는 JSON body `{ id, password }`)*
-- **권장:** URL 쿼리에 비밀번호가 남지 않도록 **JSON body `{ id, password }`** 사용
+### `DELETE /api/comments`
+- **요청 JSON:** `{ id, password }`
 - **검증 & 안전장치:**
   1. `id` 양의 정수 검증, `password` 4~32자 검증
   2. DB에서 해당 댓글의 `password_hash` 조회 *(없으면 `404`)*
@@ -131,7 +133,7 @@ API의 `id`는 `BIGSERIAL`의 정밀도를 유지하도록 문자열로 반환�
 
 기존 NEWSWEN 디자인 명세(`B 톤 · rounded-xl · 소프트 섀도 · 4px 리듬 · 모바일 44px 터치 타깃`)를 그대로 따른다.
 
-- **배치 위치:** [app/issues/\[id\]/page.tsx](file:///c:/gwgs%20project/app/issues/%5Bid%5D/page.tsx) 내 **원본 출처 카드 아래, 관련 정보 섹션 위** (`max-w-3xl` 기사 컬럼 내부)
+- **배치 위치:** [기사 상세 코드](../app/issues/%5Bid%5D/page.tsx)의 **원본 출처와 후속 기사 아래, 관련 정보 위** (`max-w-3xl` 기사 컬럼 내부)
 - **구성 요소:**
   1. 헤더: `댓글 N` (`tabular-nums`) + 짧은 안내 (`무기명 · 비밀번호로 본인 삭제`)
   2. 작성 폼 (`rounded-xl`, `bg-card`, `border`):

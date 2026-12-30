@@ -1,5 +1,7 @@
 # NEWSWEN 제호 및 패치 탐색 추가 개발 계획
 
+기존 MVP 요구사항과 이 계획의 반영 상태를 함께 보려면 [통합 기획](newswen-consolidated-product-plan.md)을 참조한다.
+
 이 문서는 [차별화 기획 및 제호 제작 명세](newswen-brand-title-and-differentiation-plan.md)의 디자인 제안과 사용자 흐름을 실제 개발 작업으로 옮긴다. 첫 구현은 **N · NEWSWEN 제호, 홈의 패치 비교 진입, 롤체 상세의 버전·근거 표시, 사이트·기사 공유 미리보기**를 포함한다. 두 번째 게임에서는 같은 정보 구조를 적용할 수 있는지 검증한다. [디자인 명세](newswen-design.md) · [제품 비평 및 로드맵](newswen-product-audit-and-roadmap.md)
 
 ## 1. 착수 기준과 순서
