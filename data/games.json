@@ -38,6 +38,11 @@
         "TFT"
       ],
       "currentPatchVersion": "19.2b",
+      "patchVerification": {
+        "checkedAt": "2026-12-31",
+        "scope": "프리즘 투어 · 라이엇 공개 게임 업데이트",
+        "sourceUrl": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/#MID-PATCH%20UPDATES"
+      },
       "patchTimeline": ["tft-19-1b", "tft-19-2", "tft-19-2b"],
       "companyIds": [
         "riot"
@@ -78,6 +83,11 @@
         "riot"
       ],
       "currentPatchVersion": "26.24",
+      "patchVerification": {
+        "checkedAt": "2026-12-31",
+        "scope": "라이엇 공개 패치 노트",
+        "sourceUrl": "https://www.leagueoflegends.com/en-us/news/tags/patch-notes/"
+      },
       "selection": {
         "group": "established",
         "reason": "장기 운영 중인 라이엇의 대표 MOBA이며 2027 랭크 전환을 앞두고 있다."
@@ -95,6 +105,12 @@
         "riot"
       ],
       "currentPatchVersion": "13.11",
+      "patchVerification": {
+        "checkedAt": "2026-12-31",
+        "scope": "라이엇 글로벌 패치 노트",
+        "sourceUrl": "https://playvalorant.com/en-us/news/tags/patch-notes/"
+      },
+      "patchTimeline": ["valorant-13-10", "valorant-13-11"],
       "selection": {
         "group": "established",
         "reason": "라이엇의 글로벌 경쟁 FPS이며 새 VCT 시즌을 연결해서 볼 수 있다."
@@ -114,6 +130,11 @@
         "krafton"
       ],
       "currentPatchVersion": "44.2",
+      "patchVerification": {
+        "checkedAt": "2026-12-31",
+        "scope": "PC·콘솔 글로벌 공지",
+        "sourceUrl": "https://www.pubg.com/en/news/11419"
+      },
       "selection": {
         "group": "established",
         "reason": "크래프톤의 대표 배틀로얄이며 44.2 신규 모드와 PGC 소식이 있다."

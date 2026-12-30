@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ExternalLink } from 'lucide-react'
-import { first, getArticleConnections, getIssueById, getPatchTimeline, getRelatedIssues, type RawSearchParams } from '@/lib/issues'
+import { first, getArticleConnections, getIssueById, getLatestPatchAnalysis, getPatchTimeline, getRelatedIssues, type RawSearchParams } from '@/lib/issues'
 import { ISSUE_TYPE_LABEL, type Issue } from '@/lib/types'
 import { formatDate, formatDateTime } from '@/lib/site'
 import { IssueImage } from '@/components/issue/issue-image'
@@ -16,6 +16,7 @@ import { BackToListButton } from '@/components/states/action-buttons'
 import { buttonVariants } from '@/components/ui/button'
 import { detailHref, listHref, safeListHref } from '@/lib/list-url'
 import { getIssueFallbackImage } from '@/lib/issue-images'
+import { SITE } from '@/lib/site'
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<RawSearchParams> }
 
@@ -28,9 +29,15 @@ const CONTEXT_LABELS = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const issue = await getIssueById((await params).id)
-  return issue
-    ? { title: issue.title, description: issue.summary }
-    : { title: '정보를 찾을 수 없습니다' }
+  if (!issue) return { title: '정보를 찾을 수 없습니다' }
+  const url = new URL(detailHref(issue.id), SITE.origin)
+  return {
+    title: issue.title,
+    description: issue.summary,
+    alternates: issue.isDemo ? undefined : { canonical: url },
+    openGraph: { type: 'article', title: issue.title, description: issue.summary, url, siteName: SITE.name },
+    twitter: { card: 'summary_large_image', title: issue.title, description: issue.summary },
+  }
 }
 
 export default async function IssueDetailPage({ params, searchParams }: Props) {
@@ -38,8 +45,8 @@ export default async function IssueDetailPage({ params, searchParams }: Props) {
   const issue = await getIssueById(id)
   if (!issue) notFound()
 
-  const [related, timeline, connections] = await Promise.all([
-    getRelatedIssues(issue), getPatchTimeline(issue), getArticleConnections(issue),
+  const [related, timeline, connections, latestAnalysis] = await Promise.all([
+    getRelatedIssues(issue), getPatchTimeline(issue), getArticleConnections(issue), getLatestPatchAnalysis(issue),
   ])
   const from = safeListHref(first((await searchParams).from))
   const fallback = issue.scope === 'platform_wide'
@@ -47,6 +54,8 @@ export default async function IssueDetailPage({ params, searchParams }: Props) {
     : listHref(issue.type === 'update' ? '/updates' : '/news')
   const backHref = from ?? fallback
   const displayName = issue.gameName ?? issue.companyName ?? '게임 산업'
+  const highlights = issue.article ? issue.details : undefined
+  const articleSections = issue.article?.sections ?? [{ paragraphs: issue.details ?? [] }]
 
   return (
     <div className="flex flex-col gap-10">
@@ -82,9 +91,7 @@ export default async function IssueDetailPage({ params, searchParams }: Props) {
             {issue.isDemo && <SampleBadge className="ml-1" />}
           </p>
           <h1 className="text-article-title font-extrabold tracking-tight text-balance">{issue.title}</h1>
-          <p className={issue.article ? 'text-lg leading-relaxed text-foreground' : 'text-base leading-relaxed text-muted-foreground'}>
-            {issue.article?.lead ?? issue.summary}
-          </p>
+          {issue.article && <p className="text-lg leading-relaxed text-foreground">{issue.article.lead}</p>}
           <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-3">
             <p className="flex flex-wrap items-center gap-1.5 text-meta text-muted-foreground">
               <time dateTime={issue.publishedAt}>
@@ -112,25 +119,27 @@ export default async function IssueDetailPage({ params, searchParams }: Props) {
           showFallbackCaption
         />}
 
-        <section aria-labelledby="details-heading" className="min-w-0 rounded-xl border bg-card p-5 shadow-[var(--shadow-card)] sm:p-6">
-          <h2 id="details-heading" className={issue.article ? 'sr-only' : 'mb-3 text-[1.0625rem] font-extrabold tracking-tight'}>
-            {issue.article ? '기사 본문' : '주요 내용'}
-          </h2>
-          {issue.article ? (
+        <div className="min-w-0 divide-y rounded-xl border bg-card shadow-[var(--shadow-card)]">
+          <section aria-labelledby="details-heading" className="p-5 sm:p-6">
+            <h2 id="details-heading" className="mb-3 text-[1.0625rem] font-extrabold tracking-tight">주요 내용</h2>
+            {highlights?.length ? (
+              <ul className="flex list-disc flex-col gap-2 pl-5 leading-relaxed marker:text-muted-foreground">
+                {highlights.map((line) => <li key={line}>{line}</li>)}
+              </ul>
+            ) : <p className="leading-relaxed">{issue.summary}</p>}
+          </section>
+          <section aria-labelledby="article-body-heading" className="p-5 sm:p-6">
+            <h2 id="article-body-heading" className="mb-3 text-[1.0625rem] font-extrabold tracking-tight">기사 본문</h2>
             <div className="space-y-6 leading-[1.85] [overflow-wrap:anywhere]">
-              {issue.article.sections.map((section, index) => (
+              {articleSections.map((section, index) => (
                 <div key={index} className="space-y-3">
                   {section.heading && <h3 className="text-base font-extrabold">{section.heading}</h3>}
                   {section.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
                 </div>
               ))}
             </div>
-          ) : (
-            <ul className="flex list-disc flex-col gap-2 pl-5 leading-relaxed marker:text-muted-foreground">
-              {(issue.details ?? []).map((line) => <li key={line}>{line}</li>)}
-            </ul>
-          )}
-        </section>
+          </section>
+        </div>
 
         {issue.schedule && <ArticleSchedule schedule={issue.schedule} />}
 
@@ -148,6 +157,46 @@ export default async function IssueDetailPage({ params, searchParams }: Props) {
           </section>
         )}
 
+        {((issue.updateCategory === 'patch' && issue.patchVerification) || issue.patchAnalysis) && (
+          <section id="patch-status-heading" aria-labelledby="patch-status-title" className="scroll-mt-4 rounded-xl border border-primary/40 bg-card p-5 shadow-[var(--shadow-card)]">
+            <h2 id="patch-status-title" className="font-extrabold">패치 버전과 검토 상태</h2>
+            <dl className="mt-3 grid gap-4 text-sm sm:grid-cols-3">
+              <div>
+                <dt className="text-muted-foreground">이 기사 기준</dt>
+                <dd className="mt-1 font-bold tabular-nums">{issue.patchAnalysis?.version ?? '패치 공지'}</dd>
+                {issue.patchAnalysis && <dd className="mt-1 text-xs text-muted-foreground">검토 <time dateTime={issue.patchAnalysis.reviewedAt}>{formatDate(issue.patchAnalysis.reviewedAt)}</time></dd>}
+              </div>
+              <div>
+                <dt className="text-muted-foreground">공식 적용 버전</dt>
+                <dd className="mt-1 font-bold tabular-nums">{issue.patchVerification ? issue.currentPatchVersion : '확인 중'}</dd>
+                {issue.patchVerification && (
+                  <dd className="mt-1 text-xs text-muted-foreground">
+                    {issue.patchVerification.scope} · <a href={issue.patchVerification.sourceUrl} className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">
+                      <time dateTime={issue.patchVerification.checkedAt}>{formatDate(issue.patchVerification.checkedAt)}</time> 확인
+                    </a>
+                  </dd>
+                )}
+              </div>
+              <div>
+                <dt className="text-muted-foreground">최신 공개 분석</dt>
+                <dd className="mt-1 font-bold tabular-nums">
+                  {latestAnalysis && latestAnalysis.id !== issue.id ? (
+                    <Link href={detailHref(latestAnalysis.id, from)} className="text-secondary-foreground underline underline-offset-2">
+                      {latestAnalysis.version} 분석 보기
+                    </Link>
+                  ) : latestAnalysis?.version ?? '검토 중'}
+                </dd>
+                {latestAnalysis && issue.patchVerification && latestAnalysis.version !== issue.currentPatchVersion && (
+                  <dd className="mt-1 text-xs font-semibold text-warning">현재 적용 버전 분석 검토 중</dd>
+                )}
+              </div>
+            </dl>
+            {!!issue.patchAnalysis?.comparison?.length && (
+              <a href="#patch-comparison-heading" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-secondary-foreground underline underline-offset-4">전후 수치 보기</a>
+            )}
+          </section>
+        )}
+
         {issue.patchAnalysis && (
           <PatchAnalysisSection analysis={issue.patchAnalysis} currentVersion={issue.currentPatchVersion} />
         )}
@@ -160,11 +209,11 @@ export default async function IssueDetailPage({ params, searchParams }: Props) {
                 <li key={patch.id}>
                   {patch.id === issue.id ? (
                     <span aria-current="page" className="inline-flex min-h-11 items-center rounded-lg bg-muted px-3 text-sm font-bold">
-                      {patch.version} {patch.isCurrent ? '· 최신 분석' : '· 읽는 중'}
+                      {patch.version} {patch.isCurrent ? '· 현재 적용' : '· 읽는 중'}
                     </span>
                   ) : (
                     <Link href={detailHref(patch.id, from)} className={buttonVariants({ variant: 'outline', className: 'min-h-11 px-3' })}>
-                      {patch.version}{patch.isCurrent && ' · 최신 분석'}
+                      {patch.version}{patch.id === latestAnalysis?.id && ' · 최신 분석'}
                     </Link>
                   )}
                 </li>
@@ -183,13 +232,15 @@ export default async function IssueDetailPage({ params, searchParams }: Props) {
                 원본 출처
               </h2>
               <p className="text-sm text-muted-foreground">{issue.source}</p>
+              {issue.sourceSection && <p id="source-section-note" className="text-sm text-muted-foreground">{issue.sourceSection}</p>}
             </div>
             {issue.sourceUrl && (
               <a
                 href={issue.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={buttonVariants({ className: 'h-10 gap-1.5 px-4' })}
+                aria-describedby={issue.sourceSection ? 'source-section-note' : undefined}
+                className={buttonVariants({ className: 'h-10 shrink-0 gap-1.5 px-4' })}
               >
                 원문 확인하기
                 <ExternalLink aria-hidden="true" />

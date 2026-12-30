@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { Suspense } from 'react'
-import { SITE } from '@/lib/site'
+import { HOME_SHARE_TITLE, SITE } from '@/lib/site'
 import { MainNav } from './main-nav'
 import { CompanyNav } from './company-nav'
 import { SearchBar } from './search-bar'
@@ -24,7 +24,7 @@ export function SiteHeader() {
             {SITE.name}
           </span>
         </Link>
-        <ShareButton label="공유하기" />
+        <ShareButton label="공유하기" title={HOME_SHARE_TITLE} compactOnNarrowScreens />
       </div>
 
       <Suspense fallback={<div className="h-11 border-t" />}>

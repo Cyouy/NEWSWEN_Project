@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { Inbox } from 'lucide-react'
 import { getGames, getIssues, getLastUpdated, parseListParams, type RawSearchParams } from '@/lib/issues'
-import { formatDateTime } from '@/lib/site'
-import { listHref } from '@/lib/list-url'
+import { formatDateTime, SITE } from '@/lib/site'
+import { detailHref, listHref } from '@/lib/list-url'
 import { ListFilters } from '@/components/filters/list-filters'
 import { FeaturedIssueGrid, IssueCardGrid } from '@/components/issue/issue-card'
 import { IssueHeadlineList } from '@/components/issue/issue-headline-list'
@@ -14,21 +14,53 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const { gameId, sort, simulateError } = await parseListParams(await searchParams)
   if (simulateError) throw new Error('예시 오류: 정보를 불러오지 못했습니다.')
 
-  const [games, lastUpdated, featured, updates, news] = await Promise.all([
+  const [games, lastUpdated, featured, allUpdates, news] = await Promise.all([
     getGames(),
     getLastUpdated(),
-    getIssues({ gameId, featured: true, sort: 'important', limit: 3 }),
-    getIssues({ gameId, type: 'update', sort, limit: 6 }),
+    getIssues({ gameId, featured: true, sort: 'important' }),
+    getIssues({ gameId, type: 'update', sort }),
     getIssues({ gameId, type: 'news', sort, limit: 6 }),
   ])
 
   const filters = { game: gameId, sort }
   const from = listHref('/', filters)
-  const isEmpty = featured.length + updates.length + news.length === 0
+  const updates = allUpdates.slice(0, 6)
+  const comparisons = allUpdates.filter((issue) => !issue.isDemo && issue.sourceUrl && issue.patchAnalysis?.comparison?.length)
+  const comparison = comparisons.find((issue) => issue.currentPatchVersion === issue.patchAnalysis?.version) ?? comparisons[0]
+  const lead = comparison ?? featured[0]
+  const selected = new Set(lead ? [lead.id] : [])
+  const candidates = [...featured, ...allUpdates, ...news]
+  const otherGame = lead?.gameId && candidates.find((issue) => issue.gameId && issue.gameId !== lead.gameId && !selected.has(issue.id))
+  if (otherGame) selected.add(otherGame.id)
+  const followUp = candidates.find((issue) => !selected.has(issue.id) && (
+    (issue.schedule && Date.parse(issue.schedule.endsAt) > Date.now()) || issue.connections?.length
+  ))
+  if (followUp) selected.add(followUp.id)
+  for (const issue of featured) {
+    if (selected.size === 3) break
+    selected.add(issue.id)
+  }
+  const byId = new Map(candidates.map((issue) => [issue.id, issue]))
+  const headlines = [...selected].flatMap((id) => byId.get(id) ?? [])
+  const isEmpty = headlines.length + updates.length + news.length === 0
 
   return (
     <div className="flex flex-col gap-8">
-      <h1 className="sr-only">전체 게임 소식</h1>
+      <section aria-labelledby="home-title" className="flex flex-col gap-4 border-t-2 border-primary pt-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="min-w-0 space-y-2">
+          <h1 id="home-title" className="text-article-title font-extrabold tracking-tight text-balance">{SITE.homeTitle}</h1>
+          <p className="max-w-prose text-sm leading-relaxed text-muted-foreground sm:text-base">{SITE.homeDescription}</p>
+        </div>
+        <div className="flex flex-wrap gap-2 lg:shrink-0">
+          <Link
+            href={comparison ? `${detailHref(comparison.id, from)}#patch-status-heading` : listHref('/updates', filters)}
+            className={buttonVariants({ className: 'min-h-11 px-4' })}
+          >
+            {comparison ? '패치 전후 비교 보기' : '게임 업데이트 보기'}
+          </Link>
+          <Link href="/my-games" className={buttonVariants({ variant: 'outline', className: 'min-h-11 px-4' })}>관심 게임 보기</Link>
+        </div>
+      </section>
       <div className="flex flex-col gap-2">
         <ListFilters games={games} gameId={gameId} sort={sort} />
         <p className="text-meta text-muted-foreground">
@@ -49,10 +81,10 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         </EmptyState>
       ) : (
         <>
-          {featured.length > 0 && (
+          {headlines.length > 0 && (
             <section aria-labelledby="featured-heading">
               <SectionHeader id="featured-heading" title="주요 게임 소식" featured />
-              <FeaturedIssueGrid issues={featured} showType from={from} />
+              <FeaturedIssueGrid issues={headlines} showType from={from} />
             </section>
           )}
 

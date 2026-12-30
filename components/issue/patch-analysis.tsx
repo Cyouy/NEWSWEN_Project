@@ -45,7 +45,7 @@ export function PatchAnalysisSection({
 
       <dl className="grid grid-cols-1 gap-3 border-b bg-muted/60 px-5 py-3.5 text-[13px] sm:grid-cols-3">
         <div>
-          <dt className="mb-0.5 text-[11px] font-bold text-muted-foreground">적용 버전</dt>
+          <dt className="mb-0.5 text-[11px] font-bold text-muted-foreground">분석 기준 버전</dt>
           <dd className="font-bold text-foreground tabular-nums">{analysis.version}</dd>
         </div>
         <div>
@@ -90,7 +90,9 @@ export function PatchAnalysisSection({
         )}
 
         <div>
-          <h3 className="mb-2.5 text-[15px] font-extrabold text-foreground">2. 이번 버전에서 유리해진 구성</h3>
+          <h3 className="mb-2.5 text-[15px] font-extrabold text-foreground">
+            2. {analysis.evidence === 'confirmed' ? '후속 확인' : '예상 영향과 선택 조건'}
+          </h3>
           {analysis.recommendations.length > 0 ? (
             <ul className="space-y-3">
               {analysis.recommendations.map((recommendation) => (

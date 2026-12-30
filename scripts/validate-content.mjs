@@ -54,7 +54,15 @@ function validateCompanies(record) {
   for (const id of ids) assert(companyIds.has(id), `${record.id}: 잘못된 회사 ID ${id}`)
 }
 
-for (const game of games) validateCompanies(game)
+for (const game of games) {
+  validateCompanies(game)
+  if (game.currentPatchVersion !== undefined) text(game.currentPatchVersion, `${game.id}: 공식 적용 버전`)
+  if (!game.patchVerification) continue
+  text(game.currentPatchVersion, `${game.id}: 확인한 공식 버전`)
+  date(game.patchVerification.checkedAt, `${game.id}: 버전 확인일`)
+  text(game.patchVerification.scope, `${game.id}: 버전 확인 범위`)
+  https(game.patchVerification.sourceUrl, `${game.id}: 공식 버전 출처`)
+}
 
 for (const issue of contents) {
   const label = issue.id
@@ -85,8 +93,9 @@ for (const issue of contents) {
       date(issue.article.editedAt, `${label}: 수정일`)
       assert(issue.article.editedAt.slice(0, 10) >= issue.publishedAt.slice(0, 10), `${label}: 게시일 이후 수정`)
     }
-  } else {
-    assert(Array.isArray(issue.details) && issue.details.length > 0, `${label}: 본문`)
+  }
+  if (!issue.article || issue.details !== undefined) {
+    assert(Array.isArray(issue.details) && issue.details.length > 0, `${label}: 주요 내용`)
     for (const line of issue.details) text(line, `${label}: 본문 항목`)
   }
   assert(issue.isDemo || !gameById.get(issue.gameId)?.isDemo, `${label}: 공개 콘텐츠의 시연 게임 참조`)
@@ -111,6 +120,10 @@ for (const issue of contents) {
     }
   }
   if (!issue.isDemo || issue.sourceUrl) https(issue.sourceUrl, `${label}: 원문 주소`)
+  if (issue.sourceSection !== undefined) {
+    text(issue.sourceSection, `${label}: 원문 구역 안내`)
+    https(issue.sourceUrl, `${label}: 구역 안내가 있는 원문 주소`)
+  }
   if (issue.priority !== undefined) {
     assert(Number.isInteger(issue.priority) && issue.priority >= 0 && issue.priority <= 5, `${label}: 중요도`)
     if (!issue.isDemo) text(issue.priorityReason, `${label}: 중요도 근거`)
@@ -122,7 +135,7 @@ for (const issue of contents) {
 
   const analysis = issue.patchAnalysis
   if (analysis) {
-    assert(issue.type === 'update' && gameById.get(issue.gameId)?.currentPatchVersion, `${label}: 패치 분석 대상`)
+    assert(issue.type === 'update' && (issue.isDemo || issue.updateCategory === 'patch') && gameById.has(issue.gameId), `${label}: 패치 분석 대상`)
     text(analysis.version, `${label}: 분석 버전`)
     text(analysis.mode, `${label}: 분석 모드`)
     date(analysis.reviewedAt, `${label}: 검토일`)
@@ -148,7 +161,7 @@ for (const game of games.filter((item) => item.patchTimeline)) {
   const patches = ids.map((id) => issueById.get(id))
   assert(patches.every((issue) => issue?.patchAnalysis && issue.gameId === game.id && !issue.isDemo), `${game.id}: 공개 패치 타임라인 참조`)
   assert.equal(new Set(patches.map((issue) => issue.patchAnalysis.version)).size, ids.length, `${game.id}: 패치 버전 중복`)
-  assert.equal(patches.at(-1).patchAnalysis.version, game.currentPatchVersion, `${game.id}: 최신 분석과 타임라인`)
+  assert(patches.every((issue, index) => index === 0 || Date.parse(issue.publishedAt) >= Date.parse(patches[index - 1].publishedAt)), `${game.id}: 패치 타임라인 날짜 순서`)
 }
 
 const initialSnapshot = process.argv.includes('--initial-snapshot')

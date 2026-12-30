@@ -28,6 +28,7 @@ export interface Game {
   aliases?: string[]
   /** 편집자가 확인한 현재 적용 버전. 패치 분석을 제공하는 게임에 등록한다. */
   currentPatchVersion?: string
+  patchVerification?: PatchVerification
   patchTimeline?: string[]
   companyIds?: string[]
   isDemo?: boolean
@@ -36,6 +37,12 @@ export interface Game {
 export interface IssueSource {
   label: string
   url: string
+}
+
+export interface PatchVerification {
+  checkedAt: string
+  scope: string
+  sourceUrl: string
 }
 
 export interface PatchAnalysis {
@@ -81,6 +88,7 @@ export interface IssueRecord {
   publishedAt: string
   source: string
   sourceUrl: string | null
+  sourceSection?: string
   image: string | null
   keywords: string[]
   isDemo: boolean
@@ -105,6 +113,7 @@ export interface Issue extends IssueRecord {
   companyName: string | null
   companySearchTerms: string[]
   currentPatchVersion?: string
+  patchVerification?: PatchVerification
 }
 
 export interface IssueQuery {

@@ -45,6 +45,11 @@ export function IssueCategoryLine({ issue, showType = false }: { issue: Issue; s
           {isOutdated ? `이전 패치 ${issue.patchAnalysis.version}` : `패치 분석 ${issue.patchAnalysis.version}`}
         </span>
       )}
+      {!!issue.patchAnalysis?.comparison?.length && !issue.isDemo && (
+        <span className="inline-flex h-[22px] shrink-0 items-center rounded-md bg-accent px-2 text-[11px] font-bold text-secondary-foreground">
+          전후 비교
+        </span>
+      )}
       {issue.isDemo && <SampleBadge className="ml-auto" />}
     </p>
   )

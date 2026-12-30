@@ -58,7 +58,7 @@ async function getAllIssues(): Promise<Issue[]> {
       return company ? [company.name, ...company.aliases] : []
     })
     const currentVersion = game?.currentPatchVersion
-    const patchAnalysis = record.type === 'update' && currentVersion
+    const patchAnalysis = record.type === 'update'
       ? record.patchAnalysis
       : undefined
 
@@ -70,6 +70,7 @@ async function getAllIssues(): Promise<Issue[]> {
       companySearchTerms,
       patchAnalysis,
       currentPatchVersion: currentVersion,
+      patchVerification: game?.patchVerification,
     }
   })
 }
@@ -141,6 +142,14 @@ export async function getPatchTimeline(issue: Issue) {
     if (!item?.patchAnalysis) return []
     return [{ id, version: item.patchAnalysis.version, isCurrent: item.patchAnalysis.version === game.currentPatchVersion }]
   })
+}
+
+export async function getLatestPatchAnalysis(issue: Issue) {
+  if (issue.isDemo || !issue.gameId || issue.updateCategory !== 'patch') return undefined
+  const patches = await getIssues({ gameId: issue.gameId, type: 'update', updateCategory: 'patch' })
+  const latest = patches.find((item) => !item.isDemo && item.patchAnalysis)
+  if (!latest?.patchAnalysis) return undefined
+  return { id: latest.id, version: latest.patchAnalysis.version, reviewedAt: latest.patchAnalysis.reviewedAt }
 }
 
 export async function getRelatedIssues(issue: Issue, limit = 3): Promise<Issue[]> {
