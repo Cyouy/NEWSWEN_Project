@@ -8,6 +8,7 @@ import { IssueImage } from '@/components/issue/issue-image'
 import { SampleBadge } from '@/components/issue/issue-meta'
 import { IssueCardGrid } from '@/components/issue/issue-card'
 import { PatchAnalysisSection } from '@/components/issue/patch-analysis'
+import { CommentsSection } from '@/components/issue/comments-section'
 import { SectionHeader } from '@/components/section-header'
 import { ShareButton } from '@/components/share-button'
 import { BackToListButton } from '@/components/states/action-buttons'
@@ -170,6 +171,7 @@ export default async function IssueDetailPage({ params, searchParams }: Props) {
             </ul>
           )}
         </section>
+        {!issue.isDemo && <CommentsSection key={issue.id} issueId={issue.id} />}
       </article>
 
       {related.length > 0 && (
